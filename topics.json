@@ -3,240 +3,480 @@
     "slug": "modules",
     "label": "Modules",
     "group": "Core",
-    "docUrl": "https://docs.nestjs.com/modules"
+    "docUrl": "https://docs.nestjs.com/modules",
+    "labels": {
+      "en": "Modules",
+      "fr": "Modules",
+      "ru": "Модули",
+      "zh": "模块"
+    }
   },
   {
     "slug": "controllers",
     "label": "Controllers",
     "group": "Core",
-    "docUrl": "https://docs.nestjs.com/controllers"
+    "docUrl": "https://docs.nestjs.com/controllers",
+    "labels": {
+      "en": "Controllers",
+      "fr": "Contrôleurs",
+      "ru": "Контроллеры",
+      "zh": "控制器"
+    }
   },
   {
     "slug": "providers",
     "label": "Providers",
     "group": "Core",
-    "docUrl": "https://docs.nestjs.com/providers"
+    "docUrl": "https://docs.nestjs.com/providers",
+    "labels": {
+      "en": "Providers",
+      "fr": "Fournisseurs",
+      "ru": "Провайдеры",
+      "zh": "提供者"
+    }
   },
   {
     "slug": "dependency-injection",
     "label": "Dependency Injection",
     "group": "Core",
-    "docUrl": "https://docs.nestjs.com/fundamentals/dependency-injection"
+    "docUrl": "https://docs.nestjs.com/fundamentals/dependency-injection",
+    "labels": {
+      "en": "Dependency Injection",
+      "fr": "Injection de dépendances",
+      "ru": "Внедрение зависимостей",
+      "zh": "依赖注入"
+    }
   },
   {
     "slug": "services",
     "label": "Services",
     "group": "Core",
-    "docUrl": "https://docs.nestjs.com/providers"
+    "docUrl": "https://docs.nestjs.com/providers",
+    "labels": {
+      "en": "Services",
+      "fr": "Services",
+      "ru": "Сервисы",
+      "zh": "服务"
+    }
   },
   {
     "slug": "bootstrapping",
     "label": "Bootstrapping",
     "group": "Core",
-    "docUrl": "https://docs.nestjs.com/fundamentals/bootstrapping"
+    "docUrl": "https://docs.nestjs.com/fundamentals/bootstrapping",
+    "labels": {
+      "en": "Bootstrapping",
+      "fr": "Initialisation",
+      "ru": "Запуск",
+      "zh": "引导启动"
+    }
   },
   {
     "slug": "lifecycle-hooks",
     "label": "Lifecycle Hooks",
     "group": "Core",
-    "docUrl": "https://docs.nestjs.com/fundamentals/lifecycle-events"
+    "docUrl": "https://docs.nestjs.com/fundamentals/lifecycle-events",
+    "labels": {
+      "en": "Lifecycle Hooks",
+      "fr": "Hooks de cycle de vie",
+      "ru": "Хуки жизненного цикла",
+      "zh": "生命周期 Hooks"
+    }
   },
   {
     "slug": "middleware",
     "label": "Middleware",
     "group": "Core",
-    "docUrl": "https://docs.nestjs.com/middleware"
+    "docUrl": "https://docs.nestjs.com/middleware",
+    "labels": {
+      "en": "Middleware",
+      "fr": "Middleware",
+      "ru": "Middleware",
+      "zh": "中间件"
+    }
   },
   {
     "slug": "pipes",
     "label": "Pipes",
     "group": "Core",
-    "docUrl": "https://docs.nestjs.com/pipes"
+    "docUrl": "https://docs.nestjs.com/pipes",
+    "labels": {
+      "en": "Pipes",
+      "fr": "Pipes",
+      "ru": "Пайпы",
+      "zh": "管道"
+    }
   },
   {
     "slug": "guards",
     "label": "Guards",
     "group": "Core",
-    "docUrl": "https://docs.nestjs.com/guards"
+    "docUrl": "https://docs.nestjs.com/guards",
+    "labels": {
+      "en": "Guards",
+      "fr": "Guards",
+      "ru": "Гарды",
+      "zh": "守卫"
+    }
   },
   {
     "slug": "decorators",
     "label": "Decorators",
     "group": "Request handling",
-    "docUrl": "https://docs.nestjs.com/custom-decorators"
+    "docUrl": "https://docs.nestjs.com/custom-decorators",
+    "labels": {
+      "en": "Decorators",
+      "fr": "Décorateurs",
+      "ru": "Декораторы",
+      "zh": "装饰器"
+    }
   },
   {
     "slug": "routing",
     "label": "Routing",
     "group": "Request handling",
-    "docUrl": "https://docs.nestjs.com/controllers"
+    "docUrl": "https://docs.nestjs.com/controllers",
+    "labels": {
+      "en": "Routing",
+      "fr": "Routage",
+      "ru": "Маршрутизация",
+      "zh": "路由"
+    }
   },
   {
     "slug": "request-objects",
     "label": "Request Objects",
     "group": "Request handling",
-    "docUrl": "https://docs.nestjs.com/controllers"
+    "docUrl": "https://docs.nestjs.com/controllers",
+    "labels": {
+      "en": "Request Objects",
+      "fr": "Objets de requête",
+      "ru": "Объекты запроса",
+      "zh": "请求对象"
+    }
   },
   {
     "slug": "dto",
     "label": "DTOs",
     "group": "Request handling",
-    "docUrl": "https://docs.nestjs.com/techniques/validation"
+    "docUrl": "https://docs.nestjs.com/techniques/validation",
+    "labels": {
+      "en": "DTOs",
+      "fr": "DTOs",
+      "ru": "DTOs",
+      "zh": "DTOs"
+    }
   },
   {
     "slug": "validation",
     "label": "Validation",
     "group": "Request handling",
-    "docUrl": "https://docs.nestjs.com/techniques/validation"
+    "docUrl": "https://docs.nestjs.com/techniques/validation",
+    "labels": {
+      "en": "Validation",
+      "fr": "Validation",
+      "ru": "Валидация",
+      "zh": "验证"
+    }
   },
   {
     "slug": "serialization",
     "label": "Serialization",
     "group": "Request handling",
-    "docUrl": "https://docs.nestjs.com/techniques/serialization"
+    "docUrl": "https://docs.nestjs.com/techniques/serialization",
+    "labels": {
+      "en": "Serialization",
+      "fr": "Sérialisation",
+      "ru": "Сериализация",
+      "zh": "序列化"
+    }
   },
   {
     "slug": "exception-filters",
     "label": "Exception Filters",
     "group": "Request handling",
-    "docUrl": "https://docs.nestjs.com/exception-filters"
+    "docUrl": "https://docs.nestjs.com/exception-filters",
+    "labels": {
+      "en": "Exception Filters",
+      "fr": "Filtres d'exceptions",
+      "ru": "Фильтры исключений",
+      "zh": "异常过滤器"
+    }
   },
   {
     "slug": "interceptors",
     "label": "Interceptors",
     "group": "Request handling",
-    "docUrl": "https://docs.nestjs.com/interceptors"
+    "docUrl": "https://docs.nestjs.com/interceptors",
+    "labels": {
+      "en": "Interceptors",
+      "fr": "Intercepteurs",
+      "ru": "Интерцепторы",
+      "zh": "拦截器"
+    }
   },
   {
     "slug": "database",
     "label": "Database",
     "group": "Data",
-    "docUrl": "https://docs.nestjs.com/techniques/database"
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "labels": {
+      "en": "Database",
+      "fr": "Base de données",
+      "ru": "База данных",
+      "zh": "数据库"
+    }
   },
   {
     "slug": "typeorm",
     "label": "TypeORM",
     "group": "Data",
-    "docUrl": "https://docs.nestjs.com/techniques/database"
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "labels": {
+      "en": "TypeORM",
+      "fr": "TypeORM",
+      "ru": "TypeORM",
+      "zh": "TypeORM"
+    }
   },
   {
     "slug": "prisma",
     "label": "Prisma",
     "group": "Data",
-    "docUrl": "https://docs.nestjs.com/recipes/prisma"
+    "docUrl": "https://docs.nestjs.com/recipes/prisma",
+    "labels": {
+      "en": "Prisma",
+      "fr": "Prisma",
+      "ru": "Prisma",
+      "zh": "Prisma"
+    }
   },
   {
     "slug": "mongoose",
     "label": "Mongoose",
     "group": "Data",
-    "docUrl": "https://docs.nestjs.com/techniques/mongodb"
+    "docUrl": "https://docs.nestjs.com/techniques/mongodb",
+    "labels": {
+      "en": "Mongoose",
+      "fr": "Mongoose",
+      "ru": "Mongoose",
+      "zh": "Mongoose"
+    }
   },
   {
     "slug": "repositories",
     "label": "Repositories",
     "group": "Data",
-    "docUrl": "https://docs.nestjs.com/techniques/database"
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "labels": {
+      "en": "Repositories",
+      "fr": "Dépôts",
+      "ru": "Репозитории",
+      "zh": "仓库"
+    }
   },
   {
     "slug": "transactions",
     "label": "Transactions",
     "group": "Data",
-    "docUrl": "https://docs.nestjs.com/techniques/database"
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "labels": {
+      "en": "Transactions",
+      "fr": "Transactions",
+      "ru": "Транзакции",
+      "zh": "事务"
+    }
   },
   {
     "slug": "caching",
     "label": "Caching",
     "group": "Data",
-    "docUrl": "https://docs.nestjs.com/techniques/caching"
+    "docUrl": "https://docs.nestjs.com/techniques/caching",
+    "labels": {
+      "en": "Caching",
+      "fr": "Mise en cache",
+      "ru": "Кэширование",
+      "zh": "缓存"
+    }
   },
   {
     "slug": "configuration",
     "label": "Configuration",
     "group": "Features",
-    "docUrl": "https://docs.nestjs.com/techniques/configuration"
+    "docUrl": "https://docs.nestjs.com/techniques/configuration",
+    "labels": {
+      "en": "Configuration",
+      "fr": "Configuration",
+      "ru": "Конфигурация",
+      "zh": "配置"
+    }
   },
   {
     "slug": "logging",
     "label": "Logging",
     "group": "Features",
-    "docUrl": "https://docs.nestjs.com/techniques/logger"
+    "docUrl": "https://docs.nestjs.com/techniques/logger",
+    "labels": {
+      "en": "Logging",
+      "fr": "Journalisation",
+      "ru": "Логирование",
+      "zh": "日志记录"
+    }
   },
   {
     "slug": "authentication",
     "label": "Authentication",
     "group": "Features",
-    "docUrl": "https://docs.nestjs.com/security/authentication"
+    "docUrl": "https://docs.nestjs.com/security/authentication",
+    "labels": {
+      "en": "Authentication",
+      "fr": "Authentification",
+      "ru": "Аутентификация",
+      "zh": "身份验证"
+    }
   },
   {
     "slug": "authorization",
     "label": "Authorization",
     "group": "Features",
-    "docUrl": "https://docs.nestjs.com/security/authorization"
+    "docUrl": "https://docs.nestjs.com/security/authorization",
+    "labels": {
+      "en": "Authorization",
+      "fr": "Autorisation",
+      "ru": "Авторизация",
+      "zh": "授权"
+    }
   },
   {
     "slug": "websockets",
     "label": "WebSockets",
     "group": "Features",
-    "docUrl": "https://docs.nestjs.com/websockets/gateways"
+    "docUrl": "https://docs.nestjs.com/websockets/gateways",
+    "labels": {
+      "en": "WebSockets",
+      "fr": "WebSockets",
+      "ru": "WebSockets",
+      "zh": "WebSockets"
+    }
   },
   {
     "slug": "graphql",
     "label": "GraphQL",
     "group": "Features",
-    "docUrl": "https://docs.nestjs.com/graphql/quick-start"
+    "docUrl": "https://docs.nestjs.com/graphql/quick-start",
+    "labels": {
+      "en": "GraphQL",
+      "fr": "GraphQL",
+      "ru": "GraphQL",
+      "zh": "GraphQL"
+    }
   },
   {
     "slug": "scheduling",
     "label": "Scheduling",
     "group": "Features",
-    "docUrl": "https://docs.nestjs.com/techniques/task-scheduling"
+    "docUrl": "https://docs.nestjs.com/techniques/task-scheduling",
+    "labels": {
+      "en": "Scheduling",
+      "fr": "Ordonnancement",
+      "ru": "Планирование",
+      "zh": "调度"
+    }
   },
   {
     "slug": "queues",
     "label": "Queues",
     "group": "Features",
-    "docUrl": "https://docs.nestjs.com/techniques/queues"
+    "docUrl": "https://docs.nestjs.com/techniques/queues",
+    "labels": {
+      "en": "Queues",
+      "fr": "Files d'attente",
+      "ru": "Очереди",
+      "zh": "队列"
+    }
   },
   {
     "slug": "testing",
     "label": "Testing",
     "group": "Testing and tooling",
-    "docUrl": "https://docs.nestjs.com/fundamentals/testing"
+    "docUrl": "https://docs.nestjs.com/fundamentals/testing",
+    "labels": {
+      "en": "Testing",
+      "fr": "Tests",
+      "ru": "Тестирование",
+      "zh": "测试"
+    }
   },
   {
     "slug": "e2e-testing",
     "label": "E2E Testing",
     "group": "Testing and tooling",
-    "docUrl": "https://docs.nestjs.com/fundamentals/testing"
+    "docUrl": "https://docs.nestjs.com/fundamentals/testing",
+    "labels": {
+      "en": "E2E Testing",
+      "fr": "Tests E2E",
+      "ru": "E2E-тестирование",
+      "zh": "E2E 测试"
+    }
   },
   {
     "slug": "cli",
     "label": "CLI",
     "group": "Testing and tooling",
-    "docUrl": "https://docs.nestjs.com/cli/overview"
+    "docUrl": "https://docs.nestjs.com/cli/overview",
+    "labels": {
+      "en": "CLI",
+      "fr": "CLI",
+      "ru": "CLI",
+      "zh": "CLI"
+    }
   },
   {
     "slug": "openapi",
     "label": "OpenAPI",
     "group": "Testing and tooling",
-    "docUrl": "https://docs.nestjs.com/openapi/introduction"
+    "docUrl": "https://docs.nestjs.com/openapi/introduction",
+    "labels": {
+      "en": "OpenAPI",
+      "fr": "OpenAPI",
+      "ru": "OpenAPI",
+      "zh": "OpenAPI"
+    }
   },
   {
     "slug": "microservices",
     "label": "Microservices",
     "group": "Testing and tooling",
-    "docUrl": "https://docs.nestjs.com/microservices/basics"
+    "docUrl": "https://docs.nestjs.com/microservices/basics",
+    "labels": {
+      "en": "Microservices",
+      "fr": "Microservices",
+      "ru": "Микросервисы",
+      "zh": "微服务"
+    }
   },
   {
     "slug": "execution-context",
     "label": "Execution Context",
     "group": "Testing and tooling",
-    "docUrl": "https://docs.nestjs.com/fundamentals/execution-context"
+    "docUrl": "https://docs.nestjs.com/fundamentals/execution-context",
+    "labels": {
+      "en": "Execution Context",
+      "fr": "Contexte d'exécution",
+      "ru": "Контекст выполнения",
+      "zh": "执行上下文"
+    }
   },
   {
     "slug": "global-filters",
     "label": "Global Filters",
     "group": "Testing and tooling",
-    "docUrl": "https://docs.nestjs.com/exception-filters"
+    "docUrl": "https://docs.nestjs.com/exception-filters",
+    "labels": {
+      "en": "Global Filters",
+      "fr": "Filtres globaux",
+      "ru": "Глобальные фильтры",
+      "zh": "全局过滤器"
+    }
   }
 ]
