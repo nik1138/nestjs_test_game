@@ -1,17 +1,242 @@
 [
   {
-    "slug": "fundamentals",
-    "label": "Fundamentals",
-    "group": "Core"
+    "slug": "modules",
+    "label": "Modules",
+    "group": "Core",
+    "docUrl": "https://docs.nestjs.com/modules"
   },
   {
-    "slug": "async",
-    "label": "Async Patterns",
-    "group": "Core"
+    "slug": "controllers",
+    "label": "Controllers",
+    "group": "Core",
+    "docUrl": "https://docs.nestjs.com/controllers"
   },
   {
-    "slug": "tooling",
-    "label": "Tooling",
-    "group": "Ecosystem"
+    "slug": "providers",
+    "label": "Providers",
+    "group": "Core",
+    "docUrl": "https://docs.nestjs.com/providers"
+  },
+  {
+    "slug": "dependency-injection",
+    "label": "Dependency Injection",
+    "group": "Core",
+    "docUrl": "https://docs.nestjs.com/fundamentals/dependency-injection"
+  },
+  {
+    "slug": "services",
+    "label": "Services",
+    "group": "Core",
+    "docUrl": "https://docs.nestjs.com/providers"
+  },
+  {
+    "slug": "bootstrapping",
+    "label": "Bootstrapping",
+    "group": "Core",
+    "docUrl": "https://docs.nestjs.com/fundamentals/bootstrapping"
+  },
+  {
+    "slug": "lifecycle-hooks",
+    "label": "Lifecycle Hooks",
+    "group": "Core",
+    "docUrl": "https://docs.nestjs.com/fundamentals/lifecycle-events"
+  },
+  {
+    "slug": "middleware",
+    "label": "Middleware",
+    "group": "Core",
+    "docUrl": "https://docs.nestjs.com/middleware"
+  },
+  {
+    "slug": "pipes",
+    "label": "Pipes",
+    "group": "Core",
+    "docUrl": "https://docs.nestjs.com/pipes"
+  },
+  {
+    "slug": "guards",
+    "label": "Guards",
+    "group": "Core",
+    "docUrl": "https://docs.nestjs.com/guards"
+  },
+  {
+    "slug": "decorators",
+    "label": "Decorators",
+    "group": "Request handling",
+    "docUrl": "https://docs.nestjs.com/custom-decorators"
+  },
+  {
+    "slug": "routing",
+    "label": "Routing",
+    "group": "Request handling",
+    "docUrl": "https://docs.nestjs.com/controllers"
+  },
+  {
+    "slug": "request-objects",
+    "label": "Request Objects",
+    "group": "Request handling",
+    "docUrl": "https://docs.nestjs.com/controllers"
+  },
+  {
+    "slug": "dto",
+    "label": "DTOs",
+    "group": "Request handling",
+    "docUrl": "https://docs.nestjs.com/techniques/validation"
+  },
+  {
+    "slug": "validation",
+    "label": "Validation",
+    "group": "Request handling",
+    "docUrl": "https://docs.nestjs.com/techniques/validation"
+  },
+  {
+    "slug": "serialization",
+    "label": "Serialization",
+    "group": "Request handling",
+    "docUrl": "https://docs.nestjs.com/techniques/serialization"
+  },
+  {
+    "slug": "exception-filters",
+    "label": "Exception Filters",
+    "group": "Request handling",
+    "docUrl": "https://docs.nestjs.com/exception-filters"
+  },
+  {
+    "slug": "interceptors",
+    "label": "Interceptors",
+    "group": "Request handling",
+    "docUrl": "https://docs.nestjs.com/interceptors"
+  },
+  {
+    "slug": "database",
+    "label": "Database",
+    "group": "Data",
+    "docUrl": "https://docs.nestjs.com/techniques/database"
+  },
+  {
+    "slug": "typeorm",
+    "label": "TypeORM",
+    "group": "Data",
+    "docUrl": "https://docs.nestjs.com/techniques/database"
+  },
+  {
+    "slug": "prisma",
+    "label": "Prisma",
+    "group": "Data",
+    "docUrl": "https://docs.nestjs.com/recipes/prisma"
+  },
+  {
+    "slug": "mongoose",
+    "label": "Mongoose",
+    "group": "Data",
+    "docUrl": "https://docs.nestjs.com/techniques/mongodb"
+  },
+  {
+    "slug": "repositories",
+    "label": "Repositories",
+    "group": "Data",
+    "docUrl": "https://docs.nestjs.com/techniques/database"
+  },
+  {
+    "slug": "transactions",
+    "label": "Transactions",
+    "group": "Data",
+    "docUrl": "https://docs.nestjs.com/techniques/database"
+  },
+  {
+    "slug": "caching",
+    "label": "Caching",
+    "group": "Data",
+    "docUrl": "https://docs.nestjs.com/techniques/caching"
+  },
+  {
+    "slug": "configuration",
+    "label": "Configuration",
+    "group": "Features",
+    "docUrl": "https://docs.nestjs.com/techniques/configuration"
+  },
+  {
+    "slug": "logging",
+    "label": "Logging",
+    "group": "Features",
+    "docUrl": "https://docs.nestjs.com/techniques/logger"
+  },
+  {
+    "slug": "authentication",
+    "label": "Authentication",
+    "group": "Features",
+    "docUrl": "https://docs.nestjs.com/security/authentication"
+  },
+  {
+    "slug": "authorization",
+    "label": "Authorization",
+    "group": "Features",
+    "docUrl": "https://docs.nestjs.com/security/authorization"
+  },
+  {
+    "slug": "websockets",
+    "label": "WebSockets",
+    "group": "Features",
+    "docUrl": "https://docs.nestjs.com/websockets/gateways"
+  },
+  {
+    "slug": "graphql",
+    "label": "GraphQL",
+    "group": "Features",
+    "docUrl": "https://docs.nestjs.com/graphql/quick-start"
+  },
+  {
+    "slug": "scheduling",
+    "label": "Scheduling",
+    "group": "Features",
+    "docUrl": "https://docs.nestjs.com/techniques/task-scheduling"
+  },
+  {
+    "slug": "queues",
+    "label": "Queues",
+    "group": "Features",
+    "docUrl": "https://docs.nestjs.com/techniques/queues"
+  },
+  {
+    "slug": "testing",
+    "label": "Testing",
+    "group": "Testing and tooling",
+    "docUrl": "https://docs.nestjs.com/fundamentals/testing"
+  },
+  {
+    "slug": "e2e-testing",
+    "label": "E2E Testing",
+    "group": "Testing and tooling",
+    "docUrl": "https://docs.nestjs.com/fundamentals/testing"
+  },
+  {
+    "slug": "cli",
+    "label": "CLI",
+    "group": "Testing and tooling",
+    "docUrl": "https://docs.nestjs.com/cli/overview"
+  },
+  {
+    "slug": "openapi",
+    "label": "OpenAPI",
+    "group": "Testing and tooling",
+    "docUrl": "https://docs.nestjs.com/openapi/introduction"
+  },
+  {
+    "slug": "microservices",
+    "label": "Microservices",
+    "group": "Testing and tooling",
+    "docUrl": "https://docs.nestjs.com/microservices/basics"
+  },
+  {
+    "slug": "execution-context",
+    "label": "Execution Context",
+    "group": "Testing and tooling",
+    "docUrl": "https://docs.nestjs.com/fundamentals/execution-context"
+  },
+  {
+    "slug": "global-filters",
+    "label": "Global Filters",
+    "group": "Testing and tooling",
+    "docUrl": "https://docs.nestjs.com/exception-filters"
   }
 ]
