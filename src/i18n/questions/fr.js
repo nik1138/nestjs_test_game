@@ -703,7 +703,7 @@ export const questions = [
       "Les métadonnées du module compilé"
     ],
     "correctIndex": 1,
-    "explanation": "ExecutionContext abstrait le transport afin que les améliorations puissent inspecter le gestionnaire, la classe et la requête spécifique à la plateforme.",
+    "explanation": "ExecutionContext abstrait le transport afin que les enhancers puissent inspecter le gestionnaire, la classe et la requête spécifique à la plateforme.",
     "docUrl": "https://docs.nestjs.com/fundamentals/execution-context",
     "topics": [
       "execution-context",
@@ -4229,7 +4229,7 @@ export const questions = [
     "options": [
       "En définissant @Global() sur le provider",
       "En appelant useGlobalFilters()",
-      "En l important deux fois",
+      "En important le module deux fois",
       "En listant le module importé dans son tableau exports"
     ],
     "correctIndex": 3,
@@ -4575,7 +4575,7 @@ export const questions = [
   {
     "id": 261,
     "type": "practical",
-    "question": "Que traite les jobs ajoutés à la file \"email\" ?\\n@Processor(\"email\")\\nexport class EmailConsumer {\\n  @Process(\"welcome\")\\n  async send(job: Job<{ to: string }>) {\\n    return job.data.to;\\n  }\\n}",
+    "question": "Qu'est-ce qui traite les jobs ajoutés à la file \"email\" ?\\n@Processor(\"email\")\\nexport class EmailConsumer {\\n  @Process(\"welcome\")\\n  async send(job: Job<{ to: string }>) {\\n    return job.data.to;\\n  }\\n}",
     "options": [
       "La méthode send pour les jobs nommés welcome sur la file email",
       "Toute méthode @Process de l'application",
