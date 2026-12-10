@@ -1262,7 +1262,7 @@ export const questions = [
   {
     "id": 73,
     "type": "practical",
-    "question": "user 最可能的的类型是什么？\\nconst user = await this.repo.findOne({ where: { id: 1 } });",
+    "question": "user 最可能的类型是什么？",
     "options": [
       "User 实体或 null",
       "HttpException",
@@ -1951,7 +1951,7 @@ export const questions = [
   {
     "id": 112,
     "type": "theoretical",
-    "question": "类要用为 Nest guard，必须实现什么？",
+    "question": "类要用作 Nest guard，必须实现什么？",
     "options": [
       "OnModuleInit",
       "CanActivate",
@@ -2894,7 +2894,7 @@ export const questions = [
       "控制器不能注入 ConfigService"
     ],
     "correctIndex": 1,
-    "explanation": "被导出的提供者对导入导出模块的模块可见。没有 exports 时，ConfigService 将是 ConfigModule 的私有成员。",
+    "explanation": "被导出的提供者对导入该导出模块的模块可见。没有 exports 时，ConfigService 将是 ConfigModule 的私有成员。",
     "docUrl": "https://docs.nestjs.com/modules",
     "topics": [
       "modules",

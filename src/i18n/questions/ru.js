@@ -319,7 +319,7 @@ export const questions = [
     "type": "theoretical",
     "question": "Что предоставляет фильтр исключений?",
     "options": [
-      "Способ объявлить маршруты",
+      "Способ объявить маршруты",
       "Контейнер внедрения зависимостей",
       "Парсер тела запроса",
       "Управление ответом, отправляемым при выбрасывании исключения"
@@ -703,7 +703,7 @@ export const questions = [
       "Скомпилированные метаданные модуля"
     ],
     "correctIndex": 1,
-    "explanation": "ExecutionContext абстрагирует транспорт, чтобы расширители могли проверять обработчик, класс и платформенно-зависимый запрос.",
+    "explanation": "ExecutionContext абстрагирует транспорт, чтобы enhancers могли проверять обработчик, класс и платформенно-зависимый запрос.",
     "docUrl": "https://docs.nestjs.com/fundamentals/execution-context",
     "topics": [
       "execution-context",
@@ -5079,7 +5079,7 @@ export const questions = [
       "@Session()"
     ],
     "correctIndex": 0,
-    "explanation": "@Req() — это псевдоним @Request() и внедряет объектный запрос платформы, а @Res() даёт полный контроль над ответом.",
+    "explanation": "@Req() — это псевдоним @Request() и внедряет объект запроса платформы, а @Res() даёт полный контроль над ответом.",
     "docUrl": "https://docs.nestjs.com/controllers",
     "topics": [
       "request-objects",
