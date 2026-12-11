@@ -1,4 +1,6 @@
-// NestJS questions (zh), from the standalone question bank.
+// Translated from i18n/en.js (standalone question bank).
+// type, topics and correctIndex are identical across locales; docUrl is
+// localized only for MDN pages (en-US -> zh-CN), identical otherwise.
 export const questions = [
   {
     "id": 1,
@@ -871,7 +873,7 @@ export const questions = [
   {
     "id": 51,
     "type": "practical",
-    "question": "这段代码注册了什么？\\n@Module({\\n  controllers: [AppController],\\n  providers: [AppService]\\n})\\nexport class AppModule {}",
+    "question": "这段代码注册了什么？\n\n```\n@Module({\n  controllers: [AppController],\n  providers: [AppService]\n})\nexport class AppModule {}\n```",
     "options": [
       "仅 controller，因为 providers 会自动注册",
       "全局中间件链",
@@ -889,7 +891,7 @@ export const questions = [
   {
     "id": 52,
     "type": "practical",
-    "question": "findOne 处理哪个 HTTP 请求？\\n@Controller(\"cats\")\\nexport class CatsController {\\n  @Get(\":id\")\\n  findOne() { return \"one\"; }\\n}",
+    "question": "findOne 处理哪个 HTTP 请求？\n\n```\n@Controller(\"cats\")\nexport class CatsController {\n  @Get(\":id\")\n  findOne() { return \"one\"; }\n}\n```",
     "options": [
       "GET /cats",
       "GET /:id",
@@ -907,7 +909,7 @@ export const questions = [
   {
     "id": 53,
     "type": "practical",
-    "question": "GET /files/any/path 会发生什么？\\n@Controller(\"files\")\\nexport class FilesController {\\n  @Get(\"*\")\\n  wildcard() { return \"fallback\"; }\\n}",
+    "question": "GET /files/any/path 会发生什么？\n\n```\n@Controller(\"files\")\nexport class FilesController {\n  @Get(\"*\")\n  wildcard() { return \"fallback\"; }\n}\n```",
     "options": [
       "通配路由返回 fallback",
       "因 * 无效而返回 404",
@@ -925,7 +927,7 @@ export const questions = [
   {
     "id": 54,
     "type": "practical",
-    "question": "该模块中的其他 providers 可以注入什么？\\n@Module({\\n  providers: [{ provide: \"CONFIG\", useValue: { debug: true } }]\\n})\\nexport class AppModule {}",
+    "question": "该模块中的其他 providers 可以注入什么？\n\n```\n@Module({\n  providers: [{ provide: \"CONFIG\", useValue: { debug: true } }]\n})\nexport class AppModule {}\n```",
     "options": [
       "名为 CONFIG 的类",
       "使用 @Inject(\"CONFIG\") 注入的对象值",
@@ -943,7 +945,7 @@ export const questions = [
   {
     "id": 55,
     "type": "practical",
-    "question": "该 service 要能构建，必须满足什么条件？\\n@Injectable()\\nexport class CatsService {\\n  constructor(private readonly repo: CatRepository) {}\\n}",
+    "question": "该 service 要能构建，必须满足什么条件？\n\n```\n@Injectable()\nexport class CatsService {\n  constructor(private readonly repo: CatRepository) {}\n}\n```",
     "options": [
       "CatRepository 必须是全局变量",
       "必须移除构造函数",
@@ -961,7 +963,7 @@ export const questions = [
   {
     "id": 56,
     "type": "practical",
-    "question": "controller 对注入的 CalcService 调用 add(2, 3) 时收到什么？\\n@Injectable()\\nexport class CalcService {\\n  add(a: number, b: number) { return a + b; }\\n}",
+    "question": "controller 对注入的 CalcService 调用 add(2, 3) 时收到什么？\n\n```\n@Injectable()\nexport class CalcService {\n  add(a: number, b: number) { return a + b; }\n}\n```",
     "options": [
       "undefined",
       "字符串 23",
@@ -979,7 +981,7 @@ export const questions = [
   {
     "id": 57,
     "type": "practical",
-    "question": "这段 bootstrap 代码的效果是什么？\\nasync function bootstrap() {\\n  const app = await NestFactory.create(AppModule);\\n  await app.listen(3000);\\n}\\nbootstrap();",
+    "question": "这段 bootstrap 代码的效果是什么？\n\n```\nasync function bootstrap() {\n  const app = await NestFactory.create(AppModule);\n  await app.listen(3000);\n}\nbootstrap();\n```",
     "options": [
       "从 AppModule 创建 Nest 应用并在端口 3000 上开始监听",
       "仅编译模块",
@@ -996,7 +998,7 @@ export const questions = [
   {
     "id": 58,
     "type": "practical",
-    "question": "该 service 何时记录 ready？\\n@Injectable()\\nexport class CacheService implements OnModuleInit {\\n  onModuleInit() { console.log(\"ready\"); }\\n}",
+    "question": "该 service 何时记录 ready？\n\n```\n@Injectable()\nexport class CacheService implements OnModuleInit {\n  onModuleInit() { console.log(\"ready\"); }\n}\n```",
     "options": [
       "每次请求时",
       "宿主模块及其依赖初始化后一次",
@@ -1014,7 +1016,7 @@ export const questions = [
   {
     "id": 59,
     "type": "practical",
-    "question": "该中间件应用于路由时会发生什么？\\nexport function logger(req: Request, res: Response, next: NextFunction) {\\n  console.log(req.method);\\n  next();\\n}",
+    "question": "该中间件应用于路由时会发生什么？\n\n```\nexport function logger(req: Request, res: Response, next: NextFunction) {\n  console.log(req.method);\n  next();\n}\n```",
     "options": [
       "请求立即被终止",
       "响应状态变为 404",
@@ -1031,7 +1033,7 @@ export const questions = [
   {
     "id": 60,
     "type": "practical",
-    "question": "GET /items/42 时返回什么？\\n@Get(\":id\")\\nfindOne(@Param(\"id\", ParseIntPipe) id: number) {\\n  return typeof id;\\n}",
+    "question": "GET /items/42 时返回什么？\n\n```\n@Get(\":id\")\nfindOne(@Param(\"id\", ParseIntPipe) id: number) {\n  return typeof id;\n}\n```",
     "options": [
       "NaN",
       "42",
@@ -1049,7 +1051,7 @@ export const questions = [
   {
     "id": 61,
     "type": "practical",
-    "question": "受该 guard 保护的请求会怎样？\\n@Injectable()\\nexport class AuthGuard implements CanActivate {\\n  canActivate() { return false; }\\n}",
+    "question": "受该 guard 保护的请求会怎样？\n\n```\n@Injectable()\nexport class AuthGuard implements CanActivate {\n  canActivate() { return false; }\n}\n```",
     "options": [
       "以 403 Forbidden 响应被拒绝",
       "带着 undefined 数据到达处理器",
@@ -1066,7 +1068,7 @@ export const questions = [
   {
     "id": 62,
     "type": "practical",
-    "question": "@User() 向处理器提供了什么？\\nexport const User = createParamDecorator(\\n  (_data: unknown, ctx: ExecutionContext) => {\\n    const req = ctx.switchToHttp().getRequest();\\n    return req.user;\\n  }\\n);",
+    "question": "```\n@User() 向处理器提供了什么？\nexport const User = createParamDecorator(\n  (_data: unknown, ctx: ExecutionContext) => {\n    const req = ctx.switchToHttp().getRequest();\n    return req.user;\n  }\n);\n```",
     "options": [
       "响应对象",
       "附加在请求上的用户",
@@ -1084,7 +1086,7 @@ export const questions = [
   {
     "id": 63,
     "type": "practical",
-    "question": "请求带有 Host: example.com 时，read 返回什么？\\n@Get(\"headers\")\\nread(@Headers(\"host\") host: string) {\\n  return host;\\n}",
+    "question": "请求带有 Host: example.com 时，read 返回什么？\n\n```\n@Get(\"headers\")\nread(@Headers(\"host\") host: string) {\n  return host;\n}\n```",
     "options": [
       "完整的请求对象",
       "所有请求头的 JSON 映射",
@@ -1102,7 +1104,7 @@ export const questions = [
   {
     "id": 64,
     "type": "practical",
-    "question": "全局 ValidationPipe 生效时，email 无效会怎样？\\nexport class CreateUserDto {\\n  @IsEmail()\\n  email: string;\\n}",
+    "question": "全局 ValidationPipe 生效时，email 无效会怎样？\n\n```\nexport class CreateUserDto {\n  @IsEmail()\n  email: string;\n}\n```",
     "options": [
       "值会被静默转换",
       "该属性总会被移除",
@@ -1120,7 +1122,7 @@ export const questions = [
   {
     "id": 65,
     "type": "practical",
-    "question": "该 pipe 选项有什么作用？\\napp.useGlobalPipes(new ValidationPipe({ whitelist: true }));",
+    "question": "该 pipe 选项有什么作用？\n\n```\napp.useGlobalPipes(new ValidationPipe({ whitelist: true }));\n```",
     "options": [
       "从 DTO 中剔除没有校验装饰器的属性",
       "允许所有未知属性",
@@ -1138,7 +1140,7 @@ export const questions = [
   {
     "id": 66,
     "type": "practical",
-    "question": "启用 ClassSerializerInterceptor 时，什么会被序列化？\\nexport class UserDto {\\n  @Exclude()\\n  password: string;\\n  @Expose()\\n  name: string;\\n}",
+    "question": "启用 ClassSerializerInterceptor 时，什么会被序列化？\n\n```\nexport class UserDto {\n  @Exclude()\n  password: string;\n  @Expose()\n  name: string;\n}\n```",
     "options": [
       "password 和 name 两者",
       "仅 name",
@@ -1156,7 +1158,7 @@ export const questions = [
   {
     "id": 67,
     "type": "practical",
-    "question": "Nest 默认发送什么状态码？\\n@Get()\\nfind() {\\n  throw new NotFoundException(\"missing\");\\n}",
+    "question": "Nest 默认发送什么状态码？\n\n```\n@Get()\nfind() {\n  throw new NotFoundException(\"missing\");\n}\n```",
     "options": [
       "200",
       "400",
@@ -1173,7 +1175,7 @@ export const questions = [
   {
     "id": 68,
     "type": "practical",
-    "question": "该拦截器对响应的效应是什么？\\nexport class TimingInterceptor implements NestInterceptor {\\n  intercept(ctx: ExecutionContext, next: CallHandler) {\\n    return next.handle().pipe(tap((v) => v));\\n  }\\n}",
+    "question": "该拦截器对响应的效应是什么？\n\n```\nexport class TimingInterceptor implements NestInterceptor {\n  intercept(ctx: ExecutionContext, next: CallHandler) {\n    return next.handle().pipe(tap((v) => v));\n  }\n}\n```",
     "options": [
       "阻止所有响应",
       "更改状态为 201",
@@ -1191,7 +1193,7 @@ export const questions = [
   {
     "id": 69,
     "type": "practical",
-    "question": "该模块配置做了什么？\\n@Module({\\n  imports: [TypeOrmModule.forRoot({ type: \"sqlite\", database: \"db.sqlite\", autoLoadEntities: true })]\\n})\\nexport class AppModule {}",
+    "question": "该模块配置做了什么？\n\n```\n@Module({\n  imports: [TypeOrmModule.forRoot({ type: \"sqlite\", database: \"db.sqlite\", autoLoadEntities: true })]\n})\nexport class AppModule {}\n```",
     "options": [
       "禁用数据库连接",
       "注册带自动加载实体的 TypeORM 连接",
@@ -1209,7 +1211,7 @@ export const questions = [
   {
     "id": 70,
     "type": "practical",
-    "question": "该构造函数能解析需要哪种 provider 注册？\\n@Injectable()\\nexport class UserService {\\n  constructor(@InjectRepository(User) private repo: Repository<User>) {}\\n}",
+    "question": "该构造函数能解析需要哪种 provider 注册？\n\n```\n@Injectable()\nexport class UserService {\n  constructor(@InjectRepository(User) private repo: Repository<User>) {}\n}\n```",
     "options": [
       "TypeOrmModule.forFeature([User])",
       "CacheModule.register()",
@@ -1227,7 +1229,7 @@ export const questions = [
   {
     "id": 71,
     "type": "practical",
-    "question": "该 service 在启动时做了什么？\\n@Injectable()\\nexport class PrismaService extends PrismaClient implements OnModuleInit {\\n  async onModuleInit() { await this.$connect(); }\\n}",
+    "question": "该 service 在启动时做了什么？\n\n```\n@Injectable()\nexport class PrismaService extends PrismaClient implements OnModuleInit {\n  async onModuleInit() { await this.$connect(); }\n}\n```",
     "options": [
       "删除数据库",
       "填充示例用户",
@@ -1245,7 +1247,7 @@ export const questions = [
   {
     "id": 72,
     "type": "practical",
-    "question": "注入的 model 允许该 service 做什么？\\nconstructor(@InjectModel(Cat.name) private model: Model<Cat>) {}",
+    "question": "注入的 model 允许该 service 做什么？\n\n```\nconstructor(@InjectModel(Cat.name) private model: Model<Cat>) {}\n```",
     "options": [
       "发送 HTTP 请求",
       "读取配置值",
@@ -1280,7 +1282,7 @@ export const questions = [
   {
     "id": 74,
     "type": "practical",
-    "question": "如果第二次 save 抛出异常会怎样？\\nawait this.dataSource.manager.transaction(async (manager) => {\\n  await manager.save(a);\\n  await manager.save(b);\\n});",
+    "question": "如果第二次 save 抛出异常会怎样？\n\n```\nawait this.dataSource.manager.transaction(async (manager) => {\n  await manager.save(a);\n  await manager.save(b);\n});\n```",
     "options": [
       "两次保存都保持已提交",
       "第一次保存随事务回滚",
@@ -1298,7 +1300,7 @@ export const questions = [
   {
     "id": 75,
     "type": "practical",
-    "question": "键缺失时 value 包含什么？\\nconst value = await this.cacheManager.get(\"key\");",
+    "question": "键缺失时 value 包含什么？\n\n```\nconst value = await this.cacheManager.get(\"key\");\n```",
     "options": [
       "空字符串",
       "0",
@@ -1315,7 +1317,7 @@ export const questions = [
   {
     "id": 76,
     "type": "practical",
-    "question": "ConfigService 通常从哪里读取 PORT？\\nconstructor(private config: ConfigService) {}\\ngetPort() { return this.config.get<string>(\"PORT\"); }",
+    "question": "ConfigService 通常从哪里读取 PORT？\n\n```\nconstructor(private config: ConfigService) {}\ngetPort() { return this.config.get<string>(\"PORT\"); }\n```",
     "options": [
       "仅从命令行标志",
       "仅从硬编码值",
@@ -1332,7 +1334,7 @@ export const questions = [
   {
     "id": 77,
     "type": "practical",
-    "question": "默认日志输出包含什么？\\nprivate readonly logger = new Logger(CatsService.name);\\nthis.logger.log(\"created\");",
+    "question": "默认日志输出包含什么？\n\n```\nprivate readonly logger = new Logger(CatsService.name);\nthis.logger.log(\"created\");\n```",
     "options": [
       "上下文名称 CatsService 和消息",
       "仅堆栈跟踪",
@@ -1349,7 +1351,7 @@ export const questions = [
   {
     "id": 78,
     "type": "practical",
-    "question": "在 Passport JWT strategy 中，返回的对象被放在哪里？\\nasync validate(payload: any) {\\n  return { userId: payload.sub, username: payload.username };\\n}",
+    "question": "在 Passport JWT strategy 中，返回的对象被放在哪里？\n\n```\nasync validate(payload: any) {\n  return { userId: payload.sub, username: payload.username };\n}\n```",
     "options": [
       "响应头中",
       "请求上作为 req.user",
@@ -1367,7 +1369,7 @@ export const questions = [
   {
     "id": 79,
     "type": "practical",
-    "question": "此处返回 true 意味着什么？\\nconst roles = this.reflector.get<string[]>(\"roles\", context.getHandler());\\nif (!roles) return true;",
+    "question": "此处返回 true 意味着什么？\n\n```\nconst roles = this.reflector.get<string[]>(\"roles\", context.getHandler());\nif (!roles) return true;\n```",
     "options": [
       "路由被删除",
       "请求被记录",
@@ -1385,7 +1387,7 @@ export const questions = [
   {
     "id": 80,
     "type": "practical",
-    "question": "客户端发送 chat 消息 hello 时会发生什么？\\n@SubscribeMessage(\"chat\")\\nhandleMessage(@MessageBody() data: string) {\\n  return data;\\n}",
+    "question": "客户端发送 chat 消息 hello 时会发生什么？\n\n```\n@SubscribeMessage(\"chat\")\nhandleMessage(@MessageBody() data: string) {\n  return data;\n}\n```",
     "options": [
       "什么也不发生，事件被忽略",
       "抛出 404 错误",
@@ -1403,7 +1405,7 @@ export const questions = [
   {
     "id": 81,
     "type": "practical",
-    "question": "这个 resolver 定义了什么？\\n@Resolver(() => Cat)\\nexport class CatsResolver {\\n  @Query(() => [Cat])\\n  cats() { return []; }\\n}",
+    "question": "这个 resolver 定义了什么？\n\n```\n@Resolver(() => Cat)\nexport class CatsResolver {\n  @Query(() => [Cat])\n  cats() { return []; }\n}\n```",
     "options": [
       "名为 cats 的 GraphQL 查询，返回 Cat 列表",
       "REST 端点 GET /cats",
@@ -1421,7 +1423,7 @@ export const questions = [
   {
     "id": 82,
     "type": "practical",
-    "question": "handleCron 多久运行一次？\\n@Cron(\"0 * * * *\")\\nhandleCron() {\\n  console.log(\"tick\");\\n}",
+    "question": "handleCron 多久运行一次？\n\n```\n@Cron(\"0 * * * *\")\nhandleCron() {\n  console.log(\"tick\");\n}\n```",
     "options": [
       "每秒",
       "每小时开始时",
@@ -1438,7 +1440,7 @@ export const questions = [
   {
     "id": 83,
     "type": "practical",
-    "question": "这次调用做了什么？\\nawait this.emailQueue.add(\"welcome\", { userId: 42 });",
+    "question": "这次调用做了什么？\n\n```\nawait this.emailQueue.add(\"welcome\", { userId: 42 });\n```",
     "options": [
       "立即发送邮件",
       "删除队列作业",
@@ -1455,7 +1457,7 @@ export const questions = [
   {
     "id": 84,
     "type": "practical",
-    "question": "module.get(CalcService) 返回什么？\\nconst module = await Test.createTestingModule({ providers: [CalcService] }).compile();\\nconst service = module.get(CalcService);",
+    "question": "```\nmodule.get(CalcService) 返回什么？\nconst module = await Test.createTestingModule({ providers: [CalcService] }).compile();\nconst service = module.get(CalcService);\n```",
     "options": [
       "TestingModule builder",
       "调用 init 前为 undefined",
@@ -1473,7 +1475,7 @@ export const questions = [
   {
     "id": 85,
     "type": "practical",
-    "question": "这个端到端测试做了什么？\\nconst res = await request(app.getHttpServer())\\n  .get(\"/cats\")\\n  .expect(200);",
+    "question": "这个端到端测试做了什么？\n\n```\nconst res = await request(app.getHttpServer())\n  .get(\"/cats\")\n  .expect(200);\n```",
     "options": [
       "向 Nest HTTP 服务器发送 GET /cats 并断言状态为 200",
       "启动微服务监听器",
@@ -1490,7 +1492,7 @@ export const questions = [
   {
     "id": 86,
     "type": "practical",
-    "question": "哪个 CLI 命令创建了这个空模块类？\\n// nest g module users\\n@Module({})\\nexport class UsersModule {}",
+    "question": "哪个 CLI 命令创建了这个空模块类？\n\n```\n// nest g module users\n@Module({})\nexport class UsersModule {}\n```",
     "options": [
       "nest g module users",
       "nest g service users",
@@ -1508,7 +1510,7 @@ export const questions = [
   {
     "id": 87,
     "type": "practical",
-    "question": "生成的文档在哪里提供服务？\\nconst document = SwaggerModule.createDocument(app, config);\\nSwaggerModule.setup(\"api\", app, document);",
+    "question": "生成的文档在哪里提供服务？\n\n```\nconst document = SwaggerModule.createDocument(app, config);\nSwaggerModule.setup(\"api\", app, document);\n```",
     "options": [
       "/docs 处",
       "/swagger 处",
@@ -1525,7 +1527,7 @@ export const questions = [
   {
     "id": 88,
     "type": "practical",
-    "question": "这个微服务处理器做了什么？\\n@MessagePattern(\"sum\")\\nsum(@Payload() data: number[]) {\\n  return data.reduce((a, b) => a + b, 0);\\n}",
+    "question": "这个微服务处理器做了什么？\n\n```\n@MessagePattern(\"sum\")\nsum(@Payload() data: number[]) {\n  return data.reduce((a, b) => a + b, 0);\n}\n```",
     "options": [
       "处理 GET /sum",
       "监听 WebSocket 命名空间",
@@ -1543,7 +1545,7 @@ export const questions = [
   {
     "id": 89,
     "type": "practical",
-    "question": "这段代码在 HTTP guard 中获取什么？\\nconst http = context.switchToHttp();\\nconst req = http.getRequest();",
+    "question": "这段代码在 HTTP guard 中获取什么？\n\n```\nconst http = context.switchToHttp();\nconst req = http.getRequest();\n```",
     "options": [
       "数据库 repository",
       "底层 HTTP 请求对象",
@@ -1561,7 +1563,7 @@ export const questions = [
   {
     "id": 90,
     "type": "practical",
-    "question": "这行 bootstrap 代码的效果是什么？\\napp.useGlobalFilters(new AllExceptionsFilter());",
+    "question": "这行 bootstrap 代码的效果是什么？\n\n```\napp.useGlobalFilters(new AllExceptionsFilter());\n```",
     "options": [
       "所有未处理异常都由 AllExceptionsFilter 处理",
       "所有路由都需要认证",
@@ -1579,7 +1581,7 @@ export const questions = [
   {
     "id": 91,
     "type": "practical",
-    "question": "这个 forRoot 方法的用途是什么？\\nstatic forRoot(options: Options): DynamicModule {\\n  return { module: LibModule, providers: [{ provide: OPTIONS, useValue: options }], exports: [OPTIONS] };\\n}",
+    "question": "这个 forRoot 方法的用途是什么？\n\n```\nstatic forRoot(options: Options): DynamicModule {\n  return { module: LibModule, providers: [{ provide: OPTIONS, useValue: options }], exports: [OPTIONS] };\n}\n```",
     "options": [
       "注册全局异常过滤器",
       "bootstrap HTTP 服务器",
@@ -1597,7 +1599,7 @@ export const questions = [
   {
     "id": 92,
     "type": "practical",
-    "question": "POST 请求体 name 为 Ana 时，create 返回什么？\\n@Post()\\ncreate(@Body() dto: CreateUserDto) {\\n  return dto;\\n}",
+    "question": "POST 请求体 name 为 Ana 时，create 返回什么？\n\n```\n@Post()\ncreate(@Body() dto: CreateUserDto) {\n  return dto;\n}\n```",
     "options": [
       "空对象",
       "字符串 Ana",
@@ -1615,7 +1617,7 @@ export const questions = [
   {
     "id": 93,
     "type": "practical",
-    "question": "transform: true 启用了什么？\\napp.useGlobalPipes(new ValidationPipe({ transform: true }));",
+    "question": "transform: true 启用了什么？\n\n```\napp.useGlobalPipes(new ValidationPipe({ transform: true }));\n```",
     "options": [
       "跳过校验",
       "将普通请求对象转换为 DTO 类实例",
@@ -1633,7 +1635,7 @@ export const questions = [
   {
     "id": 94,
     "type": "practical",
-    "question": "AuthGuard 何时针对 GET /me 运行？\\n@UseGuards(AuthGuard)\\n@Get(\"me\")\\nme() { return \"ok\"; }",
+    "question": "AuthGuard 何时针对 GET /me 运行？\n\n```\n@UseGuards(AuthGuard)\n@Get(\"me\")\nme() { return \"ok\"; }\n```",
     "options": [
       "me 处理器执行之前",
       "响应发送之后",
@@ -1651,7 +1653,7 @@ export const questions = [
   {
     "id": 95,
     "type": "practical",
-    "question": "没有 authorization 请求头的请求会怎样？\\nexport function auth(req: any, res: any, next: () => void) {\\n  if (!req.headers.authorization) return res.status(401).send();\\n  next();\\n}",
+    "question": "没有 authorization 请求头的请求会怎样？\n\n```\nexport function auth(req: any, res: any, next: () => void) {\n  if (!req.headers.authorization) return res.status(401).send();\n  next();\n}\n```",
     "options": [
       "继续到达处理器",
       "重定向到 /login",
@@ -1668,7 +1670,7 @@ export const questions = [
   {
     "id": 96,
     "type": "practical",
-    "question": "@CurrentUser(\"id\") 返回什么？\\nexport const CurrentUser = createParamDecorator(\\n  (data: string, ctx: ExecutionContext) => {\\n    const req = ctx.switchToHttp().getRequest();\\n    return data ? req.user[data] : req.user;\\n  }\\n);",
+    "question": "```\n@CurrentUser(\"id\") 返回什么？\nexport const CurrentUser = createParamDecorator(\n  (data: string, ctx: ExecutionContext) => {\n    const req = ctx.switchToHttp().getRequest();\n    return data ? req.user[data] : req.user;\n  }\n);\n```",
     "options": [
       "完整的请求对象",
       "响应体",
@@ -1686,7 +1688,7 @@ export const questions = [
   {
     "id": 97,
     "type": "practical",
-    "question": "Nest 为何不发送该处理器的返回值？\\n@Get(\"download\")\\ndownload(@Res() res: Response) {\\n  res.download(\"file.txt\");\\n}",
+    "question": "Nest 为何不发送该处理器的返回值？\n\n```\n@Get(\"download\")\ndownload(@Res() res: Response) {\n  res.download(\"file.txt\");\n}\n```",
     "options": [
       "因为 @Res() 将响应控制权交给处理器",
       "因为 GET 处理器从不返回值",
@@ -1704,7 +1706,7 @@ export const questions = [
   {
     "id": 98,
     "type": "practical",
-    "question": "启用 ValidationPipe 后，哪个载荷能通过校验？\\nexport class CreateUserDto {\\n  @IsEmail()\\n  @IsNotEmpty()\\n  email: string;\\n}",
+    "question": "启用 ValidationPipe 后，哪个载荷能通过校验？\n\n```\nexport class CreateUserDto {\n  @IsEmail()\n  @IsNotEmpty()\n  email: string;\n}\n```",
     "options": [
       "{ email: 123 }",
       "{ email: \"user@example.com\" }",
@@ -1722,7 +1724,7 @@ export const questions = [
   {
     "id": 99,
     "type": "practical",
-    "question": "该钩子何时被调用？\\nasync beforeApplicationShutdown(signal?: string) {\\n  await this.db.close();\\n}",
+    "question": "该钩子何时被调用？\n\n```\nasync beforeApplicationShutdown(signal?: string) {\n  await this.db.close();\n}\n```",
     "options": [
       "导入新模块时",
       "每次请求时",
@@ -1739,7 +1741,7 @@ export const questions = [
   {
     "id": 100,
     "type": "practical",
-    "question": "哪个 URL 能到达 cats controller 中用 @Get(\"x\") 声明的处理器？\\nconst app = await NestFactory.create(AppModule);\\napp.setGlobalPrefix(\"api\");\\napp.enableCors();\\nawait app.listen(3000);",
+    "question": "哪个 URL 能到达 cats controller 中用 @Get(\"x\") 声明的处理器？\n\n```\nconst app = await NestFactory.create(AppModule);\napp.setGlobalPrefix(\"api\");\napp.enableCors();\nawait app.listen(3000);\n```",
     "options": [
       "http://localhost:3000/cats/x",
       "http://localhost:3000/api",
@@ -2639,7 +2641,7 @@ export const questions = [
   {
     "id": 151,
     "type": "practical",
-    "question": "当请求体包含 { name: \"Ann\", role: \"admin\" } 时会发生什么？\\nclass CreateDto {\\n  @IsString() name: string;\\n}\\n@Post()\\ncreate(@Body(new ValidationPipe({ whitelist: true })) dto: CreateDto) {\\n  return dto;\\n}",
+    "question": "当请求体包含 { name: \"Ann\", role: \"admin\" } 时会发生什么？\n\n```\nclass CreateDto {\n  @IsString() name: string;\n}\n@Post()\ncreate(@Body(new ValidationPipe({ whitelist: true })) dto: CreateDto) {\n  return dto;\n}\n```",
     "options": [
       "两个字段都返回",
       "name 从 dto 中被移除",
@@ -2657,7 +2659,7 @@ export const questions = [
   {
     "id": 152,
     "type": "practical",
-    "question": "启用 ValidationPipe 后，哪个请求体可以被接受？\\nclass UserDto {\\n  @IsEmail() email: string;\\n  @MinLength(6) password: string;\\n}\\n@Post()\\nsignup(@Body() dto: UserDto) { return dto; }",
+    "question": "启用 ValidationPipe 后，哪个请求体可以被接受？\n\n```\nclass UserDto {\n  @IsEmail() email: string;\n  @MinLength(6) password: string;\n}\n@Post()\nsignup(@Body() dto: UserDto) { return dto; }\n```",
     "options": [
       "{ email: \"not-an-email\", password: \"123456\" }",
       "{ email: \"a@b.com\", password: \"12345\" }",
@@ -2675,7 +2677,7 @@ export const questions = [
   {
     "id": 153,
     "type": "practical",
-    "question": "响应中会出现哪个属性？\\nclass UserEntity {\\n  @Exclude() password: string;\\n  @Expose() name: string;\\n}\\n@UseInterceptors(ClassSerializerInterceptor)\\n@Get()\\nme() { return new UserEntity(); }",
+    "question": "响应中会出现哪个属性？\n\n```\nclass UserEntity {\n  @Exclude() password: string;\n  @Expose() name: string;\n}\n@UseInterceptors(ClassSerializerInterceptor)\n@Get()\nme() { return new UserEntity(); }\n```",
     "options": [
       "password 和 name 都会出现",
       "只有 name",
@@ -2693,7 +2695,7 @@ export const questions = [
   {
     "id": 154,
     "type": "practical",
-    "question": "启用 ClassSerializerInterceptor 后，输出是什么？\\nclass UserDto {\\n  @Exclude({ toPlainOnly: true }) secret: string;\\n  name: string;\\n}\\n@Get()\\nuser(): UserDto { return Object.assign(new UserDto(), { secret: \"x\", name: \"Ann\" }); }",
+    "question": "启用 ClassSerializerInterceptor 后，输出是什么？\n\n```\nclass UserDto {\n  @Exclude({ toPlainOnly: true }) secret: string;\n  name: string;\n}\n@Get()\nuser(): UserDto { return Object.assign(new UserDto(), { secret: \"x\", name: \"Ann\" }); }\n```",
     "options": [
       "{ name: \"Ann\" }",
       "{ secret: \"x\", name: \"Ann\" }",
@@ -2710,7 +2712,7 @@ export const questions = [
   {
     "id": 155,
     "type": "practical",
-    "question": "这个过滤器对 NotFoundException 响应什么？\\n@Catch(HttpException)\\nclass MyFilter implements ExceptionFilter {\\n  catch(exception: HttpException, host: ArgumentsHost) {\\n    host.switchToHttp().getResponse()\\n      .status(exception.getStatus()).send({ ok: false });\\n  }\\n}",
+    "question": "这个过滤器对 NotFoundException 响应什么？\n\n```\n@Catch(HttpException)\nclass MyFilter implements ExceptionFilter {\n  catch(exception: HttpException, host: ArgumentsHost) {\n    host.switchToHttp().getResponse()\n      .status(exception.getStatus()).send({ ok: false });\n  }\n}\n```",
     "options": [
       "500 并附带 Nest 默认错误响应体",
       "200 并附带空响应体",
@@ -2727,7 +2729,7 @@ export const questions = [
   {
     "id": 156,
     "type": "practical",
-    "question": "哪个异常类默认产生 HTTP 400？\\n@Get()\\nfail() {\\n  throw new BadRequestException(\"bad input\");\\n}",
+    "question": "哪个异常类默认产生 HTTP 400？\n\n```\n@Get()\nfail() {\n  throw new BadRequestException(\"bad input\");\n}\n```",
     "options": [
       "UnauthorizedException",
       "InternalServerErrorException",
@@ -2744,7 +2746,7 @@ export const questions = [
   {
     "id": 157,
     "type": "practical",
-    "question": "如何为整个应用激活这个过滤器？\\n@Catch()\\nclass AllFilter implements ExceptionFilter {\\n  catch(exception: unknown, host: ArgumentsHost) {\\n    host.switchToHttp().getResponse().status(500).send(\"error\");\\n  }\\n}",
+    "question": "如何为整个应用激活这个过滤器？\n\n```\n@Catch()\nclass AllFilter implements ExceptionFilter {\n  catch(exception: unknown, host: ArgumentsHost) {\n    host.switchToHttp().getResponse().status(500).send(\"error\");\n  }\n}\n```",
     "options": [
       "app.useGlobalPipes(new AllFilter())",
       "app.useGlobalFilters(new AllFilter())",
@@ -2762,7 +2764,7 @@ export const questions = [
   {
     "id": 158,
     "type": "practical",
-    "question": "响应体是什么？\\n@Injectable()\\nclass WrapInterceptor implements NestInterceptor {\\n  intercept(ctx: ExecutionContext, next: CallHandler) {\\n    return next.handle().pipe(map(data => ({ data, ok: true })));\\n  }\\n}\\n@UseInterceptors(WrapInterceptor)\\n@Get()\\nlist() { return [1, 2]; }",
+    "question": "响应体是什么？\n\n```\n@Injectable()\nclass WrapInterceptor implements NestInterceptor {\n  intercept(ctx: ExecutionContext, next: CallHandler) {\n    return next.handle().pipe(map(data => ({ data, ok: true })));\n  }\n}\n@UseInterceptors(WrapInterceptor)\n@Get()\nlist() { return [1, 2]; }\n```",
     "options": [
       "{ data: [1, 2], ok: true }",
       "[1, 2]",
@@ -2779,7 +2781,7 @@ export const questions = [
   {
     "id": 159,
     "type": "practical",
-    "question": "日志行在何时执行？\\n@Injectable()\\nclass TimingInterceptor implements NestInterceptor {\\n  intercept(ctx: ExecutionContext, next: CallHandler) {\\n    const start = Date.now();\\n    return next.handle().pipe(tap(() => console.log(Date.now() - start)));\\n  }\\n}",
+    "question": "日志行在何时执行？\n\n```\n@Injectable()\nclass TimingInterceptor implements NestInterceptor {\n  intercept(ctx: ExecutionContext, next: CallHandler) {\n    const start = Date.now();\n    return next.handle().pipe(tap(() => console.log(Date.now() - start)));\n  }\n}\n```",
     "options": [
       "处理函数开始之前",
       "仅当抛出异常时",
@@ -2797,7 +2799,7 @@ export const questions = [
   {
     "id": 160,
     "type": "practical",
-    "question": "应用这个守卫且它返回 false 时会发生什么？\\n@Injectable()\\nclass AuthGuard implements CanActivate {\\n  canActivate(ctx: ExecutionContext) {\\n    return !!ctx.switchToHttp().getRequest().headers.token;\\n  }\\n}\\n@UseGuards(AuthGuard)\\n@Get()\\nsecret() { return \"ok\"; }",
+    "question": "应用这个守卫且它返回 false 时会发生什么？\n\n```\n@Injectable()\nclass AuthGuard implements CanActivate {\n  canActivate(ctx: ExecutionContext) {\n    return !!ctx.switchToHttp().getRequest().headers.token;\n  }\n}\n@UseGuards(AuthGuard)\n@Get()\nsecret() { return \"ok\"; }\n```",
     "options": [
       "处理函数在 token 为 undefined 的情况下运行",
       "Nest 抛出 BadRequestException",
@@ -2815,7 +2817,7 @@ export const questions = [
   {
     "id": 161,
     "type": "practical",
-    "question": "对于 GET /items/12，处理函数接收到什么？\\n@Get(\":id\")\\nget(@Param(\"id\", ParseIntPipe) id: number) {\\n  return typeof id;\\n}",
+    "question": "对于 GET /items/12，处理函数接收到什么？\n\n```\n@Get(\":id\")\nget(@Param(\"id\", ParseIntPipe) id: number) {\n  return typeof id;\n}\n```",
     "options": [
       "字符串 \"12\"",
       "数字 12",
@@ -2833,7 +2835,7 @@ export const questions = [
   {
     "id": 162,
     "type": "practical",
-    "question": "这个中间件做什么？\\nconst logger = (req: Request, res: Response, next: NextFunction) => {\\n  console.log(req.method);\\n  next();\\n};\\nexport class AppModule implements NestModule {\\n  configure(c: MiddlewareConsumer) { c.apply(logger).forRoutes(\"*\"); }\\n}",
+    "question": "这个中间件做什么？\n\n```\nconst logger = (req: Request, res: Response, next: NextFunction) => {\n  console.log(req.method);\n  next();\n};\nexport class AppModule implements NestModule {\n  configure(c: MiddlewareConsumer) { c.apply(logger).forRoutes(\"*\"); }\n}\n```",
     "options": [
       "记录每条路由的 HTTP 方法",
       "记录响应体",
@@ -2850,7 +2852,7 @@ export const questions = [
   {
     "id": 163,
     "type": "practical",
-    "question": "哪个值被注入到 userId？\\nexport const User = createParamDecorator((data: string, ctx: ExecutionContext) => {\\n  const req = ctx.switchToHttp().getRequest();\\n  return req.user[data];\\n});\\n@Get()\\nme(@User(\"id\") userId: string) { return userId; }",
+    "question": "哪个值被注入到 userId？\n\n```\nexport const User = createParamDecorator((data: string, ctx: ExecutionContext) => {\n  const req = ctx.switchToHttp().getRequest();\n  return req.user[data];\n});\n@Get()\nme(@User(\"id\") userId: string) { return userId; }\n```",
     "options": [
       "整个请求对象",
       "字符串 \"id\"",
@@ -2868,7 +2870,7 @@ export const questions = [
   {
     "id": 164,
     "type": "practical",
-    "question": "对于带有请求头 x-trace: abc 的请求，这个处理函数返回什么？\\n@Get()\\ntrace(@Req() req: Request) {\\n  return req.headers[\"x-trace\"];\\n}",
+    "question": "对于带有请求头 x-trace: abc 的请求，这个处理函数返回什么？\n\n```\n@Get()\ntrace(@Req() req: Request) {\n  return req.headers[\"x-trace\"];\n}\n```",
     "options": [
       "完整的请求头对象",
       "undefined",
@@ -2886,7 +2888,7 @@ export const questions = [
   {
     "id": 165,
     "type": "practical",
-    "question": "这个模块允许什么？\\n@Module({\\n  providers: [ConfigService],\\n  exports: [ConfigService]\\n})\\nexport class ConfigModule {}",
+    "question": "这个模块允许什么？\n\n```\n@Module({\n  providers: [ConfigService],\n  exports: [ConfigService]\n})\nexport class ConfigModule {}\n```",
     "options": [
       "只有 ConfigModule 能使用 ConfigService",
       "任何导入 ConfigModule 的模块都可以注入 ConfigService",
@@ -2904,7 +2906,7 @@ export const questions = [
   {
     "id": 166,
     "type": "practical",
-    "question": "作为 API_URL 注入的值是什么？\\n@Module({\\n  providers: [{\\n    provide: \"API_URL\",\\n    useFactory: () => process.env.API_URL || \"http://localhost\"\\n  }]\\n})\\nexport class AppModule {}",
+    "question": "作为 API_URL 注入的值是什么？\n\n```\n@Module({\n  providers: [{\n    provide: \"API_URL\",\n    useFactory: () => process.env.API_URL || \"http://localhost\"\n  }]\n})\nexport class AppModule {}\n```",
     "options": [
       "process.env.API_URL 的值或 http://localhost",
       "字符串 \"API_URL\"",
@@ -2922,7 +2924,7 @@ export const questions = [
   {
     "id": 167,
     "type": "practical",
-    "question": "控制器应如何注入这个提供者？\\n@Module({\\n  providers: [{ provide: \"TOKEN\", useValue: { key: \"abc\" } }]\\n})\\nexport class AppModule {}",
+    "question": "控制器应如何注入这个提供者？\n\n```\n@Module({\n  providers: [{ provide: \"TOKEN\", useValue: { key: \"abc\" } }]\n})\nexport class AppModule {}\n```",
     "options": [
       "constructor(token: TOKEN)",
       "constructor(token: string)",
@@ -2940,7 +2942,7 @@ export const questions = [
   {
     "id": 168,
     "type": "practical",
-    "question": "关闭时这些钩子按什么顺序运行？\\nexport class AppService implements OnModuleDestroy, OnApplicationShutdown {\\n  onModuleDestroy() { console.log(\"module\"); }\\n  onApplicationShutdown() { console.log(\"app\"); }\\n}",
+    "question": "关闭时这些钩子按什么顺序运行？\n\n```\nexport class AppService implements OnModuleDestroy, OnApplicationShutdown {\n  onModuleDestroy() { console.log(\"module\"); }\n  onApplicationShutdown() { console.log(\"app\"); }\n}\n```",
     "options": [
       "先 app 后 module",
       "只有 module",
@@ -2957,7 +2959,7 @@ export const questions = [
   {
     "id": 169,
     "type": "practical",
-    "question": "这个配置块做什么？\\n@Module({\\n  imports: [TypeOrmModule.forRoot({\\n    type: \"postgres\", host: \"localhost\",\\n    entities: [Cat], synchronize: true\\n  })]\\n})\\nexport class AppModule {}",
+    "question": "这个配置块做什么？\n\n```\n@Module({\n  imports: [TypeOrmModule.forRoot({\n    type: \"postgres\", host: \"localhost\",\n    entities: [Cat], synchronize: true\n  })]\n})\nexport class AppModule {}\n```",
     "options": [
       "注册一个 MongoDB 客户端",
       "为 PostgreSQL 配置 TypeORM 数据源",
@@ -2975,7 +2977,7 @@ export const questions = [
   {
     "id": 170,
     "type": "practical",
-    "question": "这里注入了哪个仓库？\\n@Injectable()\\nexport class CatsService {\\n  constructor(\\n    @InjectRepository(Cat) private repo: Repository<Cat>\\n  ) {}\\n}",
+    "question": "这里注入了哪个仓库？\n\n```\n@Injectable()\nexport class CatsService {\n  constructor(\n    @InjectRepository(Cat) private repo: Repository<Cat>\n  ) {}\n}\n```",
     "options": [
       "Cat 的 TypeORM 仓库",
       "Cat 的 Mongoose 模型",
@@ -2993,7 +2995,7 @@ export const questions = [
   {
     "id": 171,
     "type": "practical",
-    "question": "这个查询返回什么？\\n@Injectable()\\nexport class CatsService {\\n  constructor(@InjectRepository(Cat) private repo: Repository<Cat>) {}\\n  find() { return this.repo.find({ where: { age: 3 } }); }\\n}",
+    "question": "这个查询返回什么？\n\n```\n@Injectable()\nexport class CatsService {\n  constructor(@InjectRepository(Cat) private repo: Repository<Cat>) {}\n  find() { return this.repo.find({ where: { age: 3 } }); }\n}\n```",
     "options": [
       "只有第一只猫",
       "一个计数",
@@ -3011,7 +3013,7 @@ export const questions = [
   {
     "id": 172,
     "type": "practical",
-    "question": "这里的 onModuleInit 起什么作用？\\n@Injectable()\\nexport class PrismaService extends PrismaClient implements OnModuleInit {\\n  async onModuleInit() { await this.$connect(); }\\n}",
+    "question": "这里的 onModuleInit 起什么作用？\n\n```\n@Injectable()\nexport class PrismaService extends PrismaClient implements OnModuleInit {\n  async onModuleInit() { await this.$connect(); }\n}\n```",
     "options": [
       "生成 Prisma 客户端",
       "关闭连接",
@@ -3030,7 +3032,7 @@ export const questions = [
   {
     "id": 173,
     "type": "practical",
-    "question": "这个 Prisma 调用返回什么？\\n@Injectable()\\nexport class UserService {\\n  constructor(private prisma: PrismaService) {}\\n  list() { return this.prisma.user.findMany({ where: { active: true } }); }\\n}",
+    "question": "这个 Prisma 调用返回什么？\n\n```\n@Injectable()\nexport class UserService {\n  constructor(private prisma: PrismaService) {}\n  list() { return this.prisma.user.findMany({ where: { active: true } }); }\n}\n```",
     "options": [
       "单个用户",
       "所有活跃用户",
@@ -3048,7 +3050,7 @@ export const questions = [
   {
     "id": 174,
     "type": "practical",
-    "question": "哪个令牌提供 Cat 模型？\\n@Injectable()\\nexport class CatsService {\\n  constructor(@InjectModel(Cat.name) private catModel: Model<CatDocument>) {}\\n  list() { return this.catModel.find().exec(); }\\n}",
+    "question": "哪个令牌提供 Cat 模型？\n\n```\n@Injectable()\nexport class CatsService {\n  constructor(@InjectModel(Cat.name) private catModel: Model<CatDocument>) {}\n  list() { return this.catModel.find().exec(); }\n}\n```",
     "options": [
       "forFeature 提供的令牌 Cat.name",
       "Cat 类本身",
@@ -3066,7 +3068,7 @@ export const questions = [
   {
     "id": 175,
     "type": "practical",
-    "question": "这个自定义仓库公开了什么？\\n@Injectable()\\nexport class CatRepository {\\n  constructor(@InjectRepository(Cat) private repo: Repository<Cat>) {}\\n  findByName(name: string) { return this.repo.find({ where: { name } }); }\\n}",
+    "question": "这个自定义仓库公开了什么？\n\n```\n@Injectable()\nexport class CatRepository {\n  constructor(@InjectRepository(Cat) private repo: Repository<Cat>) {}\n  findByName(name: string) { return this.repo.find({ where: { name } }); }\n}\n```",
     "options": [
       "只有 TypeORM 内置方法",
       "一个新的数据库连接",
@@ -3084,7 +3086,7 @@ export const questions = [
   {
     "id": 176,
     "type": "practical",
-    "question": "如果第二次保存失败，会发生什么？\\nasync transfer(dataSource: DataSource) {\\n  await dataSource.transaction(async (manager) => {\\n    await manager.save(new Cat());\\n    await manager.save(new Cat());\\n  });\\n}",
+    "question": "如果第二次保存失败，会发生什么？\n\n```\nasync transfer(dataSource: DataSource) {\n  await dataSource.transaction(async (manager) => {\n    await manager.save(new Cat());\n    await manager.save(new Cat());\n  });\n}\n```",
     "options": [
       "两次保存都保留并提交",
       "只重试第二次保存",
@@ -3103,7 +3105,7 @@ export const questions = [
   {
     "id": 177,
     "type": "practical",
-    "question": "这里的缓存生命周期是多少？\\n@Module({\\n  imports: [CacheModule.register({ ttl: 5, isGlobal: true })]\\n})\\nexport class AppModule {}",
+    "question": "这里的缓存生命周期是多少？\n\n```\n@Module({\n  imports: [CacheModule.register({ ttl: 5, isGlobal: true })]\n})\nexport class AppModule {}\n```",
     "options": [
       "5 毫秒",
       "5 秒",
@@ -3121,7 +3123,7 @@ export const questions = [
   {
     "id": 178,
     "type": "practical",
-    "question": "@CacheTTL(60) 做什么？\\n@Controller(\"items\")\\nexport class ItemsController {\\n  @Get()\\n  @UseInterceptors(CacheInterceptor)\\n  @CacheTTL(60)\\n  list() { return []; }\\n}",
+    "question": "```\n@CacheTTL(60) 做什么？\n@Controller(\"items\")\nexport class ItemsController {\n  @Get()\n  @UseInterceptors(CacheInterceptor)\n  @CacheTTL(60)\n  list() { return []; }\n}\n```",
     "options": [
       "为该路由设置 60 秒的生命周期",
       "为该路由禁用缓存",
@@ -3139,7 +3141,7 @@ export const questions = [
   {
     "id": 179,
     "type": "practical",
-    "question": "如何从环境中读取 PORT？\\n@Injectable()\\nexport class AppService {\\n  constructor(private config: ConfigService) {}\\n  port() { return this.config.get<string>(\"PORT\"); }\\n}",
+    "question": "如何从环境中读取 PORT？\n\n```\n@Injectable()\nexport class AppService {\n  constructor(private config: ConfigService) {}\n  port() { return this.config.get<string>(\"PORT\"); }\n}\n```",
     "options": [
       "只能用 process.env.PORT",
       "ConfigModule.get(\"PORT\")",
@@ -3156,7 +3158,7 @@ export const questions = [
   {
     "id": 180,
     "type": "practical",
-    "question": "isGlobal: true 起什么作用？\\n@Module({\\n  imports: [ConfigModule.forRoot({ isGlobal: true })]\\n})\\nexport class AppModule {}",
+    "question": "isGlobal: true 起什么作用？\n\n```\n@Module({\n  imports: [ConfigModule.forRoot({ isGlobal: true })]\n})\nexport class AppModule {}\n```",
     "options": [
       "无需 ConfigService 就能使用环境值",
       "以全局模式启动应用",
@@ -3174,7 +3176,7 @@ export const questions = [
   {
     "id": 181,
     "type": "practical",
-    "question": "这个日志记录器会输出哪段文本？\\n@Injectable()\\nexport class CatsService {\\n  private readonly logger = new Logger(CatsService.name);\\n  find() { this.logger.log(\"finding cats\"); }\\n}",
+    "question": "这个日志记录器会输出哪段文本？\n\n```\n@Injectable()\nexport class CatsService {\n  private readonly logger = new Logger(CatsService.name);\n  find() { this.logger.log(\"finding cats\"); }\n}\n```",
     "options": [
       "只有 finding cats，没有上下文",
       "带有 CatsService 上下文的 finding cats",
@@ -3192,7 +3194,7 @@ export const questions = [
   {
     "id": 182,
     "type": "practical",
-    "question": "哪个调用写入 error 级别消息？\\n@Injectable()\\nexport class AppService {\\n  private readonly logger = new Logger(AppService.name);\\n  fail() { this.logger.error(\"db down\"); }\\n}",
+    "question": "哪个调用写入 error 级别消息？\n\n```\n@Injectable()\nexport class AppService {\n  private readonly logger = new Logger(AppService.name);\n  fail() { this.logger.error(\"db down\"); }\n}\n```",
     "options": [
       "logger.error(\"db down\")",
       "logger.log(\"db down\")",
@@ -3209,7 +3211,7 @@ export const questions = [
   {
     "id": 183,
     "type": "practical",
-    "question": "AuthGuard(\"local\") 使用什么？\\n@Controller(\"auth\")\\nexport class AuthController {\\n  @UseGuards(AuthGuard(\"local\"))\\n  @Post(\"login\")\\n  login(@Request() req) { return req.user; }\\n}",
+    "question": "```\nAuthGuard(\"local\") 使用什么？\n@Controller(\"auth\")\nexport class AuthController {\n  @UseGuards(AuthGuard(\"local\"))\n  @Post(\"login\")\n  login(@Request() req) { return req.user; }\n}\n```",
     "options": [
       "直接使用 JWT 密钥",
       "仅使用 ConfigService",
@@ -3227,7 +3229,7 @@ export const questions = [
   {
     "id": 184,
     "type": "practical",
-    "question": "对于被装饰的路由，getAllAndOverride(\"roles\", ...) 返回什么？\\n@Roles(\"admin\")\\n@Get(\"admin\")\\nadmin() { return \"ok\"; }\\nexport class RolesGuard implements CanActivate {\\n  constructor(private reflector: Reflector) {}\\n  canActivate(ctx: ExecutionContext) {\\n    return this.reflector.getAllAndOverride(\"roles\", [ctx.getHandler(), ctx.getClass()]) === undefined;\\n  }\\n}",
+    "question": "对于被装饰的路由，getAllAndOverride(\"roles\", ...) 返回什么？\n\n```\n@Roles(\"admin\")\n@Get(\"admin\")\nadmin() { return \"ok\"; }\nexport class RolesGuard implements CanActivate {\n  constructor(private reflector: Reflector) {}\n  canActivate(ctx: ExecutionContext) {\n    return this.reflector.getAllAndOverride(\"roles\", [ctx.getHandler(), ctx.getClass()]) === undefined;\n  }\n}\n```",
     "options": [
       "undefined",
       "\"admin\"",
@@ -3246,7 +3248,7 @@ export const questions = [
   {
     "id": 185,
     "type": "practical",
-    "question": "handleEvent 处理哪种消息？\\n@WebSocketGateway()\\nexport class EventsGateway {\\n  @SubscribeMessage(\"events\")\\n  handleEvent(@MessageBody() data: string): string {\\n    return data;\\n  }\\n}",
+    "question": "handleEvent 处理哪种消息？\n\n```\n@WebSocketGateway()\nexport class EventsGateway {\n  @SubscribeMessage(\"events\")\n  handleEvent(@MessageBody() data: string): string {\n    return data;\n  }\n}\n```",
     "options": [
       "任何 HTTP GET 请求",
       "名为 events 的消息",
@@ -3263,7 +3265,7 @@ export const questions = [
   {
     "id": 186,
     "type": "practical",
-    "question": "这个解析器定义了什么类型的字段？\\n@Resolver()\\nexport class CatsResolver {\\n  @Query(() => [Cat])\\n  cats() { return []; }\\n}",
+    "question": "这个解析器定义了什么类型的字段？\n\n```\n@Resolver()\nexport class CatsResolver {\n  @Query(() => [Cat])\n  cats() { return []; }\n}\n```",
     "options": [
       "返回 Cat 列表的查询",
       "返回单个 Cat 的变更",
@@ -3280,7 +3282,7 @@ export const questions = [
   {
     "id": 187,
     "type": "practical",
-    "question": "这个任务运行的频率是多少？\\n@Injectable()\\nexport class TasksService {\\n  @Cron(\"0 */2 * * * *\")\\n  handle() { console.log(\"tick\"); }\\n}",
+    "question": "这个任务运行的频率是多少？\n\n```\n@Injectable()\nexport class TasksService {\n  @Cron(\"0 */2 * * * *\")\n  handle() { console.log(\"tick\"); }\n}\n```",
     "options": [
       "每 2 秒",
       "每小时",
@@ -3297,7 +3299,7 @@ export const questions = [
   {
     "id": 188,
     "type": "practical",
-    "question": "哪个方法处理作业？\\n@Processor(\"email\")\\nexport class EmailProcessor {\\n  @Process(\"welcome\")\\n  async handle(job: Job) {\\n    await sendMail(job.data);\\n  }\\n}",
+    "question": "哪个方法处理作业？\n\n```\n@Processor(\"email\")\nexport class EmailProcessor {\n  @Process(\"welcome\")\n  async handle(job: Job) {\n    await sendMail(job.data);\n  }\n}\n```",
     "options": [
       "任何队列上的任何作业",
       "仅 HTTP 请求",
@@ -3314,7 +3316,7 @@ export const questions = [
   {
     "id": 189,
     "type": "practical",
-    "question": "module.get 返回什么？\\nconst module = await Test.createTestingModule({\\n  providers: [CatsService]\\n}).compile();\\nconst service = module.get<CatsService>(CatsService);",
+    "question": "module.get 返回什么？\n\n```\nconst module = await Test.createTestingModule({\n  providers: [CatsService]\n}).compile();\nconst service = module.get<CatsService>(CatsService);\n```",
     "options": [
       "一个已编译的 Nest 应用",
       "来自测试模块的 CatsService 实例",
@@ -3332,7 +3334,7 @@ export const questions = [
   {
     "id": 190,
     "type": "practical",
-    "question": "这个测试做了哪个断言？\\nconst app = moduleFixture.createNestApplication();\\nawait app.init();\\nreturn request(app.getHttpServer())\\n  .get(\"/cats\")\\n  .expect(200);",
+    "question": "这个测试做了哪个断言？\n\n```\nconst app = moduleFixture.createNestApplication();\nawait app.init();\nreturn request(app.getHttpServer())\n  .get(\"/cats\")\n  .expect(200);\n```",
     "options": [
       "GET /cats 以状态 200 响应",
       "POST /cats 创建一只猫",
@@ -3350,7 +3352,7 @@ export const questions = [
   {
     "id": 191,
     "type": "practical",
-    "question": "哪个 CLI 命令生成这个文件？\\n@Controller(\"cats\")\\nexport class CatsController {\\n  @Get()\\n  findAll() { return []; }\\n}",
+    "question": "哪个 CLI 命令生成这个文件？\n\n```\n@Controller(\"cats\")\nexport class CatsController {\n  @Get()\n  findAll() { return []; }\n}\n```",
     "options": [
       "nest g service cats",
       "nest g module cats",
@@ -3368,7 +3370,7 @@ export const questions = [
   {
     "id": 192,
     "type": "practical",
-    "question": "@ApiOperation 添加了什么？\\n@Controller(\"cats\")\\nexport class CatsController {\\n  @ApiOperation({ summary: \"List cats\" })\\n  @Get()\\n  findAll() { return []; }\\n}",
+    "question": "@ApiOperation 添加了什么？\n\n```\n@Controller(\"cats\")\nexport class CatsController {\n  @ApiOperation({ summary: \"List cats\" })\n  @Get()\n  findAll() { return []; }\n}\n```",
     "options": [
       "一条验证规则",
       "一条缓存指令",
@@ -3386,7 +3388,7 @@ export const questions = [
   {
     "id": 193,
     "type": "practical",
-    "question": "sum 是什么类型的处理函数？\\n@Controller()\\nexport class SumController {\\n  @MessagePattern(\"sum\")\\n  sum(@Payload() data: number[]) {\\n    return data.reduce((a, b) => a + b, 0);\\n  }\\n}",
+    "question": "sum 是什么类型的处理函数？\n\n```\n@Controller()\nexport class SumController {\n  @MessagePattern(\"sum\")\n  sum(@Payload() data: number[]) {\n    return data.reduce((a, b) => a + b, 0);\n  }\n}\n```",
     "options": [
       "一个 HTTP GET 处理函数",
       "用于请求-响应消息传递的消息模式处理函数",
@@ -3403,7 +3405,7 @@ export const questions = [
   {
     "id": 194,
     "type": "practical",
-    "question": "这行日志打印什么？\\n@Injectable()\\nclass AuditInterceptor implements NestInterceptor {\\n  intercept(ctx: ExecutionContext, next: CallHandler) {\\n    console.log(ctx.getClass().name, ctx.getHandler().name);\\n    return next.handle();\\n  }\\n}",
+    "question": "这行日志打印什么？\n\n```\n@Injectable()\nclass AuditInterceptor implements NestInterceptor {\n  intercept(ctx: ExecutionContext, next: CallHandler) {\n    console.log(ctx.getClass().name, ctx.getHandler().name);\n    return next.handle();\n  }\n}\n```",
     "options": [
       "控制器类名和处理函数方法名",
       "请求体和请求头",
@@ -3421,7 +3423,7 @@ export const questions = [
   {
     "id": 195,
     "type": "practical",
-    "question": "这个启动配置启用了什么？\\nasync function bootstrap() {\\n  const app = await NestFactory.create(AppModule);\\n  app.enableCors({ origin: \"https://example.com\" });\\n  await app.listen(3000);\\n}\\nbootstrap();",
+    "question": "这个启动配置启用了什么？\n\n```\nasync function bootstrap() {\n  const app = await NestFactory.create(AppModule);\n  app.enableCors({ origin: \"https://example.com\" });\n  await app.listen(3000);\n}\nbootstrap();\n```",
     "options": [
       "全局异常过滤器",
       "仅 HTTPS",
@@ -3439,7 +3441,7 @@ export const questions = [
   {
     "id": 196,
     "type": "practical",
-    "question": "对于 GET /cats/7，id 的值是什么？\\n@Controller(\"cats\")\\nexport class CatsController {\\n  @Get(\":id\")\\n  findOne(@Param(\"id\") id: string) {\\n    return id;\\n  }\\n}",
+    "question": "对于 GET /cats/7，id 的值是什么？\n\n```\n@Controller(\"cats\")\nexport class CatsController {\n  @Get(\":id\")\n  findOne(@Param(\"id\") id: string) {\n    return id;\n  }\n}\n```",
     "options": [
       "\"cats\"",
       "undefined",
@@ -3457,7 +3459,7 @@ export const questions = [
   {
     "id": 197,
     "type": "practical",
-    "question": "这个服务调用的结果是什么？\\n@Injectable()\\nexport class CalcService {\\n  private total = 0;\\n  add(n: number) { this.total += n; return this.total; }\\n}\\n// injected into a singleton provider scope",
+    "question": "这个服务调用的结果是什么？\n\n```\n@Injectable()\nexport class CalcService {\n  private total = 0;\n  add(n: number) { this.total += n; return this.total; }\n}\n// injected into a singleton provider scope\n```",
     "options": [
       "每次调用都从零开始",
       "调用在共享实例上累积",
@@ -3475,7 +3477,7 @@ export const questions = [
   {
     "id": 198,
     "type": "practical",
-    "question": "这个 DTO 配合 ValidationPipe 会产生哪个错误？\\nclass CreateCatDto {\\n  @IsInt() @Min(1) age: number;\\n}\\n@Post()\\ncreate(@Body() dto: CreateCatDto) { return dto; }\\n// body: { age: 0 }",
+    "question": "这个 DTO 配合 ValidationPipe 会产生哪个错误？\n\n```\nclass CreateCatDto {\n  @IsInt() @Min(1) age: number;\n}\n@Post()\ncreate(@Body() dto: CreateCatDto) { return dto; }\n// body: { age: 0 }\n```",
     "options": [
       "来自验证的 BadRequestException",
       "没有错误，0 是数字",
@@ -3494,7 +3496,7 @@ export const questions = [
   {
     "id": 199,
     "type": "practical",
-    "question": "响应中包含哪个字段？\\n@Controller(\"users\")\\nexport class UsersController {\\n  @UseInterceptors(ClassSerializerInterceptor)\\n  @Get()\\n  me() { return Object.assign(new UserDto(), { id: 1, password: \"x\" }); }\\n}\\nclass UserDto { @Expose() id: number; @Exclude() password: string; }",
+    "question": "响应中包含哪个字段？\n\n```\n@Controller(\"users\")\nexport class UsersController {\n  @UseInterceptors(ClassSerializerInterceptor)\n  @Get()\n  me() { return Object.assign(new UserDto(), { id: 1, password: \"x\" }); }\n}\nclass UserDto { @Expose() id: number; @Exclude() password: string; }\n```",
     "options": [
       "id 和 password",
       "仅 password",
@@ -3512,7 +3514,7 @@ export const questions = [
   {
     "id": 200,
     "type": "practical",
-    "question": "这个 Prisma 调用做什么？\\n@Injectable()\\nexport class TransferService {\\n  constructor(private prisma: PrismaService) {}\\n  run() {\\n    return this.prisma.$transaction([\\n      this.prisma.account.update({ where: { id: 1 }, data: { balance: { decrement: 10 } } }),\\n      this.prisma.account.update({ where: { id: 2 }, data: { balance: { increment: 10 } } })\\n    ]);\\n  }\\n}",
+    "question": "这个 Prisma 调用做什么？\n\n```\n@Injectable()\nexport class TransferService {\n  constructor(private prisma: PrismaService) {}\n  run() {\n    return this.prisma.$transaction([\n      this.prisma.account.update({ where: { id: 1 }, data: { balance: { decrement: 10 } } }),\n      this.prisma.account.update({ where: { id: 2 }, data: { balance: { increment: 10 } } })\n    ]);\n  }\n}\n```",
     "options": [
       "只运行第一次更新",
       "在事务外并行运行这些更新",
@@ -4117,15 +4119,15 @@ export const questions = [
   {
     "id": 235,
     "type": "theoretical",
-    "question": "ExecutionContext 为守卫和拦截器提供哪些信息？",
+    "question": "ExecutionContext 在 ArgumentsHost 之外还添加了哪些方法来检查当前处理函数？",
     "options": [
-      "仅响应对象",
-      "数据库事务句柄",
-      "生成的 OpenAPI 模式",
-      "当前执行详情，如类、处理函数和上下文类型"
+      "getClass() 和 getHandler()，外加用于访问传输专属参数的 switchToHttp()/switchToRpc()/switchToWs()",
+      "仅 getRequest() 和 getResponse()",
+      "getUser() 和 getRoles()",
+      "getSchema() 和 getModule()"
     ],
-    "correctIndex": 3,
-    "explanation": "ExecutionContext 继承 ArgumentsHost 并添加 getClass() 和 getHandler()。还提供 switchToHttp()、switchToRpc() 和 switchToWs()。",
+    "correctIndex": 0,
+    "explanation": "ExecutionContext 继承 ArgumentsHost，并添加 getClass() 和 getHandler() 来获取当前执行的控制器和处理函数，另外提供 switchToHttp()、switchToRpc() 和 switchToWs() 辅助方法来访问当前 HTTP、RPC 或 WebSocket 上下文的传输专属参数。",
     "docUrl": "https://docs.nestjs.com/fundamentals/execution-context",
     "topics": [
       "execution-context",
@@ -4400,7 +4402,7 @@ export const questions = [
   {
     "id": 251,
     "type": "practical",
-    "question": "没有 Authorization 请求头的请求会怎样？\\n@Injectable()\\nexport class JwtGuard implements CanActivate {\\n  canActivate(ctx: ExecutionContext) {\\n    return !!ctx.switchToHttp().getRequest().headers.authorization;\\n  }\\n}\\n@UseGuards(JwtGuard)\\n@Get()\\nme() { return \"secret\"; }",
+    "question": "没有 Authorization 请求头的请求会怎样？\n\n```\n@Injectable()\nexport class JwtGuard implements CanActivate {\n  canActivate(ctx: ExecutionContext) {\n    return !!ctx.switchToHttp().getRequest().headers.authorization;\n  }\n}\n@UseGuards(JwtGuard)\n@Get()\nme() { return \"secret\"; }\n```",
     "options": [
       "处理函数运行并返回 \"secret\"",
       "Nest 以 ForbiddenException (403) 拒绝请求",
@@ -4419,7 +4421,7 @@ export const questions = [
   {
     "id": 252,
     "type": "practical",
-    "question": "该策略成功后 Nest 将什么挂到请求上？\\n@Injectable()\\nexport class JwtStrategy extends PassportStrategy(Strategy) {\\n  constructor() { super({ secretOrKey: \"key\" }); }\\n  validate(payload: any) { return { id: payload.sub, name: payload.name }; }\\n}",
+    "question": "该策略成功后 Nest 将什么挂到请求上？\n\n```\n@Injectable()\nexport class JwtStrategy extends PassportStrategy(Strategy) {\n  constructor() { super({ secretOrKey: \"key\" }); }\n  validate(payload: any) { return { id: payload.sub, name: payload.name }; }\n}\n```",
     "options": [
       "作为 req.user 的原始令牌字符串",
       "作为 req.user 的空对象",
@@ -4436,7 +4438,7 @@ export const questions = [
   {
     "id": 253,
     "type": "practical",
-    "question": "哪个角色可以调用这条路由？\\nconst ROLES = Reflector.createKey(\"roles\");\\n@SetMetadata(ROLES, [\"admin\"])\\n@UseGuards(RolesGuard)\\n@Get()\\nadminOnly() { return \"ok\"; }\\n// guard reads Reflector.get(ROLES) and compares user roles",
+    "question": "哪个角色可以调用这条路由？\n\n```\nconst ROLES = Reflector.createKey(\"roles\");\n@SetMetadata(ROLES, [\"admin\"])\n@UseGuards(RolesGuard)\n@Get()\nadminOnly() { return \"ok\"; }\n// guard reads Reflector.get(ROLES) and compares user roles\n```",
     "options": [
       "仅具有 admin 角色的用户",
       "任何已认证用户",
@@ -4455,7 +4457,7 @@ export const questions = [
   {
     "id": 254,
     "type": "practical",
-    "question": "这个守卫对非管理员用户产生什么响应？\\n@Injectable()\\nclass RolesGuard implements CanActivate {\\n  canActivate(ctx: ExecutionContext) {\\n    const user = ctx.switchToHttp().getRequest().user;\\n    if (user.role !== \"admin\") throw new ForbiddenException();\\n    return true;\\n  }\\n}",
+    "question": "这个守卫对非管理员用户产生什么响应？\n\n```\n@Injectable()\nclass RolesGuard implements CanActivate {\n  canActivate(ctx: ExecutionContext) {\n    const user = ctx.switchToHttp().getRequest().user;\n    if (user.role !== \"admin\") throw new ForbiddenException();\n    return true;\n  }\n}\n```",
     "options": [
       "200 并附带 ok 响应体",
       "401 Unauthorized",
@@ -4473,7 +4475,7 @@ export const questions = [
   {
     "id": 255,
     "type": "practical",
-    "question": "客户端发送 \"chat\" 消息后会收到什么？\\n@WebSocketGateway()\\nexport class ChatGateway {\\n  @SubscribeMessage(\"chat\")\\n  handle(@MessageBody() text: string): WsResponse<string> {\\n    return { event: \"chatReply\", data: text.toUpperCase() };\\n  }\\n}",
+    "question": "客户端发送 \"chat\" 消息后会收到什么？\n\n```\n@WebSocketGateway()\nexport class ChatGateway {\n  @SubscribeMessage(\"chat\")\n  handle(@MessageBody() text: string): WsResponse<string> {\n    return { event: \"chatReply\", data: text.toUpperCase() };\n  }\n}\n```",
     "options": [
       "名为 chat 的事件（文本为小写）",
       "名为 chatReply 的事件（文本为大写）",
@@ -4490,7 +4492,7 @@ export const questions = [
   {
     "id": 256,
     "type": "practical",
-    "question": "这个处理函数中哪位客户端收到消息？\\n@SubscribeMessage(\"ping\")\\nhandle(@ConnectedSocket() client: Socket, @MessageBody() data: string) {\\n  client.emit(\"pong\", data);\\n  return data;\\n}",
+    "question": "这个处理函数中哪位客户端收到消息？\n\n```\n@SubscribeMessage(\"ping\")\nhandle(@ConnectedSocket() client: Socket, @MessageBody() data: string) {\n  client.emit(\"pong\", data);\n  return data;\n}\n```",
     "options": [
       "每个已连接客户端",
       "仅服务器本身",
@@ -4507,7 +4509,7 @@ export const questions = [
   {
     "id": 257,
     "type": "practical",
-    "question": "这个 GraphQL 查询对 id 1 返回什么类型？\\n@Resolver(() => User)\\nexport class UsersResolver {\\n  @Query(() => User)\\n  user(@Args(\"id\", { type: () => Int }) id: number) {\\n    return { id, name: \"Ann\" };\\n  }\\n}",
+    "question": "这个 GraphQL 查询对 id 1 返回什么类型？\n\n```\n@Resolver(() => User)\nexport class UsersResolver {\n  @Query(() => User)\n  user(@Args(\"id\", { type: () => Int }) id: number) {\n    return { id, name: \"Ann\" };\n  }\n}\n```",
     "options": [
       "含 id 1 和 name Ann 的 User 对象",
       "用户列表",
@@ -4524,7 +4526,7 @@ export const questions = [
   {
     "id": 258,
     "type": "practical",
-    "question": "这个方法公开了哪种 GraphQL 操作？\\n@Resolver()\\nexport class CatsResolver {\\n  @Mutation(() => String)\\n  createCat(@Args(\"name\") name: string) {\\n    return \"Created \" + name;\\n  }\\n}",
+    "question": "这个方法公开了哪种 GraphQL 操作？\n\n```\n@Resolver()\nexport class CatsResolver {\n  @Mutation(() => String)\n  createCat(@Args(\"name\") name: string) {\n    return \"Created \" + name;\n  }\n}\n```",
     "options": [
       "名为 createCat 的查询",
       "名为 createCat 的订阅",
@@ -4541,7 +4543,7 @@ export const questions = [
   {
     "id": 259,
     "type": "practical",
-    "question": "这个方法何时运行？\\n@Injectable()\\nexport class ReportsService {\\n  @Cron(\"0 9 * * 1\")\\n  weekly() {\\n    console.log(\"report\");\\n  }\\n}",
+    "question": "这个方法何时运行？\n\n```\n@Injectable()\nexport class ReportsService {\n  @Cron(\"0 9 * * 1\")\n  weekly() {\n    console.log(\"report\");\n  }\n}\n```",
     "options": [
       "每天 9:00",
       "每周一 09:00",
@@ -4558,7 +4560,7 @@ export const questions = [
   {
     "id": 260,
     "type": "practical",
-    "question": "cleanup 运行频率是多少？\\n@Injectable()\\nexport class CleanupService {\\n  @Interval(2000)\\n  cleanup() {\\n    console.log(\"tick\");\\n  }\\n}",
+    "question": "cleanup 运行频率是多少？\n\n```\n@Injectable()\nexport class CleanupService {\n  @Interval(2000)\n  cleanup() {\n    console.log(\"tick\");\n  }\n}\n```",
     "options": [
       "2 秒后运行一次",
       "每 2 分钟",
@@ -4575,7 +4577,7 @@ export const questions = [
   {
     "id": 261,
     "type": "practical",
-    "question": "添加到 \"email\" 队列的作业由谁处理？\\n@Processor(\"email\")\\nexport class EmailConsumer {\\n  @Process(\"welcome\")\\n  async send(job: Job<{ to: string }>) {\\n    return job.data.to;\\n  }\\n}",
+    "question": "添加到 \"email\" 队列的作业由谁处理？\n\n```\n@Processor(\"email\")\nexport class EmailConsumer {\n  @Process(\"welcome\")\n  async send(job: Job<{ to: string }>) {\n    return job.data.to;\n  }\n}\n```",
     "options": [
       "处理 email 队列上名为 welcome 的作业的 send 方法",
       "应用中任何 @Process 方法",
@@ -4592,7 +4594,7 @@ export const questions = [
   {
     "id": 262,
     "type": "practical",
-    "question": "这个调用有什么效果？\\n@Injectable()\\nexport class Mailer {\\n  constructor(@InjectQueue(\"email\") private queue: Queue) {}\\n  send(to: string) {\\n    return this.queue.add(\"welcome\", { to });\\n  }\\n}",
+    "question": "这个调用有什么效果？\n\n```\n@Injectable()\nexport class Mailer {\n  constructor(@InjectQueue(\"email\") private queue: Queue) {}\n  send(to: string) {\n    return this.queue.add(\"welcome\", { to });\n  }\n}\n```",
     "options": [
       "立即发送邮件并阻塞",
       "删除队列中的所有作业",
@@ -4609,7 +4611,7 @@ export const questions = [
   {
     "id": 263,
     "type": "practical",
-    "question": "已编译的测试模块向 UsersService 注入了哪个服务？\\nconst module = await Test.createTestingModule({\\n  providers: [UsersService, { provide: DB, useValue: realDb }]\\n}).overrideProvider(DB).useValue(fakeDb).compile();",
+    "question": "已编译的测试模块向 UsersService 注入了哪个服务？\n\n```\nconst module = await Test.createTestingModule({\n  providers: [UsersService, { provide: DB, useValue: realDb }]\n}).overrideProvider(DB).useValue(fakeDb).compile();\n```",
     "options": [
       "realDb",
       "fakeDb",
@@ -4627,7 +4629,7 @@ export const questions = [
   {
     "id": 264,
     "type": "practical",
-    "question": "module.get(UsersService) 返回什么？\\nconst module = await Test.createTestingModule({\\n  providers: [UsersService]\\n}).compile();\\nconst service = module.get(UsersService);",
+    "question": "```\nmodule.get(UsersService) 返回什么？\nconst module = await Test.createTestingModule({\n  providers: [UsersService]\n}).compile();\nconst service = module.get(UsersService);\n```",
     "options": [
       "一个永不解析的 Promise",
       "类构造函数本身",
@@ -4644,7 +4646,7 @@ export const questions = [
   {
     "id": 265,
     "type": "practical",
-    "question": "这个 e2e 测试断言了什么？\\nconst app = moduleFixture.createNestApplication();\\nawait app.init();\\nawait request(app.getHttpServer()).get(\"/cats\").expect(200);\\nawait app.close();",
+    "question": "这个 e2e 测试断言了什么？\n\n```\nconst app = moduleFixture.createNestApplication();\nawait app.init();\nawait request(app.getHttpServer()).get(\"/cats\").expect(200);\nawait app.close();\n```",
     "options": [
       "GET /cats 以状态 200 响应",
       "POST /cats 返回 201",
@@ -4661,7 +4663,7 @@ export const questions = [
   {
     "id": 266,
     "type": "practical",
-    "question": "e2e 测试结束时为什么调用 app.close()？\\nawait request(app.getHttpServer()).get(\"/health\").expect(200);\\nawait app.close();",
+    "question": "e2e 测试结束时为什么调用 app.close()？\n\n```\nawait request(app.getHttpServer()).get(\"/health\").expect(200);\nawait app.close();\n```",
     "options": [
       "删除所有测试文件",
       "重启应用",
@@ -4679,7 +4681,7 @@ export const questions = [
   {
     "id": 267,
     "type": "practical",
-    "question": "哪个 CLI 原理图创建了这个文件？\\nimport { Injectable } from \"@nestjs/common\";\\nexport class CatsService {\\n  findAll() { return [\"cat\"]; }\\n}",
+    "question": "哪个 CLI 原理图创建了这个文件？\n\n```\nimport { Injectable } from \"@nestjs/common\";\nexport class CatsService {\n  findAll() { return [\"cat\"]; }\n}\n```",
     "options": [
       "nest g module cats",
       "nest g service cats",
@@ -4697,7 +4699,7 @@ export const questions = [
   {
     "id": 268,
     "type": "practical",
-    "question": "哪个命令可生成完整的 CRUD 控制器、服务、DTO 和模块？\\n@Controller(\"cats\")\\nexport class CatsController {\\n  constructor(private readonly catsService: CatsService) {}\\n}",
+    "question": "哪个命令可生成完整的 CRUD 控制器、服务、DTO 和模块？\n\n```\n@Controller(\"cats\")\nexport class CatsController {\n  constructor(private readonly catsService: CatsService) {}\n}\n```",
     "options": [
       "nest g controller cats --crud",
       "nest g service cats --full",
@@ -4714,7 +4716,7 @@ export const questions = [
   {
     "id": 269,
     "type": "practical",
-    "question": "这个 DTO 向 OpenAPI 文档添加了什么元数据？\\nclass CreateUserDto {\\n  @ApiProperty({ example: \"a@b.com\" })\\n  email: string;\\n}\\n@Post()\\ncreate(@Body() dto: CreateUserDto) {}",
+    "question": "这个 DTO 向 OpenAPI 文档添加了什么元数据？\n\n```\nclass CreateUserDto {\n  @ApiProperty({ example: \"a@b.com\" })\n  email: string;\n}\n@Post()\ncreate(@Body() dto: CreateUserDto) {}\n```",
     "options": [
       "请求模式中带示例的 email 属性",
       "名为 email 的路由参数",
@@ -4732,7 +4734,7 @@ export const questions = [
   {
     "id": 270,
     "type": "practical",
-    "question": "SwaggerModule.setup(\"api\", app, document) 做什么？\\nconst doc = SwaggerModule.createDocument(app, new DocumentBuilder().setTitle(\"API\").build());\\nSwaggerModule.setup(\"api\", app, doc);",
+    "question": "```\nSwaggerModule.setup(\"api\", app, document) 做什么？\nconst doc = SwaggerModule.createDocument(app, new DocumentBuilder().setTitle(\"API\").build());\nSwaggerModule.setup(\"api\", app, doc);\n```",
     "options": [
       "注册验证管道",
       "创建新的微服务",
@@ -4749,7 +4751,7 @@ export const questions = [
   {
     "id": 271,
     "type": "practical",
-    "question": "这个微服务处理函数接受什么模式？\\n@Controller()\\nexport class MathController {\\n  @MessagePattern(\"sum\")\\n  sum(@Payload() data: number[]) {\\n    return data.reduce((a, b) => a + b, 0);\\n  }\\n}",
+    "question": "这个微服务处理函数接受什么模式？\n\n```\n@Controller()\nexport class MathController {\n  @MessagePattern(\"sum\")\n  sum(@Payload() data: number[]) {\n    return data.reduce((a, b) => a + b, 0);\n  }\n}\n```",
     "options": [
       "HTTP GET /sum",
       "带数组载荷的 \"sum\" 消息",
@@ -4766,7 +4768,7 @@ export const questions = [
   {
     "id": 272,
     "type": "practical",
-    "question": "client.send(\"sum\", [1, 2, 3]) 返回什么？\\n@Injectable()\\nexport class Gateway {\\n  constructor(@Inject(\"MATH\") private client: ClientProxy) {}\\n  total() {\\n    return this.client.send(\"sum\", [1, 2, 3]);\\n  }\\n}",
+    "question": "```\nclient.send(\"sum\", [1, 2, 3]) 返回什么？\n@Injectable()\nexport class Gateway {\n  constructor(@Inject(\"MATH\") private client: ClientProxy) {}\n  total() {\n    return this.client.send(\"sum\", [1, 2, 3]);\n  }\n}\n```",
     "options": [
       "立即返回数字 6",
       "解析为 undefined 的 Promise",
@@ -4783,7 +4785,7 @@ export const questions = [
   {
     "id": 273,
     "type": "practical",
-    "question": "这个守卫检查哪个属性？\\n@Injectable()\\nclass HeaderGuard implements CanActivate {\\n  canActivate(ctx: ExecutionContext) {\\n    const req = ctx.switchToHttp().getRequest();\\n    return req.headers[\"x-api-key\"] === \"secret\";\\n  }\\n}",
+    "question": "这个守卫检查哪个属性？\n\n```\n@Injectable()\nclass HeaderGuard implements CanActivate {\n  canActivate(ctx: ExecutionContext) {\n    const req = ctx.switchToHttp().getRequest();\n    return req.headers[\"x-api-key\"] === \"secret\";\n  }\n}\n```",
     "options": [
       "x-api-key 请求头",
       "响应状态码",
@@ -4801,7 +4803,7 @@ export const questions = [
   {
     "id": 274,
     "type": "practical",
-    "question": "拦截器中 ctx.getHandler() 返回什么？\\n@Injectable()\\nclass LogInterceptor implements NestInterceptor {\\n  intercept(ctx: ExecutionContext, next: CallHandler) {\\n    console.log(ctx.getClass().name, ctx.getHandler().name);\\n    return next.handle();\\n  }\\n}",
+    "question": "拦截器中 ctx.getHandler() 返回什么？\n\n```\n@Injectable()\nclass LogInterceptor implements NestInterceptor {\n  intercept(ctx: ExecutionContext, next: CallHandler) {\n    console.log(ctx.getClass().name, ctx.getHandler().name);\n    return next.handle();\n  }\n}\n```",
     "options": [
       "HTTP 请求对象",
       "Reflector 实例",
@@ -4819,7 +4821,7 @@ export const questions = [
   {
     "id": 275,
     "type": "practical",
-    "question": "这个过滤器如何变为全局？\\n@Catch(HttpException)\\nclass HttpFilter implements ExceptionFilter {\\n  catch(ex: HttpException, host: ArgumentsHost) {\\n    host.switchToHttp().getResponse().status(ex.getStatus()).send();\\n  }\\n}\\n@Module({ providers: [{ provide: APP_FILTER, useClass: HttpFilter }] })",
+    "question": "这个过滤器如何变为全局？\n\n```\n@Catch(HttpException)\nclass HttpFilter implements ExceptionFilter {\n  catch(ex: HttpException, host: ArgumentsHost) {\n    host.switchToHttp().getResponse().status(ex.getStatus()).send();\n  }\n}\n@Module({ providers: [{ provide: APP_FILTER, useClass: HttpFilter }] })\n```",
     "options": [
       "将 @UseFilters(HttpFilter) 添加到 main.ts",
       "APP_FILTER 提供者已在整个应用范围内注册它",
@@ -4837,7 +4839,7 @@ export const questions = [
   {
     "id": 276,
     "type": "practical",
-    "question": "这个过滤器处理哪些异常？\\n@Catch()\\nclass AllFilter implements ExceptionFilter {\\n  catch(exception: unknown, host: ArgumentsHost) {\\n    host.switchToHttp().getResponse().status(500).send(\"error\");\\n  }\\n}",
+    "question": "这个过滤器处理哪些异常？\n\n```\n@Catch()\nclass AllFilter implements ExceptionFilter {\n  catch(exception: unknown, host: ArgumentsHost) {\n    host.switchToHttp().getResponse().status(500).send(\"error\");\n  }\n}\n```",
     "options": [
       "仅 HttpException",
       "仅 Error 实例",
@@ -4855,7 +4857,7 @@ export const questions = [
   {
     "id": 277,
     "type": "practical",
-    "question": "这个配置模块提供什么？\\n@Module({})\\nexport class ConfigModule {\\n  static forRoot(name: string): DynamicModule {\\n    return { module: ConfigModule, providers: [{ provide: \"NAME\", useValue: name }], exports: [\"NAME\"] };\\n  }\\n}",
+    "question": "这个配置模块提供什么？\n\n```\n@Module({})\nexport class ConfigModule {\n  static forRoot(name: string): DynamicModule {\n    return { module: ConfigModule, providers: [{ provide: \"NAME\", useValue: name }], exports: [\"NAME\"] };\n  }\n}\n```",
     "options": [
       "注册时创建并导出给导入者的提供者",
       "ConfigModule 的单例实例",
@@ -4873,7 +4875,7 @@ export const questions = [
   {
     "id": 278,
     "type": "practical",
-    "question": "作为 CONNECTION 注入的值是什么？\\n@Module({\\n  providers: [\\n    { provide: \"CONFIG\", useValue: { url: \"db\" } },\\n    { provide: \"CONNECTION\", inject: [\"CONFIG\"], useFactory: (c) => c.url }\\n  ]\\n})",
+    "question": "作为 CONNECTION 注入的值是什么？\n\n```\n@Module({\n  providers: [\n    { provide: \"CONFIG\", useValue: { url: \"db\" } },\n    { provide: \"CONNECTION\", inject: [\"CONFIG\"], useFactory: (c) => c.url }\n  ]\n})\n```",
     "options": [
       "CONFIG 的实例",
       "undefined",
@@ -4891,7 +4893,7 @@ export const questions = [
   {
     "id": 279,
     "type": "practical",
-    "question": "这个服务没有 CACHE 令牌时会怎样？\\n@Injectable()\\nexport class Service {\\n  constructor(@Optional() @Inject(\"CACHE\") private cache: any) {}\\n  read() { return this.cache ? this.cache.get(\"k\") : null; }\\n}",
+    "question": "这个服务没有 CACHE 令牌时会怎样？\n\n```\n@Injectable()\nexport class Service {\n  constructor(@Optional() @Inject(\"CACHE\") private cache: any) {}\n  read() { return this.cache ? this.cache.get(\"k\") : null; }\n}\n```",
     "options": [
       "模块无法编译",
       "Nest 注入 undefined，read() 返回 null",
@@ -4909,7 +4911,7 @@ export const questions = [
   {
     "id": 280,
     "type": "practical",
-    "question": "这个钩子何时运行？\\n@Injectable()\\nexport class DbService implements OnApplicationShutdown {\\n  onApplicationShutdown(signal?: string) {\\n    console.log(\"closing\", signal);\\n  }\\n}",
+    "question": "这个钩子何时运行？\n\n```\n@Injectable()\nexport class DbService implements OnApplicationShutdown {\n  onApplicationShutdown(signal?: string) {\n    console.log(\"closing\", signal);\n  }\n}\n```",
     "options": [
       "紧跟在 onModuleInit 之后",
       "每次请求之前",
@@ -4926,7 +4928,7 @@ export const questions = [
   {
     "id": 281,
     "type": "practical",
-    "question": "对于 GET /cats/abc，这个处理函数中 id 的类型是什么？\\n@Get(\":id\")\\nfindOne(@Param(\"id\", ParseIntPipe) id: number) {\\n  return typeof id;\\n}",
+    "question": "对于 GET /cats/abc，这个处理函数中 id 的类型是什么？\n\n```\n@Get(\":id\")\nfindOne(@Param(\"id\", ParseIntPipe) id: number) {\n  return typeof id;\n}\n```",
     "options": [
       "处理函数不会被调用，因为抛出了 400 错误",
       "\"number\"",
@@ -4944,7 +4946,7 @@ export const questions = [
   {
     "id": 282,
     "type": "practical",
-    "question": "请求体为 { name: \"Ann\", role: \"admin\" } 时处理函数接收什么？\\nclass Dto { @IsString() name: string; }\\n@Post()\\ncreate(@Body(new ValidationPipe({ whitelist: true })) dto: Dto) {\\n  return dto;\\n}",
+    "question": "请求体为 { name: \"Ann\", role: \"admin\" } 时处理函数接收什么？\n\n```\nclass Dto { @IsString() name: string; }\n@Post()\ncreate(@Body(new ValidationPipe({ whitelist: true })) dto: Dto) {\n  return dto;\n}\n```",
     "options": [
       "name 和 role 都有",
       "只有 role",
@@ -4963,7 +4965,7 @@ export const questions = [
   {
     "id": 283,
     "type": "practical",
-    "question": "响应中会出现哪些字段？\\nclass UserDto {\\n  @Exclude() password: string;\\n  @Expose() name: string;\\n}\\n@UseInterceptors(ClassSerializerInterceptor)\\n@Get()\\nme() { return Object.assign(new UserDto(), { password: \"x\", name: \"Ann\" }); }",
+    "question": "响应中会出现哪些字段？\n\n```\nclass UserDto {\n  @Exclude() password: string;\n  @Expose() name: string;\n}\n@UseInterceptors(ClassSerializerInterceptor)\n@Get()\nme() { return Object.assign(new UserDto(), { password: \"x\", name: \"Ann\" }); }\n```",
     "options": [
       "name 和 password",
       "仅 name",
@@ -4981,7 +4983,7 @@ export const questions = [
   {
     "id": 284,
     "type": "practical",
-    "question": "这个过滤器对 NotFoundException 发送什么状态？\\n@Catch(HttpException)\\nclass Filter implements ExceptionFilter {\\n  catch(ex: HttpException, host: ArgumentsHost) {\\n    host.switchToHttp().getResponse().status(ex.getStatus()).send(\"missing\");\\n  }\\n}",
+    "question": "这个过滤器对 NotFoundException 发送什么状态？\n\n```\n@Catch(HttpException)\nclass Filter implements ExceptionFilter {\n  catch(ex: HttpException, host: ArgumentsHost) {\n    host.switchToHttp().getResponse().status(ex.getStatus()).send(\"missing\");\n  }\n}\n```",
     "options": [
       "200",
       "400",
@@ -4999,7 +5001,7 @@ export const questions = [
   {
     "id": 285,
     "type": "practical",
-    "question": "响应体是什么？\\n@Injectable()\\nclass Wrap implements NestInterceptor {\\n  intercept(ctx: ExecutionContext, next: CallHandler) {\\n    return next.handle().pipe(map(data => ({ data, ok: true })));\\n  }\\n}\\n@UseInterceptors(Wrap)\\n@Get()\\nlist() { return [1, 2]; }",
+    "question": "响应体是什么？\n\n```\n@Injectable()\nclass Wrap implements NestInterceptor {\n  intercept(ctx: ExecutionContext, next: CallHandler) {\n    return next.handle().pipe(map(data => ({ data, ok: true })));\n  }\n}\n@UseInterceptors(Wrap)\n@Get()\nlist() { return [1, 2]; }\n```",
     "options": [
       "{ data: [1, 2], ok: true }",
       "[1, 2]",
@@ -5016,7 +5018,7 @@ export const questions = [
   {
     "id": 286,
     "type": "practical",
-    "question": "没有令牌的客户端会收到什么？\\n@Injectable()\\nclass TokenGuard implements CanActivate {\\n  canActivate(ctx: ExecutionContext) {\\n    return !!ctx.switchToHttp().getRequest().headers.token;\\n  }\\n}\\n@UseGuards(TokenGuard)\\n@Get()\\nsecret() { return \"ok\"; }",
+    "question": "没有令牌的客户端会收到什么？\n\n```\n@Injectable()\nclass TokenGuard implements CanActivate {\n  canActivate(ctx: ExecutionContext) {\n    return !!ctx.switchToHttp().getRequest().headers.token;\n  }\n}\n@UseGuards(TokenGuard)\n@Get()\nsecret() { return \"ok\"; }\n```",
     "options": [
       "200 并附带 \"ok\"",
       "404 Not Found",
@@ -5034,7 +5036,7 @@ export const questions = [
   {
     "id": 287,
     "type": "practical",
-    "question": "这个中间件为哪些路由运行？\\nexport class AppModule implements NestModule {\\n  configure(c: MiddlewareConsumer) {\\n    c.apply(Logger).forRoutes({ path: \"cats\", method: RequestMethod.GET });\\n  }\\n}",
+    "question": "这个中间件为哪些路由运行？\n\n```\nexport class AppModule implements NestModule {\n  configure(c: MiddlewareConsumer) {\n    c.apply(Logger).forRoutes({ path: \"cats\", method: RequestMethod.GET });\n  }\n}\n```",
     "options": [
       "所有路由",
       "仅 POST /cats",
@@ -5052,7 +5054,7 @@ export const questions = [
   {
     "id": 288,
     "type": "practical",
-    "question": "对于 GET /items/12，这个处理函数返回什么？\\n@Controller(\"items\")\\nexport class ItemsController {\\n  @Get(\":id\")\\n  get(@Param(\"id\", ParseIntPipe) id: number) {\\n    return id + 1;\\n  }\\n}",
+    "question": "对于 GET /items/12，这个处理函数返回什么？\n\n```\n@Controller(\"items\")\nexport class ItemsController {\n  @Get(\":id\")\n  get(@Param(\"id\", ParseIntPipe) id: number) {\n    return id + 1;\n  }\n}\n```",
     "options": [
       "\"121\"",
       "12",
@@ -5071,7 +5073,7 @@ export const questions = [
   {
     "id": 289,
     "type": "practical",
-    "question": "哪个装饰器读取原始 Express 请求？\\n@Get()\\nread(@Req() req: Request, @Res() res: Response) {\\n  res.status(200).json({ agent: req.headers[\"user-agent\"] });\\n}",
+    "question": "哪个装饰器读取原始 Express 请求？\n\n```\n@Get()\nread(@Req() req: Request, @Res() res: Response) {\n  res.status(200).json({ agent: req.headers[\"user-agent\"] });\n}\n```",
     "options": [
       "@Request() 或 @Req()",
       "@Body()",
@@ -5089,7 +5091,7 @@ export const questions = [
   {
     "id": 290,
     "type": "practical",
-    "question": "@User() 参数解析为什么？\\nexport const User = createParamDecorator((data: string, ctx: ExecutionContext) => {\\n  const req = ctx.switchToHttp().getRequest();\\n  return data ? req.user[data] : req.user;\\n});\\n@Get()\\nme(@User(\"name\") name: string) { return name; }",
+    "question": "```\n@User() 参数解析为什么？\nexport const User = createParamDecorator((data: string, ctx: ExecutionContext) => {\n  const req = ctx.switchToHttp().getRequest();\n  return data ? req.user[data] : req.user;\n});\n@Get()\nme(@User(\"name\") name: string) { return name; }\n```",
     "options": [
       "整个请求对象",
       "响应对象",
@@ -5107,7 +5109,7 @@ export const questions = [
   {
     "id": 291,
     "type": "practical",
-    "question": "这段启动代码做什么？\\nconst app = await NestFactory.create(AppModule);\\napp.enableCors();\\nawait app.listen(3000);",
+    "question": "这段启动代码做什么？\n\n```\nconst app = await NestFactory.create(AppModule);\napp.enableCors();\nawait app.listen(3000);\n```",
     "options": [
       "创建不带 HTTP 的应用上下文",
       "创建 HTTP 应用、启用 CORS 并在 3000 端口监听",
@@ -5125,7 +5127,7 @@ export const questions = [
   {
     "id": 292,
     "type": "practical",
-    "question": "默认会发出哪些消息？\\nconst logger = new Logger(\"MyService\");\\nlogger.log(\"started\");\\nlogger.debug(\"details\");\\nlogger.error(\"failed\");",
+    "question": "默认会发出哪些消息？\n\n```\nconst logger = new Logger(\"MyService\");\nlogger.log(\"started\");\nlogger.debug(\"details\");\nlogger.error(\"failed\");\n```",
     "options": [
       "仅 error",
       "仅 log 和 error",
@@ -5142,7 +5144,7 @@ export const questions = [
   {
     "id": 293,
     "type": "practical",
-    "question": "PORT 未设置时 get<string>(\"PORT\", \"3000\") 返回什么？\\n@Injectable()\\nexport class AppService {\\n  constructor(private config: ConfigService) {}\\n  port() { return this.config.get<string>(\"PORT\", \"3000\"); }\\n}",
+    "question": "PORT 未设置时 get<string>(\"PORT\", \"3000\") 返回什么？\n\n```\n@Injectable()\nexport class AppService {\n  constructor(private config: ConfigService) {}\n  port() { return this.config.get<string>(\"PORT\", \"3000\"); }\n}\n```",
     "options": [
       "字符串 \"3000\"",
       "undefined",
@@ -5159,7 +5161,7 @@ export const questions = [
   {
     "id": 294,
     "type": "practical",
-    "question": "缓存未命中后这段代码做什么？\\nconstructor(@Inject(CACHE_MANAGER) private cache: Cache) {}\\nasync get() {\\n  const hit = await this.cache.get(\"key\");\\n  if (!hit) await this.cache.set(\"key\", \"value\", 1000);\\n  return hit || \"value\";\\n}",
+    "question": "缓存未命中后这段代码做什么？\n\n```\nconstructor(@Inject(CACHE_MANAGER) private cache: Cache) {}\nasync get() {\n  const hit = await this.cache.get(\"key\");\n  if (!hit) await this.cache.set(\"key\", \"value\", 1000);\n  return hit || \"value\";\n}\n```",
     "options": [
       "未命中时抛出错误",
       "删除该键",
@@ -5176,7 +5178,7 @@ export const questions = [
   {
     "id": 295,
     "type": "practical",
-    "question": "这里注入了哪个仓库？\\n@Injectable()\\nexport class CatsService {\\n  constructor(@InjectRepository(Cat) private repo: Repository<Cat>) {}\\n  all() { return this.repo.find(); }\\n}",
+    "question": "这里注入了哪个仓库？\n\n```\n@Injectable()\nexport class CatsService {\n  constructor(@InjectRepository(Cat) private repo: Repository<Cat>) {}\n  all() { return this.repo.find(); }\n}\n```",
     "options": [
       "Mongoose 模型",
       "Cat 实体的 TypeORM 仓库",
@@ -5195,7 +5197,7 @@ export const questions = [
   {
     "id": 296,
     "type": "practical",
-    "question": "这个 Prisma 调用返回什么？\\n@Injectable()\\nexport class UsersService {\\n  constructor(private prisma: PrismaService) {}\\n  list() { return this.prisma.user.findMany({ where: { active: true } }); }\\n}",
+    "question": "这个 Prisma 调用返回什么？\n\n```\n@Injectable()\nexport class UsersService {\n  constructor(private prisma: PrismaService) {}\n  list() { return this.prisma.user.findMany({ where: { active: true } }); }\n}\n```",
     "options": [
       "包括非活跃用户的所有用户",
       "单个用户",
@@ -5213,7 +5215,7 @@ export const questions = [
   {
     "id": 297,
     "type": "practical",
-    "question": "这个服务注入了哪个模型？\\n@Injectable()\\nexport class CatsService {\\n  constructor(@InjectModel(Cat.name) private model: Model<Cat>) {}\\n  all() { return this.model.find().exec(); }\\n}",
+    "question": "这个服务注入了哪个模型？\n\n```\n@Injectable()\nexport class CatsService {\n  constructor(@InjectModel(Cat.name) private model: Model<Cat>) {}\n  all() { return this.model.find().exec(); }\n}\n```",
     "options": [
       "为 Cat 注册的 Mongoose 模型",
       "TypeORM 仓库",
@@ -5231,7 +5233,7 @@ export const questions = [
   {
     "id": 298,
     "type": "practical",
-    "question": "如果第二个操作失败会发生什么？\\nawait this.dataSource.transaction(async (manager) => {\\n  await manager.save(account1);\\n  await manager.save(account2);\\n});",
+    "question": "如果第二个操作失败会发生什么？\n\n```\nawait this.dataSource.transaction(async (manager) => {\n  await manager.save(account1);\n  await manager.save(account2);\n});\n```",
     "options": [
       "只有第一次保存保留",
       "两次保存都提交",
@@ -5250,7 +5252,7 @@ export const questions = [
   {
     "id": 299,
     "type": "practical",
-    "question": "这个仓库调用做什么？\\nasync create() {\\n  const cat = this.repo.create({ name: \"Milo\" });\\n  return this.repo.save(cat);\\n}",
+    "question": "这个仓库调用做什么？\n\n```\nasync create() {\n  const cat = this.repo.create({ name: \"Milo\" });\n  return this.repo.save(cat);\n}\n```",
     "options": [
       "仅构建内存中的实体",
       "持久化一条新的 Cat 记录并返回它",
@@ -5269,7 +5271,7 @@ export const questions = [
   {
     "id": 300,
     "type": "practical",
-    "question": "这段启动代码有什么效果？\\nconst app = await NestFactory.create(AppModule);\\napp.setGlobalPrefix(\"api\");\\nawait app.listen(3000);",
+    "question": "这段启动代码有什么效果？\n\n```\nconst app = await NestFactory.create(AppModule);\napp.setGlobalPrefix(\"api\");\nawait app.listen(3000);\n```",
     "options": [
       "路由在 3000 端口无前缀提供服务",
       "应用改为运行测试",
@@ -5282,6 +5284,3542 @@ export const questions = [
     "topics": [
       "bootstrapping",
       "routing"
+    ]
+  },
+  {
+    "id": 301,
+    "type": "theoretical",
+    "question": "NestJS 中动态模块与静态模块的区别是什么？",
+    "options": [
+      "动态模块通过 forRoot() 等方法返回元数据，该元数据由导入模块提供的选项构建",
+      "动态模块仅在第一条路由被命中时才懒加载",
+      "动态模块永远不能导出任何 providers",
+      "动态模块还必须装饰 @Global()"
+    ],
+    "correctIndex": 0,
+    "explanation": "静态模块在装饰器中声明固定元数据，而动态模块在运行时根据调用方选项计算 providers 和 exports；懒加载、禁止导出以及必须使用 @Global() 都不是其定义的一部分。",
+    "docUrl": "https://docs.nestjs.com/modules",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 302,
+    "type": "theoretical",
+    "question": "URI 版本控制如何改变 NestJS controller 公开的路由？",
+    "options": [
+      "版本控制只影响 OpenAPI 标签，从不影响真实路径",
+      "版本控制会完全去掉 controller 路径前缀",
+      "启用版本控制后，路由会获得版本段，例如 /v1/cats，除非某条路由选择退出或使用 VERSION_NEUTRAL",
+      "版本控制会把每个 controller 类名改成包含版本"
+    ],
+    "correctIndex": 2,
+    "explanation": "URI 版本控制会给路由加上配置的版本段，因此提供 /v1/cats；它不会重命名类或去掉前缀，其作用针对真实路由，而不只是文档。",
+    "docUrl": "https://docs.nestjs.com/controllers",
+    "topics": [
+      "controllers",
+      "routing"
+    ]
+  },
+  {
+    "id": 303,
+    "type": "theoretical",
+    "question": "provider 定义中的 useExisting 有什么作用？",
+    "options": [
+      "注册别名后它会删除原始 provider",
+      "它注册一个别名 token，该 token 解析为已为另一个 token 注册的 provider",
+      "它为同一个类创建第二个独立实例",
+      "它从另一个模块懒加载一个 provider"
+    ],
+    "correctIndex": 1,
+    "explanation": "useExisting 使一个 token 成为另一个 provider 的别名，因此两个 token 解析为同一个实例；它既不克隆 provider，也不导入或删除任何东西。",
+    "docUrl": "https://docs.nestjs.com/providers",
+    "topics": [
+      "providers",
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": 304,
+    "type": "theoretical",
+    "question": "为什么 NestJS service 中通常优先使用构造器注入，而不是字段注入或方法注入？",
+    "options": [
+      "构造器参数改为从环境变量解析",
+      "字段注入会自动让依赖成为可选",
+      "构造器注入无需在任何模块中注册 providers",
+      "依赖显式列出、在构造时必需，并且易于以测试替身形式传入"
+    ],
+    "correctIndex": 3,
+    "explanation": "构造器注入把每个依赖集中列在一处，并让测试可直接传入替身；Nest 仍从模块解析 providers，注入方式本身也不会使依赖变为可选。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/dependency-injection",
+    "topics": [
+      "dependency-injection",
+      "providers"
+    ]
+  },
+  {
+    "id": 305,
+    "type": "theoretical",
+    "question": "NestJS 功能中 service 与 repository 之间推荐的边界是什么？",
+    "options": [
+      "两个类内部都必须是 controllers",
+      "service 保存用例和业务规则，而 repository 只处理持久化操作",
+      "service 负责数据库连接，repository 负责路由",
+      "repository 验证 HTTP 请求，service 存储行"
+    ],
+    "correctIndex": 1,
+    "explanation": "service 编排业务行为，repository 封装数据访问；持久化技术留在 repository 之后，两层通常都不负责路由或连接建立。",
+    "docUrl": "https://docs.nestjs.com/providers",
+    "topics": [
+      "services",
+      "repositories"
+    ]
+  },
+  {
+    "id": 306,
+    "type": "theoretical",
+    "question": "enableShutdownHooks() 在应用关闭期间改变了什么？",
+    "options": [
+      "它把 SIGTERM 转为未处理异常",
+      "它在每个请求后重启 HTTP 服务器",
+      "它只为 WebSocket 客户端启用优雅处理",
+      "Nest 监听终止信号，并在进程退出前运行生命周期关闭钩子"
+    ],
+    "correctIndex": 3,
+    "explanation": "启用关闭钩子后，SIGTERM 等信号会触发 onModuleDestroy 等相关钩子，使清理工作得以完成；它不会重启服务器，也不会把信号语义改变为错误。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/bootstrapping",
+    "topics": [
+      "bootstrapping",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 307,
+    "type": "theoretical",
+    "question": "onApplicationBootstrap 与 onModuleInit 相比何时运行？",
+    "options": [
+      "在每个模块完成初始化之后，包括模块图上各处的 onModuleInit 钩子",
+      "在任何 provider 实例化之前",
+      "仅在第一条 HTTP 请求到达时",
+      "仅在测试手动调用 app.init() 时"
+    ],
+    "correctIndex": 0,
+    "explanation": "onModuleInit 在初始化期间按模块运行，onApplicationBootstrap 在所有模块初始化完成后运行一次；两者都不会等待请求，也不会依赖测试手动调用。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/lifecycle-events",
+    "topics": [
+      "lifecycle-hooks",
+      "bootstrapping"
+    ]
+  },
+  {
+    "id": 308,
+    "type": "theoretical",
+    "question": "对类中间件使用 consumer.exclude(\"cats/create\").forRoutes(...) 有什么作用？",
+    "options": [
+      "它使中间件仅在 bootstrap 期间运行",
+      "它把中间件移到路由处理器之后运行",
+      "它阻止中间件对被排除的路由模式运行，而它在其他地方仍适用",
+      "它从路由器中删除被排除的路由"
+    ],
+    "correctIndex": 2,
+    "explanation": "exclude() 把路由从中间件应用范围中排除，因此匹配的请求会跳过它；路由仍会注册，顺序不变，排除也不是仅 bootstrap 期间的功能。",
+    "docUrl": "https://docs.nestjs.com/middleware",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 309,
+    "type": "theoretical",
+    "question": "自定义 pipe 的 transform 方法接收哪些参数？",
+    "options": [
+      "将处理失败的异常过滤器",
+      "仅完整的 HTTP 请求和响应对象",
+      "仅拥有该 controller 的模块实例",
+      "正在处理的值，以及描述该参数的元数据，例如其类型和数据名称"
+    ],
+    "correctIndex": 3,
+    "explanation": "PipeTransform.transform(value, metadata) 接收绑定的参数值和 ArgumentMetadata；请求/响应对象属于处理器和中间件，而不是这个签名。",
+    "docUrl": "https://docs.nestjs.com/pipes",
+    "topics": [
+      "pipes",
+      "request-objects"
+    ]
+  },
+  {
+    "id": 310,
+    "type": "theoretical",
+    "question": "异步 guard 可以返回什么来允许或拒绝请求？",
+    "options": [
+      "仅返回命名允许角色的字符串",
+      "boolean、Promise<boolean> 或 Observable<boolean>",
+      "仅 HTTP 响应对象",
+      "仅 true，绝不能返回 Promise"
+    ],
+    "correctIndex": 1,
+    "explanation": "CanActivate 可以返回 boolean，或通过 Promise 或 Observable 返回异步等价形式；任何表示允许的判定都会放行请求，而字符串和响应对象都不是 guard 的约定。",
+    "docUrl": "https://docs.nestjs.com/guards",
+    "topics": [
+      "guards",
+      "execution-context"
+    ]
+  },
+  {
+    "id": 311,
+    "type": "theoretical",
+    "question": "将 SetMetadata(key, value) 应用于处理器或类时，它有什么作用？",
+    "options": [
+      "它会自动注册新的 provider token",
+      "它向数据库 schema 添加一列",
+      "它附加 Reflect 元数据，增强器可通过 Reflector.get(...) 读取",
+      "它把值写入请求体"
+    ],
+    "correctIndex": 2,
+    "explanation": "SetMetadata 通过 reflect-metadata 把元数据存到处理器或类上；guards 和 interceptors 通过 Reflector 读取它，它不触及请求体、providers 或 schema。",
+    "docUrl": "https://docs.nestjs.com/custom-decorators",
+    "topics": [
+      "decorators",
+      "guards"
+    ]
+  },
+  {
+    "id": 312,
+    "type": "theoretical",
+    "question": "@Controller({ host: \"admin.example.com\" }) 实现了什么？",
+    "options": [
+      "它把 controller 的路由绑定到 Host 头与该主机匹配的请求",
+      "它把 controller 注册为全局模块",
+      "它把每个请求都重定向到 admin.example.com",
+      "它把 controller 限制为仅 HTTPS"
+    ],
+    "correctIndex": 0,
+    "explanation": "主机路由在路由期间匹配 Host 头，因此只有针对该主机的请求才能到达处理器；它不会重定向、强制协议，也不会注册模块。",
+    "docUrl": "https://docs.nestjs.com/controllers",
+    "topics": [
+      "routing",
+      "controllers"
+    ]
+  },
+  {
+    "id": 313,
+    "type": "theoretical",
+    "question": "@Res({ passthrough: true }) 与普通 @Res() 相比改变了什么？",
+    "options": [
+      "Nest 完全忽略响应对象",
+      "处理器必须手动发送每个响应",
+      "Nest 仍序列化返回的值，同时处理器也可直接操作响应对象",
+      "Nest 完全跳过 interceptors 和异常过滤器"
+    ],
+    "correctIndex": 2,
+    "explanation": "passthrough 让处理器使用响应对象，同时 Nest 仍正常处理返回值；普通 @Res() 把发送完全交给处理器，但 passthrough 不会禁用过滤器或 interceptors。",
+    "docUrl": "https://docs.nestjs.com/controllers",
+    "topics": [
+      "request-objects",
+      "controllers"
+    ]
+  },
+  {
+    "id": 314,
+    "type": "theoretical",
+    "question": "为什么要从 @nestjs/mapped-types 使用 PartialType(CreateCatDto)？",
+    "options": [
+      "它生成一个 DTO，其中原 DTO 的每个属性都是可选的，适合 PATCH 请求体",
+      "它把 DTO 转换为数据库实体",
+      "它自动去除所有验证装饰器",
+      "它使每个属性都成为必需且只读"
+    ],
+    "correctIndex": 0,
+    "explanation": "PartialType 派生出字段可选的更新 DTO，适合部分载荷；实体与验证行为是独立的关注点，不会被映射去除。",
+    "docUrl": "https://docs.nestjs.com/techniques/validation",
+    "topics": [
+      "dto",
+      "validation"
+    ]
+  },
+  {
+    "id": 315,
+    "type": "theoretical",
+    "question": "forbidNonWhitelisted: true 在 whitelist: true 之外给 ValidationPipe 增加了什么？",
+    "options": [
+      "它把每个载荷值都转换为字符串",
+      "它允许未知属性原样通过",
+      "它禁用嵌套对象的验证",
+      "它以 400 错误拒绝包含未声明属性的请求，而不是静默剥离它们"
+    ],
+    "correctIndex": 3,
+    "explanation": "whitelist 会剥离未声明属性，forbidNonWhitelisted 则把它们的存在变成验证失败；没有它，多余字段会被丢弃，而不会导致错误。",
+    "docUrl": "https://docs.nestjs.com/techniques/validation",
+    "topics": [
+      "validation",
+      "dto"
+    ]
+  },
+  {
+    "id": 316,
+    "type": "theoretical",
+    "question": "使用 class-transformer 时，如何重命名序列化输出中的某个属性？",
+    "options": [
+      "把 TypeScript 属性命名为 fullName 并希望键随之跟随",
+      "把 @Expose({ name: \"fullName\" }) 与使用新外部名称的类属性配对",
+      "给任何类添加 @Column(\"fullName\")",
+      "重命名不可能，必须用中间件重写"
+    ],
+    "correctIndex": 1,
+    "explanation": "@Expose({ name }) 控制序列化时生成的外部键；普通属性名、数据库列和中间件都不是序列化机制。",
+    "docUrl": "https://docs.nestjs.com/techniques/serialization",
+    "topics": [
+      "serialization",
+      "decorators"
+    ]
+  },
+  {
+    "id": 317,
+    "type": "theoretical",
+    "question": "@Catch(HttpException) 把过滤器限制到什么范围？",
+    "options": [
+      "仅 HttpException（及其子类）的实例才是异常",
+      "仅 bootstrap 期间抛出的异常",
+      "仅 TypeORM 的数据库错误",
+      "包括字符串在内的每个抛出的值"
+    ],
+    "correctIndex": 0,
+    "explanation": "@Catch() 的参数收窄了过滤器处理的异常范围；无参数时它捕获全部，而有类型的参数把匹配限制在该层级内。",
+    "docUrl": "https://docs.nestjs.com/exception-filters",
+    "topics": [
+      "exception-filters"
+    ]
+  },
+  {
+    "id": 318,
+    "type": "theoretical",
+    "question": "interceptor 如何把每个响应都包装进 { data: result } 信封？",
+    "options": [
+      "从 canActivate() 返回该信封",
+      "在处理器运行前修改请求体",
+      "抛出携带该值的特殊 HttpException",
+      "对 next.handle() 做映射，并返回包含发出值的对象"
+    ],
+    "correctIndex": 3,
+    "explanation": "Interceptors 通过 next.handle() 返回的 Observable 观察处理器结果，因此 map() 可以重塑输出值；guards 决定访问权限，不能以这种方式塑造响应。",
+    "docUrl": "https://docs.nestjs.com/interceptors",
+    "topics": [
+      "interceptors"
+    ]
+  },
+  {
+    "id": 319,
+    "type": "theoretical",
+    "question": "为什么注入 TypeORM DataSource token，而不是在 services 中创建新连接？",
+    "options": [
+      "每个 service 必须对每次查询打开自己的物理连接",
+      "模块注册了单个共享连接池，由每个使用方复用",
+      "注入 DataSource 会在每次启动时启用自动迁移",
+      "注入 DataSource 会禁用 repository providers"
+    ],
+    "correctIndex": 1,
+    "explanation": "TypeOrmModule 注册一个连接，注入其 DataSource 让 services 共享该连接池；为每个 service 创建连接会浪费资源，注入也不会自动触发迁移。",
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "topics": [
+      "database",
+      "typeorm"
+    ]
+  },
+  {
+    "id": 320,
+    "type": "theoretical",
+    "question": "为什么在 TypeORM 中，本地开发之外使用 synchronize: true 是危险的？",
+    "options": [
+      "构建时实体每次变化都会删除所有行",
+      "它使 TypeORM 完全忽略实体定义",
+      "它可能自动更改或删除 schema 以匹配实体，使生产数据库面临数据丢失风险",
+      "它强制每次查询都在事务中运行"
+    ],
+    "correctIndex": 2,
+    "explanation": "synchronize 在启动时把现存 schema 与实体元数据对齐，可能毁掉生产数据；migrations 是受控的替代方案，synchronize 既不控制事务，也不忽略实体。",
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "topics": [
+      "typeorm",
+      "database"
+    ]
+  },
+  {
+    "id": 321,
+    "type": "theoretical",
+    "question": "PrismaService 在 onModuleDestroy 中通常应做什么？",
+    "options": [
+      "调用 $disconnect()，使 Prisma client 连接在关闭期间被关闭",
+      "为下一个请求重新连接 client",
+      "在退出前运行数据库迁移",
+      "为 Prisma 设置 synchronize 为 true"
+    ],
+    "correctIndex": 0,
+    "explanation": "在 onModuleDestroy 中关闭 client 可在关闭时干净地释放连接；Prisma 没有 synchronize 选项，关闭时也不该迁移或重连。",
+    "docUrl": "https://docs.nestjs.com/recipes/prisma",
+    "topics": [
+      "prisma",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 322,
+    "type": "theoretical",
+    "question": "在由 Mongoose 支撑的 Nest 应用中，类上的 @Schema() 有什么作用？",
+    "options": [
+      "它按类名创建一个 MongoDB 数据库",
+      "它为每个属性注册一条 HTTP 路由",
+      "它把类标记为据以构建模型 Mongoose schema 的形状",
+      "它自动把模型注入每个 provider"
+    ],
+    "correctIndex": 2,
+    "explanation": "@Schema() 为 MongooseModule.forFeature 描述文档结构；数据库创建、路由和注入由配置的其他部分处理。",
+    "docUrl": "https://docs.nestjs.com/techniques/mongodb",
+    "topics": [
+      "mongoose",
+      "database"
+    ]
+  },
+  {
+    "id": 323,
+    "type": "theoretical",
+    "question": "在 NestJS 中，如何在 TypeORM 之上构建自定义 repository？",
+    "options": [
+      "把原始 SQL 复制到每个 controller 方法中",
+      "继承 Repository<Entity>，并把该类在功能模块中注册为 provider",
+      "把 repository 做成全局异常过滤器",
+      "用 @Repository() 装饰 controller 而不是 service"
+    ],
+    "correctIndex": 1,
+    "explanation": "自定义 repository 继承 TypeORM repository 以添加额外查询，并像其他 provider 一样被提供；controllers 和 filters 不是它的正确层次。",
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "topics": [
+      "repositories",
+      "typeorm"
+    ]
+  },
+  {
+    "id": 324,
+    "type": "theoretical",
+    "question": "更高的事务隔离级别以什么为代价？",
+    "options": [
+      "提交后保证缓存失效",
+      "去掉锁后查询更快",
+      "在每个事务成功前自动重试",
+      "针对并发异常的更强一致性保证，代价是阻塞或序列化失败风险更高"
+    ],
+    "correctIndex": 3,
+    "explanation": "更严格的隔离可防止更多交错异常，但并发时可能增加竞争和失败；它不会去掉锁、强制重试或管理缓存。",
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "topics": [
+      "transactions",
+      "database"
+    ]
+  },
+  {
+    "id": 325,
+    "type": "theoretical",
+    "question": "CacheInterceptor 如何决定为 GET 处理器缓存什么？",
+    "options": [
+      "仅按 controller 类名缓存，所有路由共享",
+      "按从请求派生的键（通常是 URL）缓存，重复请求不再重新运行处理器",
+      "仅在抛出异常之后才存储响应",
+      "要求每个处理器手动调用 cacheManager.set"
+    ],
+    "correctIndex": 1,
+    "explanation": "默认 interceptor 按请求 URL 为条目设键，在处理器之前查缓存，并存储成功的响应；手动调用 cache-manager 是更底层的替代方案。",
+    "docUrl": "https://docs.nestjs.com/techniques/caching",
+    "topics": [
+      "caching",
+      "interceptors"
+    ]
+  },
+  {
+    "id": 326,
+    "type": "theoretical",
+    "question": "ConfigModule.forRoot({ load: [...] }) 中的 load 工厂提供了什么？",
+    "options": [
+      "自动验证整个 process.env 对象",
+      "懒创建数据库连接",
+      "从 .env 文件选择替代的 HTTP adapter",
+      "返回配置对象的函数，可从任意来源提供，并合并进 ConfigService 查找"
+    ],
+    "correctIndex": 3,
+    "explanation": "load 工厂提供 .env 文件之外的额外配置来源；它们不会选择 adapter、创建连接，也不会单独验证变量。",
+    "docUrl": "https://docs.nestjs.com/techniques/configuration",
+    "topics": [
+      "configuration"
+    ]
+  },
+  {
+    "id": 327,
+    "type": "theoretical",
+    "question": "bootstrap 期间的 app.useLogger(...) 控制什么？",
+    "options": [
+      "Nest 用于框架和应用日志输出的 logging 实例",
+      "TypeORM entities 是否同步",
+      "仅用户代码中 console.log 调用顺序",
+      "返回客户端的 HTTP 状态码"
+    ],
+    "correctIndex": 0,
+    "explanation": "useLogger 替换 Nest 输出日志所用的 logger，影响内置输出和 Logger 类输出；它不影响状态码、同步，也不影响任意的用户 console 调用。",
+    "docUrl": "https://docs.nestjs.com/techniques/logger",
+    "topics": [
+      "logging",
+      "bootstrapping"
+    ]
+  },
+  {
+    "id": 328,
+    "type": "theoretical",
+    "question": "LocalAuthGuard 成功后，下游处理器通常会在请求上找到什么？",
+    "options": [
+      "新生成的密码哈希",
+      "原始 Authorization 头的值",
+      "策略 validate 方法返回的用户对象，挂在 req.user 上",
+      "在添加装饰器之前为空对象"
+    ],
+    "correctIndex": 2,
+    "explanation": "Passport 把 validate() 的返回值挂到 req.user，处理器和自定义装饰器随后读取它；哈希和请求头解析已在策略流程的更早阶段完成。",
+    "docUrl": "https://docs.nestjs.com/security/authentication",
+    "topics": [
+      "authentication",
+      "guards"
+    ]
+  },
+  {
+    "id": 329,
+    "type": "theoretical",
+    "question": "guard 如何在简单角色检查之外强制执行所有权？",
+    "options": [
+      "比较请求 URL 路径字符串与角色名",
+      "仅依赖数据库外键",
+      "仅检查是否有任意用户已登录",
+      "加载元数据，并把资源所有者 id 与已认证用户 id 比较后再允许访问"
+    ],
+    "correctIndex": 3,
+    "explanation": "细粒度授权会把已认证主体与资源相关的所有权数据对比；仅登录状态或外键无法表达这一决定。",
+    "docUrl": "https://docs.nestjs.com/security/authorization",
+    "topics": [
+      "authorization",
+      "guards"
+    ]
+  },
+  {
+    "id": 330,
+    "type": "theoretical",
+    "question": "@WebSocketGateway({ namespace: \"chat\" }) 改变了什么？",
+    "options": [
+      "它禁用所有处理器的确认",
+      "客户端连接到 chat 命名空间，而不是默认的根命名空间",
+      "它自动为网关分配专用 HTTP 端口",
+      "它把每条消息转换成 HTTP POST"
+    ],
+    "correctIndex": 1,
+    "explanation": "namespace 选项把 socket 连接路由到一个命名命名空间；端口共享和消息转换是独立的关注点，确认仍遵循处理器返回行为。",
+    "docUrl": "https://docs.nestjs.com/websockets/gateways",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 331,
+    "type": "theoretical",
+    "question": "在 Nest 的 schema-first GraphQL 中，schema 文本从哪里来？",
+    "options": [
+      "仅从放在 controllers 上的装饰器",
+      "从启动时生成的 OpenAPI 文档",
+      "从 GraphQL 模块配置引用的 .graphql 类型定义文件",
+      "从 TypeORM entity 元数据自动获得"
+    ],
+    "correctIndex": 2,
+    "explanation": "Schema-first 开发从模块指向的文件加载 SDL；装饰器驱动的是 code-first，OpenAPI 和 entity 元数据都不是 GraphQL schema 的来源。",
+    "docUrl": "https://docs.nestjs.com/graphql/quick-start",
+    "topics": [
+      "graphql"
+    ]
+  },
+  {
+    "id": 332,
+    "type": "theoretical",
+    "question": "哪个注册表让应用代码在运行时检查或管理已调度的 cron jobs？",
+    "options": [
+      "@nestjs/schedule 中的 SchedulerRegistry",
+      "CacheManager",
+      "DataSource",
+      "ConfigService"
+    ],
+    "correctIndex": 0,
+    "explanation": "SchedulerRegistry 公开已注册的 cron jobs、intervals 和 timeouts，供检查和控制；配置、缓存和数据库服务都没有这种作用。",
+    "docUrl": "https://docs.nestjs.com/techniques/task-scheduling",
+    "topics": [
+      "scheduling"
+    ]
+  },
+  {
+    "id": 333,
+    "type": "theoretical",
+    "question": "传给 NestJS Bull 集成中 queue.add() 的 attempts 和 backoff 选项有什么作用？",
+    "options": [
+      "它们用 cron 表达式调度 job",
+      "它们使 job 在请求中同步运行",
+      "当 job 处理器抛出异常时，它们配置带延迟策略的自动重试",
+      "它们使 job 在第一次失败后被删除且不重试"
+    ],
+    "correctIndex": 2,
+    "explanation": "重试选项随 job 一起存储，处理失败时由队列遵循；jobs 仍在 worker 中异步运行，而不是内联运行或通过 cron 运行。",
+    "docUrl": "https://docs.nestjs.com/techniques/queues",
+    "topics": [
+      "queues"
+    ]
+  },
+  {
+    "id": 334,
+    "type": "theoretical",
+    "question": "如何在 Nest 测试模块中用 mock 替换真实 provider？",
+    "options": [
+      "在编译前于 TestingModuleBuilder 上调用 overrideProvider(TOKEN).useValue(mockObject)",
+      "临时编辑 provider 类文件",
+      "在 compile() 之前调用 module.get()",
+      "把 mock 注册为全局中间件"
+    ],
+    "correctIndex": 0,
+    "explanation": "overrideProvider 在编译期间把已注册 provider 换成测试替身，不触及生产代码；module.get 只检索已编译的 providers。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/testing",
+    "topics": [
+      "testing",
+      "providers"
+    ]
+  },
+  {
+    "id": 335,
+    "type": "theoretical",
+    "question": "为什么 Nest e2e 测试在 supertest 调用前通常要 await app.init()？",
+    "options": [
+      "它把测试文件注册到 Jest",
+      "它为 supertest 即时编译 TypeScript",
+      "它启动生产构建监视器",
+      "它完成初始化（包括生命周期钩子），使 HTTP 服务器能接受请求"
+    ],
+    "correctIndex": 3,
+    "explanation": "await app.init() 准备好中间件、路由和钩子；随后 supertest 通过 app.getHttpServer() 与已初始化的服务器通信。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/testing",
+    "topics": [
+      "e2e-testing",
+      "bootstrapping"
+    ]
+  },
+  {
+    "id": 336,
+    "type": "theoretical",
+    "question": "nest g service cats --no-spec 做什么？",
+    "options": [
+      "它生成 controller 而不是 service",
+      "它生成 service 文件，但不生成配套的 spec（测试）文件",
+      "它仅用纯 JavaScript 创建 service",
+      "它跳过在任何模块中注册该 service"
+    ],
+    "correctIndex": 1,
+    "explanation": "--no-spec 标志仅省略生成的测试文件；生成类型、语言和模块注册遵循正常的 schematic 行为。",
+    "docUrl": "https://docs.nestjs.com/cli/overview",
+    "topics": [
+      "cli",
+      "testing"
+    ]
+  },
+  {
+    "id": 337,
+    "type": "theoretical",
+    "question": "在 Nest OpenAPI 配置中，DTO 字段上的 @ApiProperty() 增加了什么？",
+    "options": [
+      "该字段在生成的 OpenAPI 文档中的 schema 元数据",
+      "ValidationPipe 强制执行的运行时验证规则",
+      "该字段的数据库列",
+      "路由上必需的角色检查"
+    ],
+    "correctIndex": 0,
+    "explanation": "@ApiProperty 为生成的文档描述字段；验证来自 class-validator，持久化来自 entities，授权来自 guards。",
+    "docUrl": "https://docs.nestjs.com/openapi/introduction",
+    "topics": [
+      "openapi",
+      "dto"
+    ]
+  },
+  {
+    "id": 338,
+    "type": "theoretical",
+    "question": "Nest microservice 开箱可用哪些 transports？",
+    "options": [
+      "仅 TCP，因为其他方式需要原始 sockets",
+      "仅 Nest 自己托管的消息队列",
+      "仅 HTTP 和 WebSocket",
+      "TCP、Redis、NATS、MQTT、RabbitMQ 和 Kafka"
+    ],
+    "correctIndex": 3,
+    "explanation": "Nest 提供基于 TCP、Redis、NATS、MQTT、RabbitMQ 和 Kafka 的混合 transports；HTTP 仍是常规应用传输方式，它们都不需要手写 sockets。",
+    "docUrl": "https://docs.nestjs.com/microservices/basics",
+    "topics": [
+      "microservices"
+    ]
+  },
+  {
+    "id": 339,
+    "type": "theoretical",
+    "question": "guard 或 interceptor 中的 context.getType() 返回什么？",
+    "options": [
+      "处理器将发送的 HTTP 状态码",
+      "传输类型字符串，例如 \"http\"、\"rpc\" 或 \"ws\"",
+      "第一个处理器参数的 TypeScript 类型",
+      "已编译的模块引用"
+    ],
+    "correctIndex": 1,
+    "explanation": "getType() 标识执行上下文种类，使增强器能在 HTTP、RPC 和 WebSocket 访问器之间分支；它与 TS 类型、模块或状态码无关。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/execution-context",
+    "topics": [
+      "execution-context",
+      "guards"
+    ]
+  },
+  {
+    "id": 340,
+    "type": "theoretical",
+    "question": "注册多个全局 APP_FILTER providers 时，它们按什么顺序运行？",
+    "options": [
+      "按类名的逆字母顺序",
+      "仅最后注册的过滤器会运行",
+      "按注册顺序，由第一个匹配并处理该异常的过滤器生成响应",
+      "按 controllers 在模块中声明的顺序"
+    ],
+    "correctIndex": 2,
+    "explanation": "全局过滤器按绑定的顺序尝试，第一个 @Catch 匹配的过滤器处理异常；字母顺序或声明顺序不起作用。",
+    "docUrl": "https://docs.nestjs.com/exception-filters",
+    "topics": [
+      "global-filters",
+      "exception-filters"
+    ]
+  },
+  {
+    "id": 341,
+    "type": "theoretical",
+    "question": "为什么两个模块在互相导入时可能要使用 forwardRef()？",
+    "options": [
+      "forwardRef 推迟解析循环模块引用，使两个模块都能注册",
+      "它在编译时在模块之间复制 providers",
+      "它强制 TypeScript 擦除循环导入",
+      "它使两个模块都自动成为全局模块"
+    ],
+    "correctIndex": 0,
+    "explanation": "循环模块导入需要懒引用来打破注册期间的静态循环；forwardRef 不会把模块全局化，也不会复制 providers。",
+    "docUrl": "https://docs.nestjs.com/modules",
+    "topics": [
+      "modules",
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": 342,
+    "type": "theoretical",
+    "question": "启用版本控制时，@Controller({ path: \"cats\", version: \"2\" }) 有什么作用？",
+    "options": [
+      "它禁用同一路由的所有其他版本",
+      "它要求客户端在每个请求中发送版本头",
+      "它把 controller 挂在版本 2 的版本化前缀下，例如在使用 URI 版本控制时为 /v2/cats",
+      "它为 v2 创建第二个 controller 类"
+    ],
+    "correctIndex": 2,
+    "explanation": "版本元数据与配置的版本控制策略结合形成有效路径；使用 URI 版本控制时结果为 /v2/cats，且不会创建重复的类。",
+    "docUrl": "https://docs.nestjs.com/controllers",
+    "topics": [
+      "controllers",
+      "routing"
+    ]
+  },
+  {
+    "id": 343,
+    "type": "theoretical",
+    "question": "provider 上的 scope: Scope.TRANSIENT 是什么意思？",
+    "options": [
+      "provider 在每个 HTTP 响应后重建",
+      "解析该 provider 的每个注入点都会创建新实例",
+      "整个进程只存在一个实例",
+      "该 provider 被排除在依赖注入之外"
+    ],
+    "correctIndex": 1,
+    "explanation": "瞬态作用域为每次注入创建新实例，不同于每个模块只存储一次的默认单例；按请求重建和排除是不同的行为。",
+    "docUrl": "https://docs.nestjs.com/providers",
+    "topics": [
+      "providers",
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": 344,
+    "type": "theoretical",
+    "question": "构造器参数上的 @Optional() 改变了什么？",
+    "options": [
+      "Nest 无需模块注册就能创建该依赖",
+      "该参数从构造器签名中被去掉",
+      "即使未注册，该依赖也成为单例",
+      "未注册匹配 provider 时，Nest 注入 undefined 而不是抛出错误"
+    ],
+    "correctIndex": 3,
+    "explanation": "@Optional() 把依赖标记为允许不存在，得到 undefined 而不是解析错误；它不会自动注册 providers，也不会改变类形状。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/dependency-injection",
+    "topics": [
+      "dependency-injection",
+      "providers"
+    ]
+  },
+  {
+    "id": 345,
+    "type": "theoretical",
+    "question": "Module B 能注入 Module A 导出的 service 之前，必须发生什么？",
+    "options": [
+      "Module B 必须在自己的 providers 中重新声明该 service",
+      "Module B 必须导入 Module A，且该 service 必须列在 Module A 的 exports 中",
+      "该 service 类文件必须复制到 Module B",
+      "Module A 必须装饰 @Global()"
+    ],
+    "correctIndex": 1,
+    "explanation": "可见性需要导入加导出；全局模块是另一种捷径，复制 provider 会创建单独实例。",
+    "docUrl": "https://docs.nestjs.com/providers",
+    "topics": [
+      "services",
+      "modules"
+    ]
+  },
+  {
+    "id": 346,
+    "type": "theoretical",
+    "question": "NestFactory.createApplicationContext() 产生什么？",
+    "options": [
+      "在 3000 端口完全监听的 HTTP 应用",
+      "仅含中间件的 Express 服务器",
+      "单元测试用的测试模块",
+      "支持 DI 和生命周期、但没有 HTTP 服务器的应用上下文"
+    ],
+    "correctIndex": 3,
+    "explanation": "createApplicationContext 为 cron 或 CLI 任务等非 HTTP 工作负载 bootstrap providers；监听和 HTTP 处理需要改用 create()。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/bootstrapping",
+    "topics": [
+      "bootstrapping"
+    ]
+  },
+  {
+    "id": 347,
+    "type": "theoretical",
+    "question": "启用关闭钩子且 SIGTERM 到达时，哪些钩子会运行？",
+    "options": [
+      "先 beforeApplicationShutdown，然后在各 providers 上运行 onModuleDestroy，最后 onApplicationShutdown",
+      "仅 beforeApplicationShutdown，destroy 钩子被跳过",
+      "包括 onApplicationBootstrap 在内的所有钩子逆序运行",
+      "仅 onModuleInit 逆序运行"
+    ],
+    "correctIndex": 0,
+    "explanation": "信号触发的关闭会走销毁序列，使 providers 能释放资源；init 钩子不会重跑，destroy 钩子也不会被跳过。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/lifecycle-events",
+    "topics": [
+      "lifecycle-hooks",
+      "bootstrapping"
+    ]
+  },
+  {
+    "id": 348,
+    "type": "theoretical",
+    "question": "NestJS 中如何把类式中间件附到特定路由？",
+    "options": [
+      "把它列在 module imports 中",
+      "用 @Middleware() 装饰 controller 方法",
+      "实现 NestMiddleware，并通过 configure(consumer) 用 forRoutes(...) 注册",
+      "仅把它加入 providers 数组"
+    ],
+    "correctIndex": 2,
+    "explanation": "类中间件实现 NestMiddleware，并通过模块的 configure 方法绑定；仅 providers 和 imports 不会让请求流经它。",
+    "docUrl": "https://docs.nestjs.com/middleware",
+    "topics": [
+      "middleware",
+      "modules"
+    ]
+  },
+  {
+    "id": 349,
+    "type": "theoretical",
+    "question": "ParseBoolPipe 接受和拒绝什么？",
+    "options": [
+      "它把任意字符串原样当作 boolean 通过",
+      "它把每个非空字符串都转换为 true",
+      "无效输入时它返回 500",
+      "它把 \"true\"/\"false\" 字符串转换为 booleans，对其他值抛出 BadRequestException"
+    ],
+    "correctIndex": 3,
+    "explanation": "ParseBoolPipe 严格把 true/false 文本映射为 booleans，并对其他内容以 400 级错误拒绝；宽容的真值转换不是其行为。",
+    "docUrl": "https://docs.nestjs.com/pipes",
+    "topics": [
+      "pipes",
+      "validation"
+    ]
+  },
+  {
+    "id": 350,
+    "type": "theoretical",
+    "question": "为什么授权逻辑必须在 guard 中运行，而不是 pipe 中？",
+    "options": [
+      "Guards 会自动序列化响应",
+      "Guards 在 pipes 和处理器之前运行，并能根据请求元数据和用户身份拒绝访问",
+      "Pipes 在处理器已经运行之后执行",
+      "Pipes 能抛出 HttpExceptions，但 guards 不能"
+    ],
+    "correctIndex": 1,
+    "explanation": "流水线把 guards 放在 pipes 之前，使其成为访问决策的正确门卫；序列化是 interceptor 的关注点，pipes 仍在处理器之前运行。",
+    "docUrl": "https://docs.nestjs.com/guards",
+    "topics": [
+      "guards",
+      "pipes"
+    ]
+  },
+  {
+    "id": 351,
+    "type": "practical",
+    "question": "这个自定义装饰器向处理器注入了什么？\n\n```\nconst Id = createParamDecorator((data, ctx) => ctx.switchToHttp().getRequest().params.id);\n@Get(\":id\")\nfind(@Id() id: string) { return id; }\n```",
+    "options": [
+      "当前用户的角色数组",
+      "整个请求体对象",
+      ":id 路由参数的值（字符串）",
+      "新的数据库查询结果"
+    ],
+    "correctIndex": 2,
+    "explanation": "工厂从 ExecutionContext 中的 HTTP 请求读取 params.id，因此 @Id() 提供该路径参数；请求体、查询结果和角色都不受影响。",
+    "docUrl": "https://docs.nestjs.com/custom-decorators",
+    "topics": [
+      "decorators",
+      "request-objects"
+    ]
+  },
+  {
+    "id": 352,
+    "type": "practical",
+    "question": "哪个请求会到达这个处理器？\n\n```\n@Controller({ path: \"reports\", host: \"internal.example.com\" })\nexport class ReportsController {\n  @Get(\"daily\")\n  daily() { return \"daily\"; }\n}\n```",
+    "options": [
+      "Host 头为 internal.example.com 的 GET /reports/daily",
+      "任意主机上的 GET /reports/daily",
+      "把 internal.example.com/reports/daily 当作路径的 GET",
+      "仅 POST /reports/daily"
+    ],
+    "correctIndex": 0,
+    "explanation": "主机路由除路径外还要求匹配的 Host 头，因此只有 internal.example.com 的请求才会路由到这里；其他主机无匹配。",
+    "docUrl": "https://docs.nestjs.com/controllers",
+    "topics": [
+      "routing",
+      "controllers"
+    ]
+  },
+  {
+    "id": 353,
+    "type": "practical",
+    "question": "这个处理器向客户端发送什么？\n\n```\n@Post(\"login\")\nlogin(@Res({ passthrough: true }) res: Response, @Body() body: any) {\n  res.cookie(\"sid\", \"abc\");\n  return { ok: true };\n}\n```",
+    "options": [
+      "什么都不发，因为 @Res 总会抑制返回值",
+      "201 状态、空响应体且没有 cookie",
+      "JSON 响应体 { ok: true } 和 sid cookie 头",
+      "只有 cookie，因为 passthrough 禁用了返回值"
+    ],
+    "correctIndex": 2,
+    "explanation": "passthrough 在让处理器设置 cookie 的同时保留 Nest 对返回值的正常序列化；普通 @Res() 则要求手动发送。",
+    "docUrl": "https://docs.nestjs.com/controllers",
+    "topics": [
+      "request-objects",
+      "controllers"
+    ]
+  },
+  {
+    "id": 354,
+    "type": "practical",
+    "question": "什么载荷形状能通过这个 PATCH 处理器的 DTO？\n\n```\n@Patch(\"cats/:id\")\nupdate(@Param(\"id\") id: string, @Body() dto: PartialType(CreateCatDto)) { return dto; }\n```",
+    "options": [
+      "CreateCatDto 字段的任意子集，包括空对象载荷",
+      "数据库实体实例，而非普通请求体",
+      "只有包含每个字段的完整 CreateCatDto",
+      "只有 entity 上由 @IsOptional 声明为必需的字段"
+    ],
+    "correctIndex": 0,
+    "explanation": "PartialType 使 DTO 的每个属性都可选，因此部分 PATCH 请求体可通过验证；创建 DTO 的必需性不再逐字段适用。",
+    "docUrl": "https://docs.nestjs.com/techniques/validation",
+    "topics": [
+      "dto"
+    ]
+  },
+  {
+    "id": 355,
+    "type": "practical",
+    "question": "使用 ValidationPipe({ whitelist: true, forbidNonWhitelisted: true }) 时，对于只声明 name 的 DTO，这个请求体会怎样？\n\n```\n{ \"name\": \"Ann\", \"admin\": true }\n```",
+    "options": [
+      "处理器收到 { name: \"Ann\" }，admin 被静默移除",
+      "处理器原样收到两个字段",
+      "class-validator 返回 500 错误",
+      "admin 不在白名单内，返回 400 Bad Request"
+    ],
+    "correctIndex": 3,
+    "explanation": "forbidNonWhitelisted 把未声明属性变成验证失败；普通 whitelist 只会静默剥离它们，而不会返回 400。",
+    "docUrl": "https://docs.nestjs.com/techniques/validation",
+    "topics": [
+      "validation",
+      "dto"
+    ]
+  },
+  {
+    "id": 356,
+    "type": "practical",
+    "question": "ClassSerializerInterceptor 下，这个对象会产生什么 JSON？\n\n```\nexport class AccountDto {\n  @Expose({ name: \"user_name\" })\n  username = \"ann\";\n  @Exclude()\n  secret = \"x\";\n}\n```",
+    "options": [
+      "{ \"secret\": \"x\" }",
+      "{ \"user_name\": \"ann\" }",
+      "空对象 {}",
+      "{ \"username\": \"ann\", \"secret\": \"x\" }"
+    ],
+    "correctIndex": 1,
+    "explanation": "@Expose 把 username 在输出中重命名为 user_name，@Exclude 完全去掉 secret；客户端收到的不是原始属性名。",
+    "docUrl": "https://docs.nestjs.com/techniques/serialization",
+    "topics": [
+      "serialization",
+      "decorators"
+    ]
+  },
+  {
+    "id": 357,
+    "type": "practical",
+    "question": "这个过滤器处理哪些异常？\n\n```\n@Catch(NotFoundException)\nexport class NotFoundFilter implements ExceptionFilter {\n  catch(ex: NotFoundException, host: ArgumentsHost) { /* ... */ }\n}\n```",
+    "options": [
+      "仅 NotFoundException 实例",
+      "仅来自 pipes 的异常",
+      "任意地方抛出的每个异常",
+      "仅 HTTP 500 错误"
+    ],
+    "correctIndex": 0,
+    "explanation": "@Catch 参数把匹配限制到 NotFoundException；其他异常会落入其他过滤器或默认处理器。",
+    "docUrl": "https://docs.nestjs.com/exception-filters",
+    "topics": [
+      "exception-filters"
+    ]
+  },
+  {
+    "id": 358,
+    "type": "practical",
+    "question": "这个 interceptor 产生什么响应体？\n\n```\nintercept(ctx, next) {\n  return next.handle().pipe(map((data) => ({ data })));\n}\n```",
+    "options": [
+      "处理器返回值不变",
+      "带状态 500 的错误对象",
+      "undefined，因为 map 消费了值",
+      "{ \"data\": <处理器返回值> }"
+    ],
+    "correctIndex": 3,
+    "explanation": "RxJS 的 map 把处理器发出的每个值都包装进 data 属性；这个信封是 interceptor 的转换，不是 Nest 的默认行为。",
+    "docUrl": "https://docs.nestjs.com/interceptors",
+    "topics": [
+      "interceptors"
+    ]
+  },
+  {
+    "id": 359,
+    "type": "practical",
+    "question": "这个模块让自己的 services 能使用哪些 providers？\n\n```\n@Module({\n  imports: [TypeOrmModule.forFeature([Cat])],\n})\nexport class CatsModule {}\n```",
+    "options": [
+      "Cat entities 的 HTTP controller",
+      "Cat entity 的 repository provider，可用 @InjectRepository(Cat) 注入",
+      "Cat 文档的 Mongoose model",
+      "名为 Cat 的新数据库连接"
+    ],
+    "correctIndex": 1,
+    "explanation": "forFeature 在本模块注册该 entity 的 repository，不创建第二个连接；连接本身来自根模块的 forRoot。",
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "topics": [
+      "database",
+      "typeorm",
+      "repositories"
+    ]
+  },
+  {
+    "id": 360,
+    "type": "practical",
+    "question": "这个应用针对生产数据库启动时会发生什么？\n\n```\nTypeOrmModule.forRoot({ type: \"postgres\", synchronize: true, entities: [User] })\n```",
+    "options": [
+      "改为安全地生成并应用 migrations",
+      "应用自动拒绝在生产环境启动",
+      "TypeORM 可能更改 schema 以匹配 User entity，可能毁掉数据",
+      "每次启动都删除所有 User 行"
+    ],
+    "correctIndex": 2,
+    "explanation": "synchronize 在启动时把 entity 变化直接推到 schema，这正是生产环境的数据丢失风险；删行不是其字面行为，它也不会运行 migrations。",
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "topics": [
+      "typeorm",
+      "database"
+    ]
+  },
+  {
+    "id": 361,
+    "type": "practical",
+    "question": "这个 service 何时关闭 Prisma 连接？\n\n```\n@Injectable()\nexport class PrismaService extends PrismaClient implements OnModuleDestroy {\n  async onModuleDestroy() { await this.$disconnect(); }\n}\n```",
+    "options": [
+      "应用关闭期间，onModuleDestroy 运行时",
+      "每次查询完成后",
+      "第一条请求到达时",
+      "仅处理器抛出异常时"
+    ],
+    "correctIndex": 0,
+    "explanation": "生命周期钩子在关闭时（以及测试中上下文关闭时）运行，断开 client；每次查询后断开会破坏后续查询。",
+    "docUrl": "https://docs.nestjs.com/recipes/prisma",
+    "topics": [
+      "prisma",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 362,
+    "type": "practical",
+    "question": "这个注册在 CatsService 中启用了什么？\n\n```\n@Module({ imports: [MongooseModule.forFeature([{ name: Cat.name, schema: CatSchema }])] })\nconstructor(@InjectModel(Cat.name) private catModel: Model<Cat>) {}\n```",
+    "options": [
+      "catModel 是 Cat 行的 TypeORM repository",
+      "catModel 验证 HTTP 请求体",
+      "catModel 查询并写入 cats 集合中的文档",
+      "catModel 每次调用都打开新的 MongoDB 服务器连接"
+    ],
+    "correctIndex": 2,
+    "explanation": "forFeature 从 schema 构建 Mongoose model provider，@InjectModel 注入它；它特定于 MongoDB，不是 SQL repository 或验证器。",
+    "docUrl": "https://docs.nestjs.com/techniques/mongodb",
+    "topics": [
+      "mongoose",
+      "database"
+    ]
+  },
+  {
+    "id": 363,
+    "type": "practical",
+    "question": "这个自定义 repository 额外增加了什么行为？\n\n```\n@Injectable()\nexport class CatsRepository extends Repository<Cat> {\n  findActive() { return this.find({ where: { active: true } }); }\n}\n```",
+    "options": [
+      "在所有地方替换 DataSource 注入",
+      "在标准 repository 方法之外，提供只查询激活 Cat 行的 findActive() 辅助方法",
+      "启动时自动创建 cats 表",
+      "为 /cats/active 提供 HTTP 路由"
+    ],
+    "correctIndex": 1,
+    "explanation": "继承 Repository 可继承 CRUD 方法并添加 findActive 这类领域查询；schema 创建、路由和连接管理仍在别处。",
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "topics": [
+      "repositories",
+      "typeorm"
+    ]
+  },
+  {
+    "id": 364,
+    "type": "practical",
+    "question": "如果这个回调成功，会提交什么？\n\n```\nawait dataSource.transaction(async (manager) => {\n  await manager.save(Order, order);\n  await manager.save(Stock, stock);\n});\n```",
+    "options": [
+      "仅第一次 save，因为事务提前提交",
+      "两者都不提交，因为回调默认回滚",
+      "仅回调返回后做出的写入",
+      "order 和 stock 两次写入，在提交时原子性地一起提交"
+    ],
+    "correctIndex": 3,
+    "explanation": "回调解析后，事务一起提交 manager 的所有写入；其中出错会回滚两者。",
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "topics": [
+      "transactions",
+      "database"
+    ]
+  },
+  {
+    "id": 365,
+    "type": "practical",
+    "question": "使用这个 interceptor 和 @CacheTTL(60) 时，第二次相同的 GET 会怎样？\n\n```\n@Get(\"cats\")\n@CacheTTL(60)\nfindAll() { return this.service.findAll(); }\n```",
+    "options": [
+      "处理器按 cron 计划每分钟运行一次",
+      "60 秒内返回第一次调用的缓存响应，不再重新运行 findAll",
+      "所有路由都缓存 60 秒，与 TTL 无关",
+      "findAll 再次运行，但结果被追加到缓存"
+    ],
+    "correctIndex": 1,
+    "explanation": "CacheTTL 设置该路由条目的生存期，CacheInterceptor 在该窗口内从缓存返回重复请求；其他路由保留各自 TTL。",
+    "docUrl": "https://docs.nestjs.com/techniques/caching",
+    "topics": [
+      "caching",
+      "interceptors"
+    ]
+  },
+  {
+    "id": 366,
+    "type": "practical",
+    "question": "运行时这个值从哪里来？\n\n```\nconstructor(private config: ConfigService) {}\nconst host = this.config.get<string>(\"database.host\")\n```",
+    "options": [
+      "来自 TypeORM entity 元数据",
+      "仅来自 HTTP 请求头",
+      "仅来自 main.ts 中硬编码的默认值",
+      "来自 ConfigModule 合并的已加载配置来源，例如 .env 和 load 工厂"
+    ],
+    "correctIndex": 3,
+    "explanation": "ConfigService 跨已注册来源（env 文件、load 工厂、已验证的 env）读取键；请求头和 entity 元数据是无关输入。",
+    "docUrl": "https://docs.nestjs.com/techniques/configuration",
+    "topics": [
+      "configuration"
+    ]
+  },
+  {
+    "id": 367,
+    "type": "practical",
+    "question": "bootstrap 期间运行这一行会改变什么？\n\n```\napp.useLogger(new Logger(\"Bootstrap\"));\n```",
+    "options": [
+      "框架日志通过带 Bootstrap 上下文的这个 Logger 实例输出",
+      "所有 HTTP 流量都记到名为 Bootstrap 的文件",
+      "日志级别被强制为仅 error",
+      "TypeORM 查询日志被禁用"
+    ],
+    "correctIndex": 0,
+    "explanation": "useLogger 替换 Nest 的 logger 实现，后续框架日志改用所提供的实例；它本身不会重定向到文件或切换 ORM 日志。",
+    "docUrl": "https://docs.nestjs.com/techniques/logger",
+    "topics": [
+      "logging",
+      "bootstrapping"
+    ]
+  },
+  {
+    "id": 368,
+    "type": "practical",
+    "question": "凭据合法的本地登录时，这个处理器接收什么？\n\n```\n@UseGuards(AuthGuard(\"local\"))\n@Get(\"profile\")\nprofile(@Req() req) { return req.user; }\n```",
+    "options": [
+      "已签名的 JWT 访问 token",
+      "使用自定义装饰器前为 undefined",
+      "本地策略 validate 方法放到请求上的用户对象",
+      "原始用户名和密码对"
+    ],
+    "correctIndex": 2,
+    "explanation": "本地 guard 运行 Passport local 策略，其 validate() 结果落到 req.user，处理器通过 @Req() 返回它。",
+    "docUrl": "https://docs.nestjs.com/security/authentication",
+    "topics": [
+      "authentication",
+      "guards"
+    ]
+  },
+  {
+    "id": 369,
+    "type": "practical",
+    "question": "DELETE /cats/5 时谁能通过这个 guard？\n\n```\n@Injectable()\nexport class OwnerGuard implements CanActivate {\n  async canActivate(ctx: ExecutionContext) {\n    const req = ctx.switchToHttp().getRequest();\n    const cat = await this.cats.findById(req.params.id);\n    return cat.ownerId === req.user.id;\n  }\n}\n```",
+    "options": [
+      "任意用户，因为所有权检查在 pipes 中进行",
+      "任意已认证用户，因为登录就够了",
+      "仅元数据中有 admin 角色的用户",
+      "仅拥有 cat 5 的已认证用户"
+    ],
+    "correctIndex": 3,
+    "explanation": "guard 把已加载资源的 ownerId 与 req.user.id 比较，非所有者在处理器运行前以 403 被拒绝；这里不查角色元数据。",
+    "docUrl": "https://docs.nestjs.com/security/authorization",
+    "topics": [
+      "authorization",
+      "guards"
+    ]
+  },
+  {
+    "id": 370,
+    "type": "practical",
+    "question": "哪些客户端会收到这个处理器的问候？\n\n```\n@WebSocketGateway({ namespace: \"chat\" })\n@SubscribeMessage(\"hello\")\nhandleHello(@ConnectedSocket() client) { client.emit(\"greeting\", \"hi\"); }\n```",
+    "options": [
+      "连接到服务器的每个客户端",
+      "仅在 chat 命名空间发送了 hello 的那个已连接 socket",
+      "每个命名空间中的所有客户端",
+      "无人收到，因为 emit 需要 HTTP 响应"
+    ],
+    "correctIndex": 1,
+    "explanation": "client.emit 只针对单个已连接 socket；向所有人广播需要 server.emit 或 rooms/broadcast 调用。",
+    "docUrl": "https://docs.nestjs.com/websockets/gateways",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 371,
+    "type": "practical",
+    "question": "schema-first 配置未设 autoSchemaFile 且设了 typePaths 时，schema 从哪里来？\n\n```\nGraphQLModule.forRoot({ driver: ApolloDriver, typePaths: [\"./**/*.graphql\"] })\n```",
+    "options": [
+      "来自 Swagger/OpenAPI 文档",
+      "来自自动转换的 TypeORM entities",
+      "来自 typePaths 匹配的 .graphql 文件",
+      "来自启动时扫描的 @ObjectType 类"
+    ],
+    "correctIndex": 2,
+    "explanation": "Schema-first 从 typePaths glob 到的文件加载 SDL；code-first 则从装饰器生成 schema 文件。",
+    "docUrl": "https://docs.nestjs.com/graphql/quick-start",
+    "topics": [
+      "graphql"
+    ]
+  },
+  {
+    "id": 372,
+    "type": "practical",
+    "question": "这在运行时返回什么？\n\n```\nexport class TasksService {\n  constructor(private scheduler: SchedulerRegistry) {}\n  names() { return [...this.scheduler.getCronJobs().keys()]; }\n}\n```",
+    "options": [
+      "所有已注册 cron jobs 的名称",
+      "所有 Bull 队列名",
+      "HTTP 路由路径列表",
+      "所有环境变量的值"
+    ],
+    "correctIndex": 0,
+    "explanation": "SchedulerRegistry.getCronJobs() 返回 cron job 名到 CronJob 的映射；展开其 keys 即列出已注册的 job 名。",
+    "docUrl": "https://docs.nestjs.com/techniques/task-scheduling",
+    "topics": [
+      "scheduling"
+    ]
+  },
+  {
+    "id": 373,
+    "type": "practical",
+    "question": "这个 job 的处理器第一次尝试抛出异常时会怎样？\n\n```\nawait queue.add(\"welcome\", { userId: 1 }, { attempts: 3, backoff: { type: \"exponential\", delay: 1000 } });\n```",
+    "options": [
+      "添加该 job 的 HTTP 请求立即失败",
+      "该 job 被移到 cron 计划",
+      "该 job 最多重试 3 次尝试，延迟指数增长",
+      "队列删除所有其他 jobs"
+    ],
+    "correctIndex": 2,
+    "explanation": "attempts/backoff 配置由 worker 异步处理的 Bull 重试；添加 job 本身仍会立即成功。",
+    "docUrl": "https://docs.nestjs.com/techniques/queues",
+    "topics": [
+      "queues"
+    ]
+  },
+  {
+    "id": 374,
+    "type": "practical",
+    "question": "```\ncompile() 之前这个 override 完成了什么？\nconst module = await Test.createTestingModule({\n  providers: [UsersService],\n})\n.overrideProvider(UsersRepository)\n.useValue({ find: jest.fn().mockResolvedValue([]) })\n.compile();\n```",
+    "options": [
+      "UsersService 收到 mock 对象，而不是真实的 UsersRepository",
+      "测试模块注册了真实数据库连接",
+      "module.get(UsersService) 自动创建 mock",
+      "测试期间从代码库删除 UsersRepository"
+    ],
+    "correctIndex": 0,
+    "explanation": "overrideProvider 用所提供的替身替换测试容器中该 provider token 的值，被测 service 因此使用这个 stub。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/testing",
+    "topics": [
+      "testing",
+      "providers"
+    ]
+  },
+  {
+    "id": 375,
+    "type": "practical",
+    "question": "这个 spec 为什么在 beforeAll 中 await app.init()？\n\n```\nbeforeAll(async () => { app = moduleFixture.createNestApplication(); await app.init(); });\n```",
+    "options": [
+      "它连接生产数据库",
+      "它启动该套件的 Jest watch 模式",
+      "它生成 OpenAPI 文档用于断言",
+      "在 supertest 发送请求前，路由、中间件和生命周期钩子已就绪"
+    ],
+    "correctIndex": 3,
+    "explanation": "createNestApplication 只构建应用；init() 执行 supertest 通过 app.getHttpServer() 所需的初始化。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/testing",
+    "topics": [
+      "e2e-testing",
+      "bootstrapping"
+    ]
+  },
+  {
+    "id": 376,
+    "type": "practical",
+    "question": "这个命令生成哪些文件？\n\n```\n// nest g resource users --no-spec\n```",
+    "options": [
+      "仅单个 users.controller.ts 文件",
+      "users 的 module、controller 和 service，不含 spec 文件",
+      "含 migrations 的完整数据库项目",
+      "OpenAPI 文档和路由"
+    ],
+    "correctIndex": 1,
+    "explanation": "nest generate resource 脚手架生成资源三件套（module、controller、service）和 CRUD 模式的 DTOs；--no-spec 仅省略测试文件。",
+    "docUrl": "https://docs.nestjs.com/cli/overview",
+    "topics": [
+      "cli"
+    ]
+  },
+  {
+    "id": 377,
+    "type": "practical",
+    "question": "这个 DTO 字段在生成的文档中出现什么？\n\n```\nexport class CreateCatDto {\n  @ApiProperty({ example: \"Tom\", description: \"Cat name\" })\n  name: string;\n}\n```",
+    "options": [
+      "name 为字符串属性，示例 Tom，并带给定描述",
+      "一条接受 name 的路由 POST /cats",
+      "运行时强制 name 等于 Tom",
+      "经过验证的必需数据库列"
+    ],
+    "correctIndex": 0,
+    "explanation": "@ApiProperty 把 schema 元数据写入 OpenAPI 文档；验证、持久化和路由由其他机制处理。",
+    "docUrl": "https://docs.nestjs.com/openapi/introduction",
+    "topics": [
+      "openapi",
+      "dto"
+    ]
+  },
+  {
+    "id": 378,
+    "type": "practical",
+    "question": "这个 client 使用什么传输？\n\n```\nClientsModule.register([{ name: \"MATH\", transport: Transport.TCP, options: { host: \"127.0.0.1\", port: 8877 } }])\n```",
+    "options": [
+      "名为 MATH 的 WebSocket 命名空间",
+      "默认端口上的 Redis pub/sub",
+      "到 localhost:3000 的 HTTP 请求",
+      "到监听在 127.0.0.1:8877 的 microservice 的 TCP"
+    ],
+    "correctIndex": 3,
+    "explanation": "Transport.TCP 加 host/port 选项配置了 TCP client proxy；名称 MATH 只是 @Inject(\"MATH\") 的注入 token。",
+    "docUrl": "https://docs.nestjs.com/microservices/basics",
+    "topics": [
+      "microservices",
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": 379,
+    "type": "practical",
+    "question": "这个 guard 按什么分支？\n\n```\nconst type = context.getType();\nif (type === \"http\") { /* read HTTP request */ }\n```",
+    "options": [
+      "处理器的第一个参数的 TypeScript 类型",
+      "当前执行的传输种类（http、rpc 或 ws）",
+      "客户端库的版本",
+      "将发送的 HTTP 状态码"
+    ],
+    "correctIndex": 1,
+    "explanation": "getType() 区分 HTTP 与 RPC、WebSocket 上下文，使增强器能选对访问器；它报告传输，而不是静态类型或状态码。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/execution-context",
+    "topics": [
+      "execution-context",
+      "guards"
+    ]
+  },
+  {
+    "id": 380,
+    "type": "practical",
+    "question": "按这个顺序全局注册两者时，哪个过滤器响应？\n\n```\napp.useGlobalFilters(new HttpExceptionFilter());\napp.useGlobalFilters(new AllExceptionsFilter());\n```",
+    "options": [
+      "两个过滤器都运行且响应合并",
+      "都不响应，因为全局过滤器需要 APP_FILTER tokens",
+      "HttpExceptionFilter 响应 HttpExceptions，因为它先被匹配；其余落到 AllExceptionsFilter",
+      "AllExceptionsFilter 响应每个异常，因为它最后注册"
+    ],
+    "correctIndex": 2,
+    "explanation": "过滤器按绑定顺序对照其 @Catch 类型被咨询，因此特定的 HttpException 过滤器在 HTTP 错误时胜出，catch-all 处理其余。",
+    "docUrl": "https://docs.nestjs.com/exception-filters",
+    "topics": [
+      "global-filters",
+      "exception-filters"
+    ]
+  },
+  {
+    "id": 381,
+    "type": "practical",
+    "question": "这个导入让 CatsModule 的 providers 能注入什么？\n\n```\n@Module({ imports: [UsersModule] })\nexport class CatsModule {}\n```",
+    "options": [
+      "仅 UsersModule exports 中列出的 providers",
+      "什么都不能，因为导入的模块不共享 providers",
+      "UsersModule 内声明的每个 provider，无论是否导出",
+      "UsersModule 的 controllers"
+    ],
+    "correctIndex": 0,
+    "explanation": "被导入模块只向使用方公开已导出的 providers；未导出的 providers 和 controllers 仍是导出模块私有的。",
+    "docUrl": "https://docs.nestjs.com/modules",
+    "topics": [
+      "modules",
+      "providers"
+    ]
+  },
+  {
+    "id": 382,
+    "type": "practical",
+    "question": "启用 URI 版本控制时，哪个路径处理这个请求？\n\n```\n@Controller({ path: \"cats\", version: \"1\" })\nexport class CatsController {\n  @Get()\n  findAll() { return []; }\n}\n```",
+    "options": [
+      "GET /cats?version=1",
+      "GET /cats/v1",
+      "GET /v1/cats",
+      "GET /1/cats"
+    ],
+    "correctIndex": 2,
+    "explanation": "URI 版本控制把版本段放在 controller 路径之前，得到 /v1/cats；查询版本和后缀风格属于其他策略。",
+    "docUrl": "https://docs.nestjs.com/controllers",
+    "topics": [
+      "controllers",
+      "routing"
+    ]
+  },
+  {
+    "id": 383,
+    "type": "practical",
+    "question": "这个注册下每个模块有多少个 MyService 实例？\n\n```\n@Module({ providers: [{ provide: MyService, useClass: MyService }] })\nexport class AppModule {}\n```",
+    "options": [
+      "每个 HTTP 请求一个实例",
+      "模块共享一个实例，因为默认作用域是单例",
+      "两个实例，一个给 token，一个给类",
+      "每个注入点一个实例，因为 useClass 意味着瞬态"
+    ],
+    "correctIndex": 1,
+    "explanation": "useClass 只说明如何为 token 构建值；默认作用域仍是每模块单例，除非改 scope。",
+    "docUrl": "https://docs.nestjs.com/providers",
+    "topics": [
+      "providers"
+    ]
+  },
+  {
+    "id": 384,
+    "type": "practical",
+    "question": "没有 provider 匹配这个参数时注入什么？\n\n```\nconstructor(@Optional() private logger?: AuditService) {}\n```",
+    "options": [
+      "module 类实例",
+      "在容器外创建的新 AuditService",
+      "空对象 {}",
+      "undefined，且没有解析错误"
+    ],
+    "correctIndex": 3,
+    "explanation": "@Optional() 使依赖成为“非必需”，Nest 供给 undefined 而非抛出 UnknownDependenciesException；它不会伪造实例。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/dependency-injection",
+    "topics": [
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": 385,
+    "type": "practical",
+    "question": "启动时要让这个注入能编译，必须补什么？\n\n```\n// UsersModule exports: []\n@Module({ imports: [UsersModule] })\nexport class CatsModule {}\n// CatsService constructor: private users: UsersService\n```",
+    "options": [
+      "CatsService 必须在构造器中调用 new UsersService()",
+      "UsersService 必须加入 UsersModule 的 exports（并在那里被提供）",
+      "所有情况下 UsersModule 都必须装饰 @Global()",
+      "ClsService 必须被复制到 CatsModule providers 作为第二个实例"
+    ],
+    "correctIndex": 1,
+    "explanation": "跨模块注入要求 provider 先在其模块中被提供并导出，再被使用方导入；复制会创建不同实例。",
+    "docUrl": "https://docs.nestjs.com/providers",
+    "topics": [
+      "services",
+      "modules",
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": 386,
+    "type": "practical",
+    "question": "这段代码没有启动什么？\n\n```\nconst ctx = await NestFactory.createApplicationContext(AppModule);\nawait ctx.get(MyService).run();\n```",
+    "options": [
+      "module 系统本身",
+      "定义为 providers 的任何已调度 jobs",
+      "providers 的生命周期钩子",
+      "HTTP 服务器；仅运行 DI 上下文和 service 调用"
+    ],
+    "correctIndex": 3,
+    "explanation": "应用上下文为非 HTTP 工作 bootstrap Nest，不监听端口；HTTP 服务需要 create() 加 listen()。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/bootstrapping",
+    "topics": [
+      "bootstrapping"
+    ]
+  },
+  {
+    "id": 387,
+    "type": "practical",
+    "question": "启动期间这些钩子按什么顺序记录？\n\n```\nclass A implements OnModuleInit, OnApplicationBootstrap {\n  onModuleInit() { console.log(\"module\"); }\n  onApplicationBootstrap() { console.log(\"bootstrapped\"); }\n}\n```",
+    "options": [
+      "先 module，然后 bootstrapped",
+      "仅 module，因为 bootstrap 钩子按请求运行",
+      "先 bootstrapped，然后 module",
+      "仅 bootstrapped，因为 init 钩子用于关闭"
+    ],
+    "correctIndex": 0,
+    "explanation": "所有 onModuleInit 钩子在模块初始化期间运行，每个模块就绪后才触发 onApplicationBootstrap。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/lifecycle-events",
+    "topics": [
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 388,
+    "type": "practical",
+    "question": "哪些路由会经过这个类中间件？\n\n```\nconfigure(consumer: MiddlewareConsumer) {\n  consumer.apply(LoggerMiddleware).exclude(\"cats/(.*)\").forRoutes(CatsController);\n}\n```",
+    "options": [
+      "应用中的每条路由",
+      "仅 cats/(.*) 路由",
+      "CatsController 路由中不匹配 cats/(.*) 的那些",
+      "CatsModule 之后导入的模块中的路由"
+    ],
+    "correctIndex": 2,
+    "explanation": "exclude() 把 cats/(.*) 模式从 CatsController 路由的中间件应用中挖掉；forRoutes 限定范围，而不是把它全局化。",
+    "docUrl": "https://docs.nestjs.com/middleware",
+    "topics": [
+      "middleware",
+      "controllers"
+    ]
+  },
+  {
+    "id": 389,
+    "type": "practical",
+    "question": "?active=yes 和 ?active=true 时这个处理器收到什么值？\n\n```\n@Get()\nlist(@Query(\"active\", ParseBoolPipe) active: boolean) { return typeof active; }\n```",
+    "options": [
+      "两者都以字符串 \"yes\" 和 \"true\" 到达",
+      "yes 到达为 false，true 到达为 true",
+      "两者都以 boolean true 到达",
+      "yes 以 400 被拒绝；true 以 boolean true 到达"
+    ],
+    "correctIndex": 3,
+    "explanation": "ParseBoolPipe 只接受字面字符串 true/false，转换为 booleans，并拒绝 yes 等其他输入。",
+    "docUrl": "https://docs.nestjs.com/pipes",
+    "topics": [
+      "pipes",
+      "request-objects"
+    ]
+  },
+  {
+    "id": 390,
+    "type": "practical",
+    "question": "这个 guard 返回 false 时客户端收到什么响应？\n\n```\n@Injectable()\nexport class DenyGuard implements CanActivate {\n  canActivate() { return false; }\n}\n@UseGuards(DenyGuard)\n@Get(\"admin\")\nadmin() { return \"secret\"; }\n```",
+    "options": [
+      "500 Internal Server Error",
+      "403 Forbidden，且处理器从不运行",
+      "401 Unauthorized 并带登录页",
+      "200 并返回字符串 secret"
+    ],
+    "correctIndex": 1,
+    "explanation": "canActivate 返回 false 即拒绝访问；Nest 在 interceptors、pipes 和处理器执行前以 403 短路。",
+    "docUrl": "https://docs.nestjs.com/guards",
+    "topics": [
+      "guards"
+    ]
+  },
+  {
+    "id": 391,
+    "type": "practical",
+    "question": "这个装饰在处理器上设置了什么元数据？\n\n```\nconst Roles = (...roles: string[]) => SetMetadata(\"roles\", roles);\n@Roles(\"admin\", \"editor\")\n@Get(\"dashboard\")\ndashboard() {}\n```",
+    "options": [
+      "每个响应都发送的 HTTP 头",
+      "名为 roles 的 provider token",
+      "元数据键 \"roles\"，值为 [\"admin\", \"editor\"]，可通过 Reflector 读取",
+      "名为 admin 和 editor 的路由参数"
+    ],
+    "correctIndex": 2,
+    "explanation": "SetMetadata 把反射元数据附加到处理器；guards 用 Reflector.get(\"roles\", handler) 读取它，它不创建路由、头或 providers。",
+    "docUrl": "https://docs.nestjs.com/custom-decorators",
+    "topics": [
+      "decorators",
+      "guards"
+    ]
+  },
+  {
+    "id": 392,
+    "type": "practical",
+    "question": "GET /users/42/posts/7 时这个处理器返回哪个值？\n\n```\n@Get(\"users/:userId/posts/:postId\")\nshow(@Param(\"userId\") userId: string, @Param(\"postId\") postId: string) { return `${userId}:${postId}`; }\n```",
+    "options": [
+      "\"42:7\"",
+      "undefined:undefined",
+      "数字形式的对象 { userId: 42, postId: 7 }",
+      "\"7:42\""
+    ],
+    "correctIndex": 0,
+    "explanation": "具名 @Param 装饰器把匹配的路径段提取为字符串，因此模板返回 42:7；数值转换需要 ParseIntPipe 等 pipe。",
+    "docUrl": "https://docs.nestjs.com/controllers",
+    "topics": [
+      "routing",
+      "request-objects"
+    ]
+  },
+  {
+    "id": 393,
+    "type": "practical",
+    "question": "发送头 x-trace-id: t-9 时这个处理器返回什么？\n\n```\n@Get(\"trace\")\ntrace(@Headers(\"x-trace-id\") traceId: string) { return traceId ?? \"missing\"; }\n```",
+    "options": [
+      "\"missing\"，因为 @Headers 只读请求体字段",
+      "完整的 headers 对象映射",
+      "\"t-9\"",
+      "请求对象本身"
+    ],
+    "correctIndex": 2,
+    "explanation": "给 @Headers 传键可提取单个头值；不传键会返回全部头，请求体则通过 @Body 读取。",
+    "docUrl": "https://docs.nestjs.com/controllers",
+    "topics": [
+      "request-objects"
+    ]
+  },
+  {
+    "id": 394,
+    "type": "practical",
+    "question": "请求体为 {\"name\":\"Ann\",\"age\":30}、age 上有 class-validator @IsInt() 且 name 上有 @IsString() 时，这个处理器返回什么？\n\n```\n@Post()\ncreate(@Body() dto: CreateCatDto) { return instanceName(dto); }\n```",
+    "options": [
+      "验证后的 DTO 实例，name 为 Ann、age 为 30（验证失败则为 400）",
+      "仅 age 字段，因为 name 是字符串",
+      "请求体的原始 JSON 字符串",
+      "undefined，因为 DTOs 只是类型"
+    ],
+    "correctIndex": 0,
+    "explanation": "有了 ValidationPipe，@Body 在验证后实例化 DTO；无效载荷到不了处理器，不会返回纯 JSON 字符串。",
+    "docUrl": "https://docs.nestjs.com/techniques/validation",
+    "topics": [
+      "dto",
+      "validation"
+    ]
+  },
+  {
+    "id": 395,
+    "type": "practical",
+    "question": "```\ntransform: true 且 age 上有 @Type(() => Number) 时，JSON 中 age \"30\" 到处理器时是什么类型？\nclass Dto { @IsInt() @Type(() => Number) age: number; }\n```",
+    "options": [
+      "undefined，因为 @Type 剥掉了该字段",
+      "400 错误，因为 IsInt 在转换前拒绝字符串",
+      "字符串 \"30\"，因为 JSON 数字仍是字符串",
+      "class-transformer 在验证前转换后得到的数字 30"
+    ],
+    "correctIndex": 3,
+    "explanation": "transform 先跑 class-transformer，所以 @Type 把 \"30\" 转为数字 30，@IsInt 随之通过；没有 transform 该字符串会失败。",
+    "docUrl": "https://docs.nestjs.com/techniques/validation",
+    "topics": [
+      "validation",
+      "dto"
+    ]
+  },
+  {
+    "id": 396,
+    "type": "practical",
+    "question": "类级 @Exclude() 下，这个响应中排除什么？\n\n```\n@Exclude()\nexport class UserDto {\n  @Expose() id: number;\n  @Expose() name: string;\n  password: string;\n}\n```",
+    "options": [
+      "仅 id，因为 name 没有装饰器",
+      "password，因为默认只序列化 @Expose() 属性",
+      "id 和 name，因为类级 Exclude 阻挡一切",
+      "什么都不排除，因为类上的 @Exclude 被忽略"
+    ],
+    "correctIndex": 1,
+    "explanation": "类级 @Exclude 把默认改为 opt-in：只有 @Expose 属性（id、name）被输出，password 被隐藏。",
+    "docUrl": "https://docs.nestjs.com/techniques/serialization",
+    "topics": [
+      "serialization"
+    ]
+  },
+  {
+    "id": 397,
+    "type": "practical",
+    "question": "抛出 NotFoundException(\"Cat 5 missing\") 时这个过滤器发送什么响应体？\n\n```\n@Catch(NotFoundException)\ncatch(exception: NotFoundException, host: ArgumentsHost) {\n  const res = host.switchToHttp().getResponse();\n  res.status(404).json({ statusCode: 404, message: exception.message });\n}\n```",
+    "options": [
+      "{ \"statusCode\": 404, \"message\": \"Cat 5 missing\" }",
+      "Nest 默认的 { statusCode: 404, message: [\"Cat 5 missing\"], error: \"Not Found\" }",
+      "状态 200 的空响应体",
+      "重定向到 /cats/5"
+    ],
+    "correctIndex": 0,
+    "explanation": "过滤器通过平台响应对象亲手写响应，客户端收到的正是它发送的 JSON。",
+    "docUrl": "https://docs.nestjs.com/exception-filters",
+    "topics": [
+      "exception-filters"
+    ]
+  },
+  {
+    "id": 398,
+    "type": "practical",
+    "question": "这个 interceptor 对成功响应的处理是什么？\n\n```\nintercept(ctx, next) {\n  return next.handle().pipe(catchError((err) => { throw err; }));\n}\n```",
+    "options": [
+      "记录并吞掉所有异常",
+      "把结果转换为对象",
+      "把错误转成携带错误的 200 响应",
+      "成功值原样通过；错误原样重新抛出"
+    ],
+    "correctIndex": 3,
+    "explanation": "catchError 只看到失败，重新抛出把错误处理留给 filters；成功值不受触动地流过。",
+    "docUrl": "https://docs.nestjs.com/interceptors",
+    "topics": [
+      "interceptors",
+      "exception-filters"
+    ]
+  },
+  {
+    "id": 399,
+    "type": "practical",
+    "question": "这个 forRootAsync 工厂接收什么？\n\n```\nTypeOrmModule.forRootAsync({\n  imports: [ConfigModule],\n  inject: [ConfigService],\n  useFactory: (config: ConfigService) => ({ type: \"postgres\", host: config.get(\"DB_HOST\") }),\n})\n```",
+    "options": [
+      "命令行参数 process.argv",
+      "ConfigService 实例，用来构建 TypeORM 选项",
+      "HTTP 请求对象",
+      "已连接好的 DataSource"
+    ],
+    "correctIndex": 1,
+    "explanation": "forRootAsync 从 imports/inject 解析依赖并传入 useFactory，使选项能基于配置服务构建。",
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "topics": [
+      "database",
+      "configuration",
+      "typeorm"
+    ]
+  },
+  {
+    "id": 400,
+    "type": "practical",
+    "question": "对已存在的 id，这个调用返回什么？\n\n```\nconst saved = await this.repo.save(this.repo.create({ name: \"Tom\" }));\n```",
+    "options": [
+      "受影响行数（1）",
+      "undefined，因为 save 只静默插入",
+      "持久化的 Cat 实体，包括其生成的 primary key",
+      "只有手动 flush() 后才解析的 Promise"
+    ],
+    "correctIndex": 2,
+    "explanation": "create() 构建未保存实例，save() 持久化它，返回带生成标识符的实体；行数来自 update/delete 的结果对象。",
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "topics": [
+      "typeorm",
+      "repositories"
+    ]
+  },
+  {
+    "id": 401,
+    "type": "theoretical",
+    "question": "典型技术栈中，Prisma schema 验证与 Nest 的 ValidationPipe 有何不同？",
+    "options": [
+      "Prisma 在 client/query 层对照数据库 schema 验证数据，而 ValidationPipe 在 HTTP 边界验证传入的 DTOs",
+      "ValidationPipe 编写 Prisma migrations",
+      "Prisma schema 检查强制 DTO 上的 class-validator 装饰器",
+      "两者是同一机制应用两次"
+    ],
+    "correctIndex": 0,
+    "explanation": "两层守护不同边界：DTO 验证塑造 HTTP 输入，Prisma 对照数据模型检查查询；两者互不代行对方职责。",
+    "docUrl": "https://docs.nestjs.com/recipes/prisma",
+    "topics": [
+      "prisma",
+      "validation",
+      "dto"
+    ]
+  },
+  {
+    "id": 402,
+    "type": "theoretical",
+    "question": "MongooseModule.forRootAsync 提供了 forRoot 没有的什么？",
+    "options": [
+      "默认禁用连接池",
+      "启动时自动迁移 schema",
+      "在连接前从注入的 providers（如 ConfigService）异步构建选项",
+      "第二个独立的 MongoDB 服务器"
+    ],
+    "correctIndex": 2,
+    "explanation": "async 变体解析依赖（imports/inject）并把它们传给 useFactory，用于连接 URI/选项，与其他地方的 forRootAsync 模式一致。",
+    "docUrl": "https://docs.nestjs.com/techniques/mongodb",
+    "topics": [
+      "mongoose",
+      "configuration"
+    ]
+  },
+  {
+    "id": 403,
+    "type": "theoretical",
+    "question": "为什么大多数 Nest services 注入 repository token 而不是 DataSource？",
+    "options": [
+      "DataSource 在 Nest 中根本不能注入",
+      "repository 只针对单个 entity，并以类似集合的 API 隐藏查询细节",
+      "Repositories 会自动按请求创建",
+      "注入 DataSource 会强制 synchronize: true"
+    ],
+    "correctIndex": 1,
+    "explanation": "forFeature 注册按 entity 划分的 repository，使 services 依赖窄 API；注入 DataSource 虽可，但更宽泛，scope/synchronize 无关。",
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "topics": [
+      "repositories",
+      "typeorm"
+    ]
+  },
+  {
+    "id": 404,
+    "type": "theoretical",
+    "question": "TypeORM 事务中两次写入要原子，必须满足什么？",
+    "options": [
+      "HTTP 请求必须携带幂等键",
+      "两次写入都必须是 GET 请求",
+      "任一次写入都可使用回调外默认的 repository",
+      "两次都通过同一回调作用域内的事务 manager/entity manager 运行"
+    ],
+    "correctIndex": 3,
+    "explanation": "原子性要求所有参与操作在提交前使用事务的 manager；通过默认 repository 的写入会逃出事务。",
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "topics": [
+      "transactions",
+      "typeorm"
+    ]
+  },
+  {
+    "id": 405,
+    "type": "theoretical",
+    "question": "某个缓存条目的 TTL 过期后会怎样？",
+    "options": [
+      "处理器抛出 CacheMissException",
+      "下一次请求未命中，处理器重新运行，并可存储新条目",
+      "条目在应用重启前永远被提供",
+      "所有缓存条目立即被清空"
+    ],
+    "correctIndex": 1,
+    "explanation": "TTL 过期使后续查找未命中，并经处理器/interceptor 重新填充；过期既不清空无关键，也不抛异常。",
+    "docUrl": "https://docs.nestjs.com/techniques/caching",
+    "topics": [
+      "caching"
+    ]
+  },
+  {
+    "id": 406,
+    "type": "theoretical",
+    "question": "为什么要用 schema 在启动时验证环境变量？",
+    "options": [
+      "验证会自动填充数据库 schema",
+      "验证过的值会成为 HTTP 响应头",
+      "Schema 验证完全替代 ConfigModule",
+      "无效或缺失的配置会在服务器接受流量前快速失败，而非稍后不明地失败"
+    ],
+    "correctIndex": 3,
+    "explanation": "环境验证（例如用 Joi 或 zod）会在配置错误时使启动崩溃，给运维者明确的错误；它不触及持久化、头或模块加载本身。",
+    "docUrl": "https://docs.nestjs.com/techniques/configuration",
+    "topics": [
+      "configuration",
+      "bootstrapping"
+    ]
+  },
+  {
+    "id": 407,
+    "type": "theoretical",
+    "question": "给 Logger 设置自定义日志级别过滤有什么作用？",
+    "options": [
+      "低于配置级别的消息被抑制，高严重程度的继续输出",
+      "低于 400 的 HTTP 状态码变成错误",
+      "数据库查询被自动记录",
+      "每条消息都复制到所有 transports"
+    ],
+    "correctIndex": 0,
+    "explanation": "级别过滤按严重程度（verbose/debug/log/warn/error）控制输出，因此 warn 级 logger 会丢弃常规 log/debug 行；transports 和 ORM 日志是独立设置。",
+    "docUrl": "https://docs.nestjs.com/techniques/logger",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 408,
+    "type": "theoretical",
+    "question": "JWT 策略的 validate(payload) 通常返回什么？",
+    "options": [
+      "用户的密码哈希",
+      "原始编码 token 字符串",
+      "从已解码 token 载荷提炼出的主体对象（例如用户 id 和角色），挂到 req.user",
+      "新签发的访问 token"
+    ],
+    "correctIndex": 2,
+    "explanation": "validate() 塑造下游代码使用的已认证主体；签名在登录时完成，密码哈希等敏感字段有意排除。",
+    "docUrl": "https://docs.nestjs.com/security/authentication",
+    "topics": [
+      "authentication"
+    ]
+  },
+  {
+    "id": 409,
+    "type": "theoretical",
+    "question": "哪种模式把角色检查与资源级规则结合起来？",
+    "options": [
+      "只检查 Authorization 头语法的中间件",
+      "验证请求体形状的 pipe",
+      "按角色缓存响应的 interceptor",
+      "通过 Reflector 读取角色元数据，并进一步检查已加载资源与当前用户的 guard"
+    ],
+    "correctIndex": 3,
+    "explanation": "角色元数据回答哪些角色可调用，归属/能力检查则需要在 guard 内拿到主体和资源；pipes 和 interceptors 服务于其他阶段。",
+    "docUrl": "https://docs.nestjs.com/security/authorization",
+    "topics": [
+      "authorization",
+      "guards",
+      "decorators"
+    ]
+  },
+  {
+    "id": 410,
+    "type": "theoretical",
+    "question": "@WebSocketServer() 向 gateway 注入什么？",
+    "options": [
+      "单个已连接的 client socket",
+      "用于向客户端广播的底层 socket 服务器实例",
+      "gateway 的模块实例",
+      "Nest 应用的 HTTP 服务器"
+    ],
+    "correctIndex": 1,
+    "explanation": "@WebSocketServer 公开 socket 服务器对象，使处理器能向 rooms 或所有客户端发送；单个 client 通过 @ConnectedSocket 获取。",
+    "docUrl": "https://docs.nestjs.com/websockets/gateways",
+    "topics": [
+      "websockets",
+      "decorators"
+    ]
+  },
+  {
+    "id": 411,
+    "type": "theoretical",
+    "question": "code-first GraphQL 中，字段类型类必须带什么 Nest 才能输出它？",
+    "options": [
+      "Swagger 的 @ApiProperty 元数据",
+      "仅 TypeORM 的 @Entity 装饰器",
+      "描述类型及其字段的 @ObjectType 和 @Field 等装饰器",
+      "每个类对应一项 .graphql 文件条目"
+    ],
+    "correctIndex": 2,
+    "explanation": "Code-first 从 GraphQL 装饰器和反射类型派生 SDL；entity 和 Swagger 装饰器属于其他层。",
+    "docUrl": "https://docs.nestjs.com/graphql/quick-start",
+    "topics": [
+      "graphql",
+      "decorators"
+    ]
+  },
+  {
+    "id": 412,
+    "type": "theoretical",
+    "question": "provider 方法上的 @Timeout(5000) 做什么？",
+    "options": [
+      "应用启动时该方法在延迟 5 秒后运行一次",
+      "该方法超过 5 秒就被取消",
+      "该方法每 5 秒无限重复运行",
+      "它给 HTTP 响应设置 5 秒超时"
+    ],
+    "correctIndex": 0,
+    "explanation": "@Timeout 通过调度注册表安排一次性延迟执行；重复是 @Interval/@Cron，响应超时属于 interceptor 领域。",
+    "docUrl": "https://docs.nestjs.com/techniques/task-scheduling",
+    "topics": [
+      "scheduling"
+    ]
+  },
+  {
+    "id": 413,
+    "type": "theoretical",
+    "question": "Bull 集成中，@Processor 装饰的类起什么作用？",
+    "options": [
+      "为队列注册 cron 表达式",
+      "序列化返回 HTTP 客户端的响应",
+      "从命名队列消费 jobs，并在 workers 中异步处理它们",
+      "把 HTTP 请求入队"
+    ],
+    "correctIndex": 2,
+    "explanation": "Processors 是队列的 worker 侧：拾起命名 jobs，在请求周期之外运行处理器。",
+    "docUrl": "https://docs.nestjs.com/techniques/queues",
+    "topics": [
+      "queues"
+    ]
+  },
+  {
+    "id": 414,
+    "type": "theoretical",
+    "question": "如何在单个 testing module 内断言 provider 是单例？",
+    "options": [
+      "用 module.get(token) 取两次，期望两个引用相同",
+      "断言构造器在每个测试文件恰好运行一次",
+      "调用 compile() 两次并比较 builders",
+      "检查该 provider 类文件只被导入一次"
+    ],
+    "correctIndex": 0,
+    "explanation": "在已编译的同一容器内，默认作用域的 provider 解析为同一实例，因此两次 get() 返回同一引用；重新编译会创建新容器。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/testing",
+    "topics": [
+      "testing",
+      "providers"
+    ]
+  },
+  {
+    "id": 415,
+    "type": "theoretical",
+    "question": "e2e spec 在 afterAll 中如何处理 app.close()？",
+    "options": [
+      "它可选项，因为 Jest 反正会杀掉进程",
+      "它从文件系统删除 testing module",
+      "它自动回滚测试数据库",
+      "关闭应用，以免未关的服务器/句柄让 Jest 继续运行"
+    ],
+    "correctIndex": 3,
+    "explanation": "关闭应用会释放 HTTP 服务器和生命周期资源，使测试进程能干净退出；数据库清理是独立关注点。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/testing",
+    "topics": [
+      "e2e-testing",
+      "testing"
+    ]
+  },
+  {
+    "id": 416,
+    "type": "theoretical",
+    "question": "nest info 在 Nest 项目中报告什么？",
+    "options": [
+      "当前数据库 schema",
+      "适合 bug 报告的环境和依赖版本",
+      "生成的 OpenAPI 路径",
+      "所有已注册路由的列表"
+    ],
+    "correctIndex": 1,
+    "explanation": "nest info 打印 runtime、OS 和包版本以便附在问题中；路由和 schema 来自其他工具。",
+    "docUrl": "https://docs.nestjs.com/cli/overview",
+    "topics": [
+      "cli"
+    ]
+  },
+  {
+    "id": 417,
+    "type": "theoretical",
+    "question": "controller 上的 @ApiBearerAuth() 在 OpenAPI 文档中表示什么？",
+    "options": [
+      "端点需要 bearer token，文档 UI 中以 Authorization scheme 显示",
+      "Swagger UI 会自动为用户登录",
+      "Nest 会自动在那些路由上验证 JWTs",
+      "该 controller 只能通过 HTTPS 访问"
+    ],
+    "correctIndex": 0,
+    "explanation": "@ApiBearerAuth 为使用方和 UI 记录安全 scheme；实际强制仍来自 AuthGuard 等 guards。",
+    "docUrl": "https://docs.nestjs.com/openapi/introduction",
+    "topics": [
+      "openapi",
+      "authentication"
+    ]
+  },
+  {
+    "id": 418,
+    "type": "theoretical",
+    "question": "用 connectMicroservice() 创建的 hybrid 应用启用了什么？",
+    "options": [
+      "共享同一模块的两个独立进程",
+      "把 HTTP 路由自动转换为消息模式",
+      "不声明也能用的 WebSocket gateway",
+      "一个 Nest 进程同时提供 HTTP 路由和 microservice 消息处理器"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hybrid 应用把 microservice 监听器附加到现有 HTTP 应用实例；transports 与模式仍与 HTTP 路由不同。",
+    "docUrl": "https://docs.nestjs.com/microservices/basics",
+    "topics": [
+      "microservices",
+      "bootstrapping"
+    ]
+  },
+  {
+    "id": 419,
+    "type": "theoretical",
+    "question": "ExecutionContext 上 getHandler() 与 getClass() 有何区别？",
+    "options": [
+      "每种传输中两者都返回同一对象",
+      "getHandler() 返回正在执行的路由处理器方法，getClass() 返回 controller（或 gateway/resolver）类",
+      "getClass() 返回拥有该 provider 的模块类",
+      "getHandler() 返回服务器的 HTTP 处理器；getClass() 返回 DTO 类"
+    ],
+    "correctIndex": 1,
+    "explanation": "增强器用 getHandler()/getClass() 读取放在方法或其类上的元数据；其他组合描述的是完全不同的产物。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/execution-context",
+    "topics": [
+      "execution-context",
+      "decorators"
+    ]
+  },
+  {
+    "id": 420,
+    "type": "theoretical",
+    "question": "全局过滤器相对路由专属的 @UseFilters 过滤器，绑定优先级应如何放？",
+    "options": [
+      "两者只能注册其一",
+      "全局过滤器总是覆盖路由过滤器",
+      "路由专属过滤器更具体，对该路由优先",
+      "仅注册顺序决定，与作用域无关"
+    ],
+    "correctIndex": 2,
+    "explanation": "具体者胜出：处理器/controller 上的 @UseFilters 在该路由先于全局过滤器应用，全局过滤器处理其余一切。",
+    "docUrl": "https://docs.nestjs.com/exception-filters",
+    "topics": [
+      "global-filters",
+      "exception-filters"
+    ]
+  },
+  {
+    "id": 421,
+    "type": "theoretical",
+    "question": "为什么把相关的 providers、controllers 和 imports 打包进一个功能模块？",
+    "options": [
+      "它定义了带显式 exports 的内聚单元，其他模块只依赖其公共面",
+      "模块仅为满足 CLI 生成器而存在",
+      "模块分组让 Nest 可跳过依赖注册",
+      "功能模块必须始终是全局的"
+    ],
+    "correctIndex": 0,
+    "explanation": "功能模块封装其内部，只发布已导出的 providers，使跨模块依赖显式且可替换。",
+    "docUrl": "https://docs.nestjs.com/modules",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 422,
+    "type": "theoretical",
+    "question": "DELETE 处理器上的 @HttpCode(204) 改变了什么？",
+    "options": [
+      "应用中所有 DELETE 处理器都返回 204",
+      "响应体被强制包含字符串 204",
+      "成功状态变为 204 No Content，而非该方法的 Nest 默认状态",
+      "该处理器从路由中被移除"
+    ],
+    "correctIndex": 2,
+    "explanation": "@HttpCode 覆盖默认状态（POST 为 201、大多其他为 200）；204 响应按 HTTP 语义不带响应体。",
+    "docUrl": "https://docs.nestjs.com/controllers",
+    "topics": [
+      "controllers",
+      "routing"
+    ]
+  },
+  {
+    "id": 423,
+    "type": "theoretical",
+    "question": "inject 数组列出 tokens 时，useFactory 接收什么？",
+    "options": [
+      "不接收参数；工厂必须自己调用 module.get",
+      "按列出顺序作为工厂参数的那些 tokens 的已解析值",
+      "声明该 provider 的模块实例",
+      "HTTP 请求和响应对象"
+    ],
+    "correctIndex": 1,
+    "explanation": "inject 列表由容器解析，并按位置传给 useFactory，使工厂可组合其他 providers。",
+    "docUrl": "https://docs.nestjs.com/providers",
+    "topics": [
+      "providers",
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": 424,
+    "type": "theoretical",
+    "question": "Nest 何时抛出 UnknownDependenciesException？",
+    "options": [
+      "同一类重复注册 provider 时",
+      "HTTP 处理器返回 undefined 时",
+      "全局过滤器捕获错误时",
+      "构造器依赖在模块中没有可见的匹配 provider 时"
+    ],
+    "correctIndex": 3,
+    "explanation": "启动时若必需参数类型/token 未被提供（直接或经 exports），解析失败；重复类和处理器行为无关。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/dependency-injection",
+    "topics": [
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": 425,
+    "type": "theoretical",
+    "question": "Nest 应用中为什么保持 controllers 薄、委托给 services？",
+    "options": [
+      "薄 controllers 使 DTO 验证变得不必要",
+      "处理器专注于 HTTP 关注点，可复用且可测试的业务逻辑放在可注入的 services 中",
+      "Services 会自动公开为路由",
+      "Nest 中 controllers 不能调用其他 providers"
+    ],
+    "correctIndex": 1,
+    "explanation": "委托把传输与用例分离，使 services 可被 gateways、resolvers 和测试复用，而无需 HTTP 管道。",
+    "docUrl": "https://docs.nestjs.com/providers",
+    "topics": [
+      "services",
+      "controllers"
+    ]
+  },
+  {
+    "id": 426,
+    "type": "theoretical",
+    "question": "给 NestFactory.create 传自定义 ExpressAdapter 改变了什么？",
+    "options": [
+      "它强制应用使用 80 端口",
+      "它用 Express 中间件替换 DI 容器",
+      "它禁用处理器上的所有 Nest 装饰器",
+      "Nest 通过该 adapter 实例运行于 Express，而非实例化默认 adapter"
+    ],
+    "correctIndex": 3,
+    "explanation": "平台 adapter 抽象底层 HTTP 引擎（Express 或 Fastify）；替换它改变服务器实现，而非 DI 或路由语义。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/bootstrapping",
+    "topics": [
+      "bootstrapping"
+    ]
+  },
+  {
+    "id": 427,
+    "type": "theoretical",
+    "question": "哪个钩子适合释放数据库连接池？",
+    "options": [
+      "onModuleDestroy（以及终止信号期间的关闭钩子）",
+      "onApplicationBootstrap，因为它在启动时最后运行",
+      "onModuleInit，因为它按请求运行",
+      "无钩子；连接池必须在处理器中手动关闭"
+    ],
+    "correctIndex": 0,
+    "explanation": "销毁/关闭钩子在模块/上下文关闭时运行，那时应排空连接池并释放连接。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/lifecycle-events",
+    "topics": [
+      "lifecycle-hooks",
+      "database"
+    ]
+  },
+  {
+    "id": 428,
+    "type": "theoretical",
+    "question": "函数式中间件中 next() 做什么？",
+    "options": [
+      "立即解析路由处理器",
+      "发送 204 响应",
+      "把控制权交给下一个中间件或流水线阶段",
+      "启动下一个 HTTP 请求"
+    ],
+    "correctIndex": 2,
+    "explanation": "调用 next() 继续链；不调用又不结束响应会使请求停滞，处理器调用在流水线更晚阶段发生。",
+    "docUrl": "https://docs.nestjs.com/middleware",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 429,
+    "type": "theoretical",
+    "question": "绑定到同一参数的多个 pipes 如何组合？",
+    "options": [
+      "按类名前字母顺序排序",
+      "并行运行并合并结果",
+      "仅执行数组中第一个 pipe",
+      "作为链顺序运行，每个接收上一个 pipe 的输出"
+    ],
+    "correctIndex": 3,
+    "explanation": "Pipe 链顺序变换值：每个 pipe 的输出成为下一个 pipe 的输入，后面的 pipe 看到的是已变换值而非原始参数。",
+    "docUrl": "https://docs.nestjs.com/pipes",
+    "topics": [
+      "pipes"
+    ]
+  },
+  {
+    "id": 430,
+    "type": "theoretical",
+    "question": "缺少必需 roles 元数据时，guard 应怎么做？",
+    "options": [
+      "总是以 403 拒绝",
+      "若路由有意不设保护，在认证检查后允许请求（返回 true）",
+      "抛出 500 错误要求补元数据",
+      "自动重定向登录页"
+    ],
+    "correctIndex": 1,
+    "explanation": "没有 roles 元数据时 guard 除认证外无可强制，因此放行；需要保护的路由用元数据显式选择加入。",
+    "docUrl": "https://docs.nestjs.com/guards",
+    "topics": [
+      "guards",
+      "authorization"
+    ]
+  },
+  {
+    "id": 431,
+    "type": "theoretical",
+    "question": "createParamDecorator 的工厂第二个参数接收什么？",
+    "options": [
+      "仅 HTTP 响应对象",
+      "ConfigService 实例",
+      "当前处理器调用的 ExecutionContext",
+      "module providers 数组"
+    ],
+    "correctIndex": 2,
+    "explanation": "工厂签名为 (data, ctx)，ctx 提供 switchToHttp/Rpc/Ws 以提取 req.user 等值。",
+    "docUrl": "https://docs.nestjs.com/custom-decorators",
+    "topics": [
+      "decorators",
+      "execution-context"
+    ]
+  },
+  {
+    "id": 432,
+    "type": "theoretical",
+    "question": "Nest 中可选路由参数如何声明？",
+    "options": [
+      "在路径中参数名后加 \"?\" 后缀，例如 :id?",
+      "用通配符 * 段",
+      "在路径中写 :id(optional)",
+      "让处理器参数在 TypeScript 中可选"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nest/Express 语法用 ? 标记可选段，所以 /cats/:id? 同时匹配 /cats 和 /cats/5；TypeScript 可选性不改变路由模式。",
+    "docUrl": "https://docs.nestjs.com/controllers",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 433,
+    "type": "theoretical",
+    "question": "Express 支撑的 Nest 应用中 @Session() 注入什么？",
+    "options": [
+      "仅 HTTP 响应 session cookie 字符串",
+      "TypeORM 的数据库 session",
+      "当前请求存储的 session 对象（已配置 session 中间件时）",
+      "模块级 provider 实例"
+    ],
+    "correctIndex": 2,
+    "explanation": "@Session() 读取 req.session，它仅在挂载 session 中间件（如 express-session）后存在；它不是数据库抽象。",
+    "docUrl": "https://docs.nestjs.com/controllers",
+    "topics": [
+      "request-objects"
+    ]
+  },
+  {
+    "id": 434,
+    "type": "theoretical",
+    "question": "为什么把响应 DTOs 与 entities 分开定义？",
+    "options": [
+      "独立于存储细节，精确控制公开哪些字段及其形状",
+      "响应 DTOs 会自动加密敏感字段",
+      "分离使 TypeORM 可完全跳过序列化",
+      "Nest 处理器根本不能返回 entities"
+    ],
+    "correctIndex": 0,
+    "explanation": "响应 DTOs 把 API 契约与持久化解耦，内部列不会意外泄漏；字段过滤用映射/序列化完成，而非加密魔法。",
+    "docUrl": "https://docs.nestjs.com/techniques/validation",
+    "topics": [
+      "dto",
+      "serialization"
+    ]
+  },
+  {
+    "id": 435,
+    "type": "theoretical",
+    "question": "skipMissingProperties: true 使 ValidationPipe 做什么？",
+    "options": [
+      "仅禁用嵌套对象的 class-validator",
+      "跳过整个请求体的验证",
+      "把缺失属性当作 null 数据库值",
+      "允许缺失（undefined）的 DTO 属性通过验证，从而支持部分载荷"
+    ],
+    "correctIndex": 3,
+    "explanation": "启用 skipMissingProperties 后，undefined 字段不被验证，适合 PATCH 语义；存在但无效的值仍会失败。",
+    "docUrl": "https://docs.nestjs.com/techniques/validation",
+    "topics": [
+      "validation",
+      "dto"
+    ]
+  },
+  {
+    "id": 436,
+    "type": "theoretical",
+    "question": "@SerializeOptions 的类型专属元数据何时有用？",
+    "options": [
+      "它为该端点启用缓存",
+      "当端点必须把结果序列化为与其推断类型不同的特定 DTO 类时",
+      "它把 DTO 转为数据库实体",
+      "它把端点标记为已认证"
+    ],
+    "correctIndex": 1,
+    "explanation": "@SerializeOptions({ type: SomeDto }) 告诉 ClassSerializerInterceptor 在该路由 plain-to-class 转换时实例化哪个类。",
+    "docUrl": "https://docs.nestjs.com/techniques/serialization",
+    "topics": [
+      "serialization",
+      "interceptors"
+    ]
+  },
+  {
+    "id": 437,
+    "type": "theoretical",
+    "question": "ArgumentsHost 给异常过滤器提供了请求之外的什么？",
+    "options": [
+      "平台专属对象的访问器（HTTP 的 getRequest/getResponse，RPC 的 getData/getContext）",
+      "已注册 providers 列表",
+      "已编译的 OpenAPI 文档",
+      "最终 HTTP 响应的 Promise"
+    ],
+    "correctIndex": 0,
+    "explanation": "ArgumentsHost 抽象传输细节，使同一过滤器 API 能跨 HTTP、RPC 和 WebSocket 上下文工作。",
+    "docUrl": "https://docs.nestjs.com/exception-filters",
+    "topics": [
+      "exception-filters",
+      "execution-context"
+    ]
+  },
+  {
+    "id": 438,
+    "type": "theoretical",
+    "question": "处理器完成后记录响应常用哪个 RxJS 操作符？",
+    "options": [
+      "响应流上的 debounce()",
+      "请求头上的 filter()",
+      "模块 providers 上的 scan()",
+      "放在 next.handle() 返回的 Observable 上的 tap()"
+    ],
+    "correctIndex": 3,
+    "explanation": "tap 观察每个发射（记录、计时）而不改变它；filter 或 scan 则会改变/控制流。",
+    "docUrl": "https://docs.nestjs.com/interceptors",
+    "topics": [
+      "interceptors",
+      "logging"
+    ]
+  },
+  {
+    "id": 439,
+    "type": "theoretical",
+    "question": "TypeOrmModule.forFeature 注册了 forRoot 没有的什么？",
+    "options": [
+      "第二个数据库根连接",
+      "列出 entities 的按模块 repository/entity providers，复用根连接",
+      "镜像 entities 的 HTTP controllers",
+      "每个功能自动迁移"
+    ],
+    "correctIndex": 1,
+    "explanation": "forRoot 在根建立一次连接；forFeature 在每个功能模块内公开 entity repositories。",
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "topics": [
+      "database",
+      "typeorm"
+    ]
+  },
+  {
+    "id": 440,
+    "type": "theoretical",
+    "question": "TypeORM entity 上列默认值和生成值通常如何声明？",
+    "options": [
+      "通过 controller 的 @Query 默认值",
+      "用以列命名的 ConfigService 键",
+      "用 @PrimaryGeneratedColumn 定义 id、@Column({ default: ... }) 定义默认值等装饰器",
+      "仅在 migrations 中写 SQL，从不在类上写"
+    ],
+    "correctIndex": 2,
+    "explanation": "Entity 装饰器携带 TypeORM 用于 schema 与值生成的元数据；migrations 补充生产 schema 演进。",
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "topics": [
+      "typeorm",
+      "database"
+    ]
+  },
+  {
+    "id": 441,
+    "type": "theoretical",
+    "question": "prisma.$transaction([...]) 对一批写入保证什么？",
+    "options": [
+      "数组中所有操作一起提交或都不提交",
+      "该批只在下一次请求时懒执行",
+      "每个操作完成即独立提交",
+      "操作无锁并行运行"
+    ],
+    "correctIndex": 0,
+    "explanation": "数组形式把列出的操作放在单个事务内运行；交互式事务改用回调。",
+    "docUrl": "https://docs.nestjs.com/recipes/prisma",
+    "topics": [
+      "prisma",
+      "transactions"
+    ]
+  },
+  {
+    "id": 442,
+    "type": "theoretical",
+    "question": "@Prop() 在 Mongoose schema 类上标记什么？",
+    "options": [
+      "由装饰器提取的 HTTP 请求属性",
+      "注入 services 的 provider",
+      "纳入生成的 Mongoose schema 的文档属性",
+      "序列化时排除的字段"
+    ],
+    "correctIndex": 2,
+    "explanation": "SchemaFactory 构建定义时，@Prop() 字段成为 schema 路径；HTTP 提取和 DI 使用不同装饰器。",
+    "docUrl": "https://docs.nestjs.com/techniques/mongodb",
+    "topics": [
+      "mongoose"
+    ]
+  },
+  {
+    "id": 443,
+    "type": "theoretical",
+    "question": "何时编写自定义 repository 类比直接使用 Repository<T> 更可取？",
+    "options": [
+      "不写子类就不能注入 repositories",
+      "entity 需要可复用的具名查询，否则要在多个 services 中重复",
+      "自定义 repositories 会自动添加 HTTP 路由",
+      "entity 没有数据库表时"
+    ],
+    "correctIndex": 1,
+    "explanation": "专用 repository 把 entity 专属查询集中在领域 API 后；简单 CRUD 仍可直接注入 Repository。",
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "topics": [
+      "repositories"
+    ]
+  },
+  {
+    "id": 444,
+    "type": "theoretical",
+    "question": "包含进程内副作用（邮件、缓存写入）的事务回滚时，这些副作用会怎样？",
+    "options": [
+      "回调内的副作用由 TypeORM 排队到提交才执行",
+      "Nest 也会回滚邮件和缓存条目",
+      "事务在提交后重试副作用",
+      "它们不会被自动撤销；只有数据库写入回滚，因此副作用必须延迟/用 outbox"
+    ],
+    "correctIndex": 3,
+    "explanation": "DB 事务只覆盖 DB 状态；外部效应需要事务 outbox 或提交后发布等模式。",
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "topics": [
+      "transactions",
+      "database"
+    ]
+  },
+  {
+    "id": 445,
+    "type": "theoretical",
+    "question": "处理器如何用 CacheManager 显式使缓存键失效？",
+    "options": [
+      "给变更处理器加 @CacheInvalidate() 装饰器",
+      "数据变化时调用 cacheManager.del(key)（或 reset 清全部键）",
+      "TTL 会在任意 POST 时自动失效",
+      "interceptor 删除处理器已变化的键"
+    ],
+    "correctIndex": 1,
+    "explanation": "通过注入的 cache manager 显式删除是机制；Nest 不为任意变更提供魔法失效装饰器。",
+    "docUrl": "https://docs.nestjs.com/techniques/caching",
+    "topics": [
+      "caching"
+    ]
+  },
+  {
+    "id": 446,
+    "type": "theoretical",
+    "question": "ConfigModule.forRoot 上的 isGlobal: true 改变什么？",
+    "options": [
+      ".env 文件变为可选",
+      "所有配置值都通过 HTTP 公开暴露",
+      "环境变量被加载两次",
+      "ConfigService 无需每个模块都导入 ConfigModule 即可随处注入"
+    ],
+    "correctIndex": 3,
+    "explanation": "全局配置模块把 ConfigService 注册到全应用范围；加载和公开语义不变。",
+    "docUrl": "https://docs.nestjs.com/techniques/configuration",
+    "topics": [
+      "configuration",
+      "modules"
+    ]
+  },
+  {
+    "id": 447,
+    "type": "theoretical",
+    "question": "如何把 Nest 的 Logger 输出重定向到结构化（JSON）logger（如 pino/winston）？",
+    "options": [
+      "通过 useLogger 传入实现 LoggerService 接口的自定义 logger 实例",
+      "路由处理器必须调用 process.stdout.write",
+      "仅设置环境标志",
+      "LoggingInterceptor 自动把所有日志转 JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "任何满足 LoggerService（log/error/warn/debug/verbose）的对象都可在 bootstrap 时替换内置 logger。",
+    "docUrl": "https://docs.nestjs.com/techniques/logger",
+    "topics": [
+      "logging",
+      "bootstrapping"
+    ]
+  },
+  {
+    "id": 448,
+    "type": "theoretical",
+    "question": "为什么只存储 refresh tokens 的哈希，而非 token 本身？",
+    "options": [
+      "哈希更短、省带宽",
+      "Refresh tokens 技术上不能哈希",
+      "这样数据库泄漏不会暴露可用的 refresh tokens，与密码哈希同理",
+      "客户端刷新时自动比较哈希"
+    ],
+    "correctIndex": 2,
+    "explanation": "存储哈希使服务器能验证提交的 token，而不在静止状态以可用形式保留 bearer 机密。",
+    "docUrl": "https://docs.nestjs.com/security/authentication",
+    "topics": [
+      "authentication"
+    ]
+  },
+  {
+    "id": 449,
+    "type": "theoretical",
+    "question": "Nest 请求中认证与授权的区别是什么？",
+    "options": [
+      "认证检查角色，授权检查密码",
+      "授权在认证之前以中间件运行",
+      "它们同义；guards 以相同方式处理两者",
+      "认证确立用户身份；授权决定该身份可做什么"
+    ],
+    "correctIndex": 3,
+    "explanation": "401 阶段的身份验证先于权限决定；路由可已认证却仍因未授权返回 403。",
+    "docUrl": "https://docs.nestjs.com/security/authorization",
+    "topics": [
+      "authorization",
+      "authentication"
+    ]
+  },
+  {
+    "id": 450,
+    "type": "theoretical",
+    "question": "Nest gateway 中 socket 客户端离开房间意味着什么？",
+    "options": [
+      "该 socket 被移到默认命名空间",
+      "client.leave(room) 把该 socket 从房间移除，不再接收房间广播",
+      "该客户端与服务器完全断开",
+      "该房间对所有成员被删除"
+    ],
+    "correctIndex": 1,
+    "explanation": "房间成员是按 socket 的订阅状态；离开仅影响该客户端，不会拆其连接或房间。",
+    "docUrl": "https://docs.nestjs.com/websockets/gateways",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 451,
+    "type": "practical",
+    "question": "这个 resolver 公开什么 GraphQL 操作？\n\n```\n@Resolver(() => Cat)\nexport class CatsResolver {\n  @Mutation(() => Cat)\n  createCat(@Args(\"input\") input: CreateCatInput) { return this.cats.create(input); }\n}\n```",
+    "options": [
+      "名为 cats、返回列表的 query",
+      "REST POST /cats 端点",
+      "接受 input 参数并返回 Cat 的 mutation createCat",
+      "流式传输新 cats 的 subscription"
+    ],
+    "correctIndex": 2,
+    "explanation": "@Mutation 使该字段在 schema 中成为写操作；queries 和 subscriptions 用各自装饰器，GraphQL resolvers 不是 HTTP 路由。",
+    "docUrl": "https://docs.nestjs.com/graphql/quick-start",
+    "topics": [
+      "graphql"
+    ]
+  },
+  {
+    "id": 452,
+    "type": "practical",
+    "question": "这个注册下清理何时运行？\n\n```\n@Interval(5_000)\ncleanup() { this.cache.clear(); }\n```",
+    "options": [
+      "应用启动后每 5 秒",
+      "每 5 分钟",
+      "仅 HTTP 请求在途时",
+      "启动 5 秒后一次，此后再不运行"
+    ],
+    "correctIndex": 0,
+    "explanation": "@Interval 在 provider 生命周期内按给定的毫秒周期重复运行该方法。",
+    "docUrl": "https://docs.nestjs.com/techniques/task-scheduling",
+    "topics": [
+      "scheduling"
+    ]
+  },
+  {
+    "id": 453,
+    "type": "practical",
+    "question": "这个 processor 处理邮件 job 时会发生什么？\n\n```\n@Processor(\"mail\")\nexport class MailProcessor {\n  @Process(\"welcome\")\n  handleWelcome(job: Job<{ to: string }>) { return this.mailer.sendWelcome(job.data.to); }\n}\n```",
+    "options": [
+      "邮件在 queue.add 内同步发送",
+      "HTTP 响应发给 job 生产者",
+      "以 job 载荷的 to 地址调用 sendWelcome，在 worker 中异步运行",
+      "该 job 被调度为 cron 任务"
+    ],
+    "correctIndex": 2,
+    "explanation": "@Process 把处理器绑定到 mail 队列的 welcome job 名；处理在 worker 中进行，与生产者的请求解耦。",
+    "docUrl": "https://docs.nestjs.com/techniques/queues",
+    "topics": [
+      "queues"
+    ]
+  },
+  {
+    "id": 454,
+    "type": "practical",
+    "question": "这个断言验证什么？\n\n```\nconst module = await Test.createTestingModule({ providers: [CatsService] }).compile();\nconst service = module.get<CatsService>(CatsService);\nexpect(service).toBeDefined();\n```",
+    "options": [
+      "测试容器成功构建了 CatsService",
+      "CatsService 构造器运行了零次",
+      "module.get 默认返回 mock",
+      "compile() 注册了 HTTP 服务器"
+    ],
+    "correctIndex": 0,
+    "explanation": "compile() 实例化 provider 图，get() 取回已解析的 service 实例供断言。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/testing",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 455,
+    "type": "practical",
+    "question": "这个 spec 对 POST /cats 断言什么？\n\n```\nawait request(app.getHttpServer()).post(\"/cats\").send({ name: \"Tom\" }).expect(201);\n```",
+    "options": [
+      "supertest 在 3000 端口启动第二个服务器",
+      "响应体等于字符串 Tom",
+      "因 POST 在测试中不安全，请求被拒绝",
+      "创建 cat 返回 HTTP 201 Created"
+    ],
+    "correctIndex": 3,
+    "explanation": "expect(201) 断言 Nest 的 POST 默认成功状态；实际服务器来自 app.getHttpServer()。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/testing",
+    "topics": [
+      "e2e-testing"
+    ]
+  },
+  {
+    "id": 456,
+    "type": "practical",
+    "question": "哪个命令生成这个 service 及其 spec 文件？\n\n```\n// nest g service cats\ncats.service.ts\ncats.service.spec.ts\n```",
+    "options": [
+      "nest start --service cats",
+      "nest generate service cats（nest g service cats）",
+      "nest new service cats",
+      "nest build cats"
+    ],
+    "correctIndex": 1,
+    "explanation": "generate schematic 默认创建 service 及其 spec；new/start/build 执行不同的项目级动作。",
+    "docUrl": "https://docs.nestjs.com/cli/overview",
+    "topics": [
+      "cli",
+      "testing"
+    ]
+  },
+  {
+    "id": 457,
+    "type": "practical",
+    "question": "这个 builder 在文档中配置了什么？\n\n```\nnew DocumentBuilder().setTitle(\"Cats API\").setVersion(\"1.0\").addBearerAuth().build()\n```",
+    "options": [
+      "生成 OpenAPI 文档的标题、版本和 bearer-auth 安全 scheme",
+      "所有路由的运行时 JWT 验证",
+      "名为 Cats API 的数据库连接",
+      "HTTP 服务器端口和主机"
+    ],
+    "correctIndex": 0,
+    "explanation": "DocumentBuilder 组装供 SwaggerModule.createDocument 使用的元数据；强制仍在 guards 中。",
+    "docUrl": "https://docs.nestjs.com/openapi/introduction",
+    "topics": [
+      "openapi",
+      "authentication"
+    ]
+  },
+  {
+    "id": 458,
+    "type": "practical",
+    "question": "载荷为 [5, 5] 时这个处理器返回什么？\n\n```\n@MessagePattern({ cmd: \"sum\" })\nsum(data: number[]): number { return data.reduce((acc, x) => acc + x, 0); }\n```",
+    "options": [
+      "数组 [5, 5] 不变",
+      "向每个客户端广播的事件",
+      "空响应体的 200",
+      "10，返回给发送 sum 命令的客户端"
+    ],
+    "correctIndex": 3,
+    "explanation": "消息模式处理器以计算值回复调用方；对象模式按消息的 cmd 属性匹配。",
+    "docUrl": "https://docs.nestjs.com/microservices/basics",
+    "topics": [
+      "microservices"
+    ]
+  },
+  {
+    "id": 459,
+    "type": "practical",
+    "question": "这个 interceptor 从上下文读取什么？\n\n```\nconst handler = context.getHandler();\nconst cls = context.getClass();\n```",
+    "options": [
+      "处理器使用的 DTO 类",
+      "controller 方法函数及其所属 controller 类",
+      "请求和响应对象",
+      "模块中注册的 provider tokens"
+    ],
+    "correctIndex": 1,
+    "explanation": "getHandler()/getClass() 公开供元数据查找的反射目标，不同于 switchToHttp() 获得的传输对象。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/execution-context",
+    "topics": [
+      "execution-context",
+      "interceptors"
+    ]
+  },
+  {
+    "id": 460,
+    "type": "practical",
+    "question": "这个过滤器在哪里对每条路由生效？\n\n```\n@Module({\n  providers: [{ provide: APP_FILTER, useClass: AllExceptionsFilter }],\n})\nexport class AppModule {}\n```",
+    "options": [
+      "仅在 AppModule 自有 controllers 中",
+      "仅作为可注入的 provider",
+      "全局地，因为 APP_FILTER 把它注册为全应用过滤器",
+      "仅 bootstrap 期间，运行时从不"
+    ],
+    "correctIndex": 2,
+    "explanation": "APP_FILTER token 通过 DI 注册把该类绑为全局增强器，不同于普通 provider 条目。",
+    "docUrl": "https://docs.nestjs.com/exception-filters",
+    "topics": [
+      "global-filters",
+      "exception-filters"
+    ]
+  },
+  {
+    "id": 461,
+    "type": "practical",
+    "question": "这个配置下 OrdersService 能注入哪些 providers？\n\n```\n@Module({ imports: [PaymentsModule], providers: [OrdersService] })\n// PaymentsModule exports: [PaymentsService]\n```",
+    "options": [
+      "PaymentsService，因为它由导入的 PaymentsModule 导出",
+      "PaymentsModule 的 controllers",
+      "什么都不能，因为 imports 只加载路由",
+      "PaymentsModule 内声明的每个 provider，无论是否导出"
+    ],
+    "correctIndex": 0,
+    "explanation": "被导入模块恰好把其已导出的 providers 贡献到使用方的注入作用域。",
+    "docUrl": "https://docs.nestjs.com/modules",
+    "topics": [
+      "modules",
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": 462,
+    "type": "practical",
+    "question": "这个 POST 默认返回什么状态和响应体？\n\n```\n@Post(\"cats\")\ncreate(@Body() dto: CreateCatDto) { return dto; }\n```",
+    "options": [
+      "每个字段都是字符串时才不是 400",
+      "200 OK 空响应体",
+      "201 Created，返回的 DTO 作 JSON 响应体",
+      "204 No Content，DTO 被丢弃"
+    ],
+    "correctIndex": 2,
+    "explanation": "Nest 默认 POST 处理器为 201，并序列化返回值（除非 @HttpCode/@Res 改变行为）。",
+    "docUrl": "https://docs.nestjs.com/controllers",
+    "topics": [
+      "controllers"
+    ]
+  },
+  {
+    "id": 463,
+    "type": "practical",
+    "question": "这个工厂向 TOKEN token 的使用方注入什么值？\n\n```\n{ provide: TOKEN, useFactory: () => ({ url: \"db://local\" }), inject: [] }\n```",
+    "options": [
+      "无参数实例化的类 TOKEN",
+      "调用工厂构建的新对象 { url: \"db://local\" }",
+      "字符串 \"TOKEN\" 本身",
+      "undefined，因为 useFactory 需要类"
+    ],
+    "correctIndex": 1,
+    "explanation": "useFactory 的返回值成为 provider 实例；inject 列出的依赖 tokens 作为参数传入。",
+    "docUrl": "https://docs.nestjs.com/providers",
+    "topics": [
+      "providers"
+    ]
+  },
+  {
+    "id": 464,
+    "type": "practical",
+    "question": "这里向 repo 注入什么？\n\n```\n@Injectable()\nexport class CatsService {\n  constructor(@Inject(\"CAT_REPO\") private repo: CatRepository) {}\n}\n```",
+    "options": [
+      "module 类 CatsModule",
+      "名称含 CAT_REPO 的任意类",
+      "绕开容器用 new 创建的新 CatRepository",
+      "模块中在 \"CAT_REPO\" token 下注册的 provider"
+    ],
+    "correctIndex": 3,
+    "explanation": "@Inject(token) 按 token 解析，这正是消费自定义/字符串/symbol providers 的方式。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/dependency-injection",
+    "topics": [
+      "dependency-injection",
+      "providers"
+    ]
+  },
+  {
+    "id": 465,
+    "type": "practical",
+    "question": "price 为 100 时这个 service 方法返回什么？\n\n```\n@Injectable()\nexport class PricingService {\n  withDiscount(price: number) { return price * 0.9; }\n}\n```",
+    "options": [
+      "字符串 \"90.0\"",
+      "90",
+      "100，因为 services 不能变换值",
+      "永不解析的 Promise<90>"
+    ],
+    "correctIndex": 1,
+    "explanation": "该方法同步相乘并返回数字 90。",
+    "docUrl": "https://docs.nestjs.com/providers",
+    "topics": [
+      "services"
+    ]
+  },
+  {
+    "id": 466,
+    "type": "practical",
+    "question": "listen 之前这一行做什么？\n\n```\nconst app = await NestFactory.create(AppModule);\napp.enableCors();\nawait app.listen(3000);\n```",
+    "options": [
+      "仅在构建时编译 CORS 类型",
+      "启动带 CORS 传输的 microservice",
+      "副作用注册全局 pipe",
+      "在 HTTP adapter 上启用 CORS 处理，然后在 3000 端口开始监听"
+    ],
+    "correctIndex": 3,
+    "explanation": "enableCors 在服务器开始接受请求前于 adapter 上配置响应 CORS 头/中间件。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/bootstrapping",
+    "topics": [
+      "bootstrapping"
+    ]
+  },
+  {
+    "id": 467,
+    "type": "practical",
+    "question": "代码/测试中通过 app.close() 关闭此应用时运行什么？\n\n```\nclass DbService implements OnModuleDestroy, OnApplicationShutdown {\n  onModuleDestroy() { console.log(\"destroy\"); }\n  onApplicationShutdown() { console.log(\"shutdown\"); }\n}\n```",
+    "options": [
+      "上下文拆除时先 onModuleDestroy，然后 onApplicationShutdown",
+      "都不运行，因为 close() 跳过生命周期",
+      "两钩子按逆字母顺序运行",
+      "仅 onApplicationShutdown，每文件一次"
+    ],
+    "correctIndex": 0,
+    "explanation": "关闭按生命周期顺序触发关闭序列，使 providers 能确定性地释放资源。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/lifecycle-events",
+    "topics": [
+      "lifecycle-hooks",
+      "bootstrapping"
+    ]
+  },
+  {
+    "id": 468,
+    "type": "practical",
+    "question": "哪些请求会经这个中间件记录？\n\n```\nconsumer.apply(LoggerMiddleware).forRoutes({ path: \"cats\", method: RequestMethod.GET });\n```",
+    "options": [
+      "匹配 LoggerMiddleware 类名的请求",
+      "每个 controller 上的所有方法",
+      "仅 cats 路由的 GET 请求",
+      "仅 POST /cats，因为日志面向写入"
+    ],
+    "correctIndex": 2,
+    "explanation": "forRoutes 把应用收窄到 configure() 中注册的指定路径+方法组合。",
+    "docUrl": "https://docs.nestjs.com/middleware",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 469,
+    "type": "practical",
+    "question": "GET /items/abc 时这个处理器接收什么？\n\n```\n@Get(\":id\")\nfindOne(@Param(\"id\", ParseIntPipe) id: number) { return id; }\n```",
+    "options": [
+      "传给处理器的 NaN",
+      "原样字符串 \"abc\"",
+      "兜底整数 0",
+      "400 Bad Request；处理器从不运行"
+    ],
+    "correctIndex": 3,
+    "explanation": "ParseIntPipe 在处理器执行前对非数值输入抛出 BadRequestException。",
+    "docUrl": "https://docs.nestjs.com/pipes",
+    "topics": [
+      "pipes"
+    ]
+  },
+  {
+    "id": 470,
+    "type": "practical",
+    "question": "谁能到达这个处理器？\n\n```\n@UseGuards(JwtAuthGuard, RolesGuard)\n@Roles(\"admin\")\n@Get(\"stats\")\nstats() { return \"stats\"; }\n```",
+    "options": [
+      "任何仅通过 RolesGuard 的人，因为顺序无关",
+      "仅已认证 admins：JWT guard 认证，roles guard 检查元数据",
+      "无人，因为两个 guards 不能组合",
+      "任何已认证用户，因为 JwtAuthGuard 返回 true"
+    ],
+    "correctIndex": 1,
+    "explanation": "Guards 按顺序组合：认证填充 req.user，然后 roles guard 将 Reflector 元数据与其比较。",
+    "docUrl": "https://docs.nestjs.com/guards",
+    "topics": [
+      "guards",
+      "authorization",
+      "authentication"
+    ]
+  },
+  {
+    "id": 471,
+    "type": "practical",
+    "question": "携带有效 token（载荷 sub 为 31）请求 GET /users/9 时，userId 得到什么值？\n\n```\nconst CurrentUserId = createParamDecorator((_d, ctx) => ctx.switchToHttp().getRequest().user?.sub);\n@Get(\":id\")\nshow(@Param(\"id\") _id: string, @CurrentUserId() userId: number) { return userId; }\n```",
+    "options": [
+      "整个 user 对象",
+      "\"9\"，来自路由参数",
+      "31，来自已认证用户 token 载荷中存于 req.user 的值",
+      "undefined，因为 sub 不在请求上"
+    ],
+    "correctIndex": 2,
+    "explanation": "装饰器读取 auth 策略放到 req.user 的 req.user.sub，与 :id 路由参数无关。",
+    "docUrl": "https://docs.nestjs.com/custom-decorators",
+    "topics": [
+      "decorators",
+      "authentication",
+      "request-objects"
+    ]
+  },
+  {
+    "id": 472,
+    "type": "practical",
+    "question": "GET /cats 时哪个处理器运行？\n\n```\n@Controller(\"cats\")\nexport class CatsController {\n  @Get(\":id\")\n  byId() { return \"byId\"; }\n  @Get()\n  all() { return \"all\"; }\n}\n```",
+    "options": [
+      "all()，因为 GET /cats 没有供 :id 匹配的 id 段",
+      "id 为 undefined 的 byId()",
+      "两处理器都运行且响应合并",
+      "都不运行；Nest 启动时抛出歧义路由错误"
+    ],
+    "correctIndex": 0,
+    "explanation": "参数化路由要求一段，因此裸集合路由匹配 GET /cats。",
+    "docUrl": "https://docs.nestjs.com/controllers",
+    "topics": [
+      "routing",
+      "controllers"
+    ]
+  },
+  {
+    "id": 473,
+    "type": "practical",
+    "question": "?q=shoes&page=2 时这个处理器返回什么？\n\n```\n@Get(\"search\")\nsearch(@Query() query: { q?: string; page?: string }) { return query.q; }\n```",
+    "options": [
+      "undefined，因为 @Query 读请求体",
+      "page 字段的数字 2",
+      "\"shoes\"",
+      "完整 query 对象 { q: \"shoes\", page: \"2\" }"
+    ],
+    "correctIndex": 2,
+    "explanation": "无键的 @Query() 返回整个已解析 query map，.q 选出搜索词字符串。",
+    "docUrl": "https://docs.nestjs.com/controllers",
+    "topics": [
+      "request-objects"
+    ]
+  },
+  {
+    "id": 474,
+    "type": "practical",
+    "question": "全局 ValidationPipe 下，这个 DTO 拒绝哪个载荷？\n\n```\nclass CreateUserDto {\n  @IsString() name: string;\n  @IsEmail() email: string;\n}\n// POST { \"name\": \"Ann\", \"email\": \"not-an-email\" }\n```",
+    "options": [
+      "email 未通过 @IsEmail()，请求以 400 失败",
+      "ValidationPipe 用 @Type 自动转换 email",
+      "处理器运行，email 被强制为合法地址",
+      "只存 name，email 被静默丢弃"
+    ],
+    "correctIndex": 0,
+    "explanation": "class-validator 检查每个已装饰属性；@IsEmail() 失败在处理器前产生 BadRequestException。",
+    "docUrl": "https://docs.nestjs.com/techniques/validation",
+    "topics": [
+      "dto",
+      "validation"
+    ]
+  },
+  {
+    "id": 475,
+    "type": "practical",
+    "question": "```\nwhitelist: true 时，DTO 只声明 name，handler 对 { \"name\": \"Ann\", \"isAdmin\": true } 收到什么？\nclass Dto { @IsString() name: string; }\n```",
+    "options": [
+      "原样 { name: \"Ann\", isAdmin: true }",
+      "存在未知字段而 400",
+      "undefined，因为载荷完全被丢弃",
+      "{ name: \"Ann\" }——isAdmin 在处理器前被剥离"
+    ],
+    "correctIndex": 3,
+    "explanation": "whitelist 移除未声明属性；要拒绝它们需 forbidNonWhitelisted: true。",
+    "docUrl": "https://docs.nestjs.com/techniques/validation",
+    "topics": [
+      "validation",
+      "dto"
+    ]
+  },
+  {
+    "id": 476,
+    "type": "practical",
+    "question": "全局应用 ClassSerializerInterceptor 时，这个端点返回什么 JSON？\n\n```\n@Get(\"me\")\nme() {\n  const dto = new UserDto(); dto.name = \"Ann\"; dto.password = \"secret\"; return dto;\n}\n// @Exclude() on password, @Expose() on name\n```",
+    "options": [
+      "字符串形式的 {\"name\":\"Ann\",\"password\":\"secret\"}",
+      "{ \"name\": \"Ann\" }",
+      "空对象，因为 DTO 是类实例",
+      "{ \"name\": \"Ann\", \"password\": \"secret\" }"
+    ],
+    "correctIndex": 1,
+    "explanation": "interceptor 经 class-transformer 序列化，因此被排除字段即便存在于实例也不会到达线上传输。",
+    "docUrl": "https://docs.nestjs.com/techniques/serialization",
+    "topics": [
+      "serialization"
+    ]
+  },
+  {
+    "id": 477,
+    "type": "practical",
+    "question": "这个过滤器处理 BadRequestException 时客户端收到什么状态？\n\n```\n@Catch(BadRequestException)\nfilter() { const res = ...; res.status(400).json({ error: \"bad\" }); }\n```",
+    "options": [
+      "400，响应体 { \"error\": \"bad\" }",
+      "500，因为 BadRequestException 绕过过滤器",
+      "Nest 默认 400 响应体，因为过滤器不能覆盖它",
+      "200，因为过滤器总是成功"
+    ],
+    "correctIndex": 0,
+    "explanation": "匹配的过滤器完全控制其捕获异常的状态和响应体。",
+    "docUrl": "https://docs.nestjs.com/exception-filters",
+    "topics": [
+      "exception-filters"
+    ]
+  },
+  {
+    "id": 478,
+    "type": "practical",
+    "question": "这个 interceptor 给处理器周围流程加了什么？\n\n```\nintercept(ctx, next) {\n  console.log(\"before\");\n  return next.handle().pipe(tap(() => console.log(\"after\")));\n}\n```",
+    "options": [
+      "仅模块初始化期间记录",
+      "阻止处理器运行",
+      "用日志行替换处理器返回值",
+      "处理器运行前以及发出值后记录"
+    ],
+    "correctIndex": 3,
+    "explanation": "next.handle() 调用链其余部分；其前代码在处理器前运行，tap 观察处理器后的发射。",
+    "docUrl": "https://docs.nestjs.com/interceptors",
+    "topics": [
+      "interceptors"
+    ]
+  },
+  {
+    "id": 479,
+    "type": "practical",
+    "question": "CatsService 中哪个 token 解析这个 repository？\n\n```\n@Module({ imports: [TypeOrmModule.forFeature([Cat])] })\n// constructor in CatsService:\nconstructor(@InjectRepository(Cat) private repo: Repository<Cat>) {}\n```",
+    "options": [
+      "根连接的 DataSource token",
+      "forFeature 为 Cat entity 注册的 repository provider",
+      "名为 CatService 本身的 provider",
+      "全局 CACHE_MANAGER token"
+    ],
+    "correctIndex": 1,
+    "explanation": "forFeature 注册 @InjectRepository(Cat) 解析的 token；根连接 DataSource 是不同的注入。",
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "topics": [
+      "database",
+      "typeorm",
+      "repositories"
+    ]
+  },
+  {
+    "id": 480,
+    "type": "practical",
+    "question": "这个 querybuilder 调用产生什么？\n\n```\nawait this.repo.createQueryBuilder(\"cat\")\n  .where(\"cat.active = :active\", { active: true })\n  .getMany();\n```",
+    "options": [
+      "列出 cats 的原始 HTTP 响应",
+      "单个 Cat 或 null",
+      "active 为 true 的所有 Cat entities（数组）",
+      "匹配行数"
+    ],
+    "correctIndex": 2,
+    "explanation": "getMany() 执行构建的 SELECT，解析为符合绑定参数的 entities 数组。",
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "topics": [
+      "typeorm",
+      "repositories"
+    ]
+  },
+  {
+    "id": 481,
+    "type": "practical",
+    "question": "没有用户匹配时这个调用返回什么？\n\n```\nconst user = await this.prisma.user.findUnique({ where: { id: 999 } });\n```",
+    "options": [
+      "null",
+      "undefined，因为 Prisma 从不返回 null",
+      "空对象 {}",
+      "自动抛出的 NotFoundException"
+    ],
+    "correctIndex": 0,
+    "explanation": "findUnique 在有记录时解析为该记录，不存在时为 null；缺失记录要抛错需显式处理（或用 findUniqueOrThrow）。",
+    "docUrl": "https://docs.nestjs.com/recipes/prisma",
+    "topics": [
+      "prisma",
+      "database"
+    ]
+  },
+  {
+    "id": 482,
+    "type": "practical",
+    "question": "这个 service 方法对注入的 model 做了什么？\n\n```\nasync read(id: string) { return this.catModel.findById(id).lean().exec(); }\n```",
+    "options": [
+      "创建新的 Mongoose 连接",
+      "用 CatSchema 验证 HTTP 请求",
+      "按 _id 取一个 Cat 文档为普通 JavaScript 对象",
+      "删除该 id 的 Cat 文档"
+    ],
+    "correctIndex": 2,
+    "explanation": "findById 查询集合，lean() 返回普通对象而非 Mongoose 文档，exec() 执行查询。",
+    "docUrl": "https://docs.nestjs.com/techniques/mongodb",
+    "topics": [
+      "mongoose"
+    ]
+  },
+  {
+    "id": 483,
+    "type": "practical",
+    "question": "等待这个 repository 方法时发生什么？\n\n```\nasync remove(id: number) { return this.repo.delete(id); }\n```",
+    "options": [
+      "表被删除",
+      "该 primary key 的行被删除，返回带受影响计数的 DeleteResult",
+      "entity 被软删除，find() 仍能返回它",
+      "动态注册 HTTP DELETE 路由"
+    ],
+    "correctIndex": 1,
+    "explanation": "repo.delete(id) 按 primary key 发 DELETE 并解析为 DeleteResult；软删除改用 softDelete()。",
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "topics": [
+      "repositories",
+      "typeorm"
+    ]
+  },
+  {
+    "id": 484,
+    "type": "practical",
+    "question": "这个事务第二条语句失败时最终状态如何？\n\n```\nawait manager.transaction(async (m) => {\n  await m.insert(Payment, payment);\n  await m.insert(Order, orderWithBadFk);\n});\n```",
+    "options": [
+      "Payment 提交，order 独立失败",
+      "仅 order 自动重试",
+      "事务提交 payment 并记录警告",
+      "两次 insert 都不持久化：payment 与 order 一起回滚"
+    ],
+    "correctIndex": 3,
+    "explanation": "回调内抛错会中止并回滚整个工作单元，包括先前的 payment insert。",
+    "docUrl": "https://docs.nestjs.com/techniques/database",
+    "topics": [
+      "transactions"
+    ]
+  },
+  {
+    "id": 485,
+    "type": "practical",
+    "question": "这段处理器代码在每个请求上做了什么？\n\n```\nconst cached = await this.cache.get<number>(\"answer\");\nif (cached !== undefined) return cached;\nconst value = computeExpensive();\nawait this.cache.set(\"answer\", value, 60_000);\nreturn value;\n```",
+    "options": [
+      "每个请求后使 answer 键失效",
+      "先查后算的缓存：提供已存值，否则计算、存 60 秒并返回",
+      "无视缓存状态强制每次计算",
+      "注册全局 CacheInterceptor"
+    ],
+    "correctIndex": 1,
+    "explanation": "手动使用 cache-manager 实现了 read-through 行为，这里 TTL 参数以毫秒计。",
+    "docUrl": "https://docs.nestjs.com/techniques/caching",
+    "topics": [
+      "caching"
+    ]
+  },
+  {
+    "id": 486,
+    "type": "practical",
+    "question": "环境中存在 DATABASE_URL 时这个返回什么？\nthis.config.get<string>(\"DATABASE_URL\")",
+    "options": [
+      "由该 URL 构建的 TypeORM DataSource",
+      "永久 undefined，因为 ConfigService 只读默认值",
+      "整个 process.env 对象",
+      "已加载配置来源中的 DATABASE_URL 字符串"
+    ],
+    "correctIndex": 3,
+    "explanation": "ConfigService.get(key) 跨 env 文件和 load 工厂返回该键的值；连接对象由模块从这些值构建。",
+    "docUrl": "https://docs.nestjs.com/techniques/configuration",
+    "topics": [
+      "configuration"
+    ]
+  },
+  {
+    "id": 487,
+    "type": "practical",
+    "question": "哪一行以 error 级别写入？\n\n```\nprivate readonly logger = new Logger(UsersService.name);\nthis.logger.error(\"failed to save user\");\n```",
+    "options": [
+      "this.logger.error(\"failed to save user\")",
+      "new Logger(UsersService.name)，因为构造器会记录",
+      "处理器打印的 Logger 结果对象",
+      "无此行；Nest 的 Logger 没有 error 方法"
+    ],
+    "correctIndex": 0,
+    "explanation": "Logger 提供与级别对应的 log/warn/error/debug/verbose 方法；构造器仅绑定上下文。",
+    "docUrl": "https://docs.nestjs.com/techniques/logger",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 488,
+    "type": "practical",
+    "question": "经 local guard 通过 POST /login 提交错误密码时发生什么？\n\n```\n@UseGuards(AuthGuard(\"local\"))\n@Post(\"login\")\nlogin(@Request() req) { return req.user; }\n```",
+    "options": [
+      "500，因为 Passport 抛出非 HTTP 错误",
+      "处理器运行，必须自行比较密码",
+      "401 Unauthorized；处理器从不运行，req.user 未设置",
+      "200 且 req.user 为 undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "本地认证失败在 controller 前以 401 短路，凭据比较留在策略的 validate 内。",
+    "docUrl": "https://docs.nestjs.com/security/authentication",
+    "topics": [
+      "authentication",
+      "guards"
+    ]
+  },
+  {
+    "id": 489,
+    "type": "practical",
+    "question": "哪个用户可调用此路由？\n\n```\n@UseGuards(RolesGuard)\n@Roles(\"editor\", \"admin\")\n@Patch(\"articles/:id\")\nupdate() { return \"ok\"; }\n```",
+    "options": [
+      "带 editor 头的未认证用户",
+      "任何已认证用户，因为 RolesGuard 只检查登录",
+      "仅 admins，因为最后一个角色胜出",
+      "已认证 editor 或 admin（假设角色元数据匹配）"
+    ],
+    "correctIndex": 3,
+    "explanation": "RolesGuard 把 req.user.roles 与 @Roles 元数据列表比较；editors 和 admins 都通过，其他人得 403。",
+    "docUrl": "https://docs.nestjs.com/security/authorization",
+    "topics": [
+      "authorization",
+      "guards"
+    ]
+  },
+  {
+    "id": 490,
+    "type": "practical",
+    "question": "这个广播做了什么？\n\n```\n@SubscribeMessage(\"announce\")\nhandleAnnounce(@MessageBody() msg: string) {\n  this.server.emit(\"announcement\", msg);\n}\n```",
+    "options": [
+      "仅发送者收到自己消息的回送",
+      "每个已连接客户端都收到带 msg 的 announcement 事件",
+      "其他命名空间的客户端也收到",
+      "向所有客户端返回 HTTP 响应"
+    ],
+    "correctIndex": 1,
+    "explanation": "this.server.emit 针对（默认）命名空间所有 sockets；单 socket 投递应用 client.emit。",
+    "docUrl": "https://docs.nestjs.com/websockets/gateways",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 491,
+    "type": "practical",
+    "question": "ownerId 为 7 的 Cat，这个字段 resolver 返回什么？\n\n```\n@ResolveField(() => User, { nullable: true })\nasync owner(@Parent() cat: Cat) { return this.users.findById(cat.ownerId); }\n```",
+    "options": [
+      "所有 users 的列表",
+      "HTTP 请求的当前用户",
+      "由 cat.ownerId 解析的 User，不存在时为 null（nullable: true）",
+      "Cat 对象本身"
+    ],
+    "correctIndex": 2,
+    "explanation": "@ResolveField 在 Cat 类型上定义 owner 字段，接收父 Cat 并返回其关联 User。",
+    "docUrl": "https://docs.nestjs.com/graphql/quick-start",
+    "topics": [
+      "graphql"
+    ]
+  },
+  {
+    "id": 492,
+    "type": "practical",
+    "question": "这个每隔多久运行？\n\n```\n@Cron(\"*/15 * * * * *\")\nreport() { this.sendReport(); }\n```",
+    "options": [
+      "每 15 秒",
+      "每天 15:00 一次",
+      "每 15 分钟",
+      "每小时第 15 秒"
+    ],
+    "correctIndex": 0,
+    "explanation": "秒字段为 */15 的六段 cron 表达式每十五秒触发一次。",
+    "docUrl": "https://docs.nestjs.com/techniques/task-scheduling",
+    "topics": [
+      "scheduling"
+    ]
+  },
+  {
+    "id": 493,
+    "type": "practical",
+    "question": "调用后，summarizer 何时运行？\n\n```\nawait this.summaryQueue.add(\"daily\", { date: \"2026-12-10\" });\n```",
+    "options": [
+      "在调用 add 的 HTTP 请求内立即运行",
+      "在队列模块下一次 cron  tick 时",
+      "异步地，当 summary 队列的 worker 处理 daily job 时",
+      "仅应用重启后"
+    ],
+    "correctIndex": 2,
+    "explanation": "queue.add 只入队；已注册的 processor 在独立于生产者的 worker 进程/线程池中执行 job。",
+    "docUrl": "https://docs.nestjs.com/techniques/queues",
+    "topics": [
+      "queues"
+    ]
+  },
+  {
+    "id": 494,
+    "type": "practical",
+    "question": "这个 mock 使 UsersService.create 返回什么？\n\n```\nconst repo = { save: jest.fn().mockResolvedValue({ id: 1, name: \"Ann\" }) };\n// injected into UsersService during compile()\nawait service.create({ name: \"Ann\" });\n```",
+    "options": [
+      "{ id: 1, name: \"Ann\" }，来自 mock 的 save（假设 create 委托给 repo.save）",
+      "undefined，因为 mocks 默认返回 undefined",
+      "201 HTTP 响应对象",
+      "真实数据库行的引用"
+    ],
+    "correctIndex": 0,
+    "explanation": "mockResolvedValue 使 stubbed save 解析为给定 entity，service 返回其 repository 产生的值。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/testing",
+    "topics": [
+      "testing",
+      "services"
+    ]
+  },
+  {
+    "id": 495,
+    "type": "practical",
+    "question": "这个断言检查响应体的什么？\n\n```\nconst res = await request(app.getHttpServer()).get(\"/cats\").expect(200);\nexpect(Array.isArray(res.body)).toBe(true);\n```",
+    "options": [
+      "数据库中没有 cats",
+      "该路由已在 OpenAPI 注册",
+      "CatsService 已实例化",
+      "GET /cats 返回 JSON 数组"
+    ],
+    "correctIndex": 3,
+    "explanation": "supertest 捕获解析后的响应体，Jest 期望在已断言的 200 状态之外验证其形状。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/testing",
+    "topics": [
+      "e2e-testing"
+    ]
+  },
+  {
+    "id": 496,
+    "type": "practical",
+    "question": "运行这个后，文件变化时发生什么？\n\n```\n// package.json start:dev -> nest start --watch\n```",
+    "options": [
+      "仅运行 TypeScript 类型检查，不重启",
+      "源文件变化时应用自动重构建并重启",
+      "应用编译一次，首次变化即退出",
+      "不重编译地重新生成 OpenAPI 文档"
+    ],
+    "correctIndex": 1,
+    "explanation": "--watch 使用 builder 的 watch 模式在开发期间重编译并重启应用。",
+    "docUrl": "https://docs.nestjs.com/cli/overview",
+    "topics": [
+      "cli",
+      "bootstrapping"
+    ]
+  },
+  {
+    "id": 497,
+    "type": "practical",
+    "question": "这个配置后 Swagger UI 在哪里提供服务？\n\n```\nconst document = SwaggerModule.createDocument(app, new DocumentBuilder().setTitle(\"API\").build());\nSwaggerModule.setup(\"docs\", app, document);\n```",
+    "options": [
+      "在应用服务器的 /docs 处",
+      "仅在生成的 openapi.json 文件内",
+      "在独立的文档服务器端口上",
+      "永久位于 /swagger-ui，与第一个参数无关"
+    ],
+    "correctIndex": 0,
+    "explanation": "setup 的第一个参数是 UI 和文档端点的挂载路径。",
+    "docUrl": "https://docs.nestjs.com/openapi/introduction",
+    "topics": [
+      "openapi"
+    ]
+  },
+  {
+    "id": 498,
+    "type": "practical",
+    "question": "这个 client 调用返回什么？\n\n```\nconst result$ = this.mathClient.send<number>(\"sum\", [1, 2, 3]);\n```",
+    "options": [
+      "ClientProxy 实例本身",
+      "无需订阅即解析的 Promise",
+      "void，因为 send 是 fire-and-forget",
+      "订阅时（或用 lastValueFrom(result$) 转换时）发出处理器回复（6）的 Observable"
+    ],
+    "correctIndex": 3,
+    "explanation": "ClientProxy.send 把请求-响应交换包装为 Observable；emit 用于事件，proxy 实例是发送方而非结果。",
+    "docUrl": "https://docs.nestjs.com/microservices/basics",
+    "topics": [
+      "microservices"
+    ]
+  },
+  {
+    "id": 499,
+    "type": "practical",
+    "question": "RPC guard 中这段代码取得什么？\n\n```\nconst data = context.switchToRpc().getData();\n```",
+    "options": [
+      "HTTP 请求 query 字符串",
+      "microservice client 传来的消息载荷",
+      "WebSocket 客户端 socket",
+      "路由处理器函数"
+    ],
+    "correctIndex": 1,
+    "explanation": "switchToRpc 公开 RPC 专属访问器；getData() 返回发送给处理器的消息数据。",
+    "docUrl": "https://docs.nestjs.com/fundamentals/execution-context",
+    "topics": [
+      "execution-context",
+      "microservices"
+    ]
+  },
+  {
+    "id": 500,
+    "type": "practical",
+    "question": "注册这个 APP_FILTER provider 后，没有专属过滤器的未处理异常如何表现？\nproviders: [{ provide: APP_FILTER, useClass: AllExceptionsFilter }]",
+    "options": [
+      "仅捕获 AppModule controllers 中的异常",
+      "Nest 把它们作为未捕获异常抛给进程",
+      "每条路由都由 AllExceptionsFilter 处理，替换 Nest 默认响应形状",
+      "它们绕过所有过滤器，因为 APP_FILTER 只是 provider"
+    ],
+    "correctIndex": 2,
+    "explanation": "APP_FILTER 通过 DI 全局绑定该过滤器，使其参与所有路由的异常处理。",
+    "docUrl": "https://docs.nestjs.com/exception-filters",
+    "topics": [
+      "global-filters",
+      "exception-filters"
     ]
   }
 ];
