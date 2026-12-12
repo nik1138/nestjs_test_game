@@ -6,6 +6,7 @@ export const STORAGE_KEYS = {
   questionMode: 'nestjs-test-game-question-mode',
   questionTopics: 'nestjs-test-game-question-topics',
   gameMode: 'nestjs-test-game-game-mode',
+  timer: 'nestjs-test-game-timer',
 };
 
 export function readStoredValue(key) {
